@@ -88,18 +88,38 @@ export const CONTEUDO_INICIO = {
     ],
     rotuloVerTodos: "Explorar todos os 7 equipamentos",
   },
-  tagline: {
-    linhas: [
-      [
-        { palavra: "Precisão", indice: 0 },
-        { palavra: "que", indice: 1 },
-        { palavra: "transforma", indice: 2 },
-      ],
-      [
-        { palavra: "dados", indice: 3 },
-        { palavra: "em", indice: 4 },
-        { palavra: "decisões.", indice: 5 },
-      ],
+  cenaTerreno: {
+    titulo: "Do terreno à obra",
+    etapas: [
+      {
+        rotulo: "Terreno",
+        titulo: "Todo projeto começa no terreno.",
+        texto:
+          "Antes de desenhar, aprovar ou construir, é preciso saber o que existe ali.",
+      },
+      {
+        rotulo: "Captura",
+        titulo: "Medimos cada detalhe.",
+        texto:
+          "Drone, laser scanner e GNSS registram solo, rua, construções e vegetação em uma nuvem de pontos.",
+      },
+      {
+        rotulo: "Modelo",
+        titulo: "Separamos o que importa.",
+        texto:
+          "A vegetação sai, o solo fica. Os pontos viram um modelo do terreno.",
+      },
+      {
+        rotulo: "Planta",
+        titulo: "O terreno vira planta.",
+        texto:
+          "Limites, ruas e edificações desenhados para o projeto, a prefeitura e o cartório.",
+      },
+      {
+        rotulo: "Obra",
+        titulo: "Precisão que transforma dados em decisões.",
+        texto: "E a obra começa no lugar certo.",
+      },
     ],
   },
   ctaFinal: {

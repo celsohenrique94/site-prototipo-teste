@@ -29,6 +29,7 @@ O site deve transmitir a segurança técnica de uma empresa de topografia com fr
 | **Mineral Claro** | `#F4F4F1` | Superfície clara quente e arquitetônica para alternância de seções (substitui o cinza-azulado genérico de templates SaaS). |
 | **Mineral Estrutural** | `#EAEAE5` | Fundo neutro para áreas de imagem em carregamento ou placeholders técnicos discretos. |
 | **Azul Névoa de Leitura** | `#C9D2F5` | Texto secundário de alta legibilidade sobre fundos em Preto Técnico (`#0B0D14`) ou Azul Cobalto (`#1D277A`). |
+| **Laranja de Campo** (em teste) | `#FF6B1A` | Só marca o que está sendo medido: varredura do drone, marcos do lote e avanço da cena do terreno. Nunca em botões, textos ou fundos. |
 | **Verde Validação Técnica** | `#1F6B43` (fundo `#E6F4EC`) | Reservado exclusivamente a confirmações de estado positivo (ex.: validação do formulário). |
 
 ---
@@ -54,7 +55,7 @@ O site deve transmitir a segurança técnica de uma empresa de topografia com fr
 ### Geometria da Marca (Preservar e Valorizar)
 - **Cantos secos e arquitetônicos:** elementos estruturais, botões, inputs e painéis usam cantos retos (`rounded-none`), reforçando rigor geométrico de topografia e engenharia.
 - **Corte chanfrado no canto superior direito (`.chanfro-quadrat`):** recorte diagonal de 16 px a 28 px no canto superior direito de blocos de destaque (sobreposição da apresentação, painel ativo de soluções e chamada final), simulando o ângulo em perspectiva do prisma da logo da Quadrat.
-- **Silhueta do prisma da logo (`MarcaPrisma`):** inserida em baixa opacidade apenas em blocos escuros ou institucionais (`SecaoSegmentos`, `SecaoTagline`, `SecaoCtaFinal` e cabeçalhos escuros) para envolver o conteúdo na identidade da marca sem competir com o texto.
+- **Silhueta do prisma da logo (`MarcaPrisma`):** inserida em baixa opacidade apenas em blocos escuros ou institucionais (`SecaoSegmentos`, `SecaoCtaFinal` e cabeçalhos escuros) para envolver o conteúdo na identidade da marca sem competir com o texto.
 
 ### Regras Estritas Anti-IA (Proibido no Projeto)
 - **Sem coordenadas geográficas decorativas na interface:** não exibir `25°32′ S · 49°12′ O` no Hero, Rodapé ou Menu Mobile. Usar apenas localização real legível (`São José dos Pinhais, PR`).
@@ -85,7 +86,8 @@ Todo movimento precisa ter **propósito funcional**, respeitar a **frequência d
 - **Durações calibradas:**
   - Micro-interações frequentes (hover de links, botões, seleção de abas): `150 ms` a `200 ms`.
   - Transições de estado interativo (troca de solução no explorador, abertura de acordeão, menu mobile): `220 ms` a `280 ms`.
-  - Revelações de destaque (Hero inicial e manifesto da tagline): até `500 ms`, uma única vez.
+  - Revelações de destaque (Hero inicial): até `500 ms`, uma única vez.
+  - Cena do terreno (`SecaoCenaTerreno`): conduzida pela rolagem, sem duração fixa; com `prefers-reduced-motion`, mostra cinco quadros parados.
 - **Sem excesso de fade-in ao rolar:** evitar envolver cada seção e cada card em animações de scroll repetitivas (`whileInView` em todo bloco faz o site parecer artificial e lento para quem rola rápido). Priorizar fluidez real nas **interações que o usuário aciona** (seletor de soluções com crossfade suave, acordeão fluido, feedback tátil de clique).
 - **Performance e acessibilidade:** animar prioritariamente `transform` e `opacity`, evitar animações que bloqueiem interrupção do usuário e respeitar rigorosamente `prefers-reduced-motion`.
 
@@ -100,6 +102,6 @@ Todo movimento precisa ter **propósito funcional**, respeitar a **frequência d
   3. Explorador interativo de soluções em Topografia (`#FFFFFF` + palco fotográfico escuro)
   4. Segmentos atendidos (`#0B0D14` + prisma sutil da marca)
   5. Frota própria em ação (`#F4F4F1` + vitrine fotográfica real dos sensores)
-  6. Manifesto da marca (`#1D277A` + prisma sutil)
+  6. Cena do terreno à obra (de `#0B0D14` a `#F4F4F1`, encerrada com a frase da marca)
   7. Chamada final chanfrada (`#FFFFFF` envolvendo bloco `#0B0D14`)
 - **Conversão para WhatsApp sem excesso:** presente apenas nos pontos de decisão naturais (cabeçalho fixo, abertura da Home, páginas de serviço/contato, CTA final e barra mobile).

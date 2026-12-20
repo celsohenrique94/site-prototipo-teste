@@ -66,6 +66,9 @@
   --color-azulGeloClaro: #E8ECFA;
   --color-azulPalido: #E9ECFA;
 
+  /* Cor de campo: só marca o que está sendo medido */
+  --color-campo: #FF6B1A;
+
   /* Status */
   --color-sucesso: #1F6B43;
   --color-sucessoFundo: #E6F4EC;
@@ -240,6 +243,26 @@
   font-variant-numeric: tabular-nums;
   font-weight: 500;
   line-height: 1.25;
+}
+
+/* Cena do terreno: o véu acompanha a cor de fundo e mantém o texto legível */
+.cena-palco {
+  --fundo-cena: #0B0D14;
+  --progresso-cena: 0;
+}
+
+.cena-veu {
+  background:
+    linear-gradient(180deg, var(--fundo-cena) 30%, transparent 46%),
+    linear-gradient(0deg, var(--fundo-cena) 17%, transparent 28%);
+}
+
+@media (orientation: landscape) {
+  .cena-veu {
+    background:
+      linear-gradient(90deg, var(--fundo-cena) 24%, color-mix(in srgb, var(--fundo-cena) 82%, transparent) 38%, transparent 60%),
+      linear-gradient(0deg, var(--fundo-cena) 6%, transparent 20%);
+  }
 }
 
 .pularParaConteudo {

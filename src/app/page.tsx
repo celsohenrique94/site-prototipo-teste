@@ -4,7 +4,7 @@ import { SecaoApresentacao } from "@/components/SecaoApresentacao";
 import { SecaoSolucoesTopografia } from "@/components/SecaoSolucoesTopografia";
 import { SecaoSegmentos } from "@/components/SecaoSegmentos";
 import { SecaoFrotaDestaque } from "@/components/SecaoFrotaDestaque";
-import { SecaoTagline } from "@/components/SecaoTagline";
+import { SecaoCenaTerreno } from "@/components/SecaoCenaTerreno";
 import { SecaoCtaFinal } from "@/components/SecaoCtaFinal";
 import { CONTEUDO_INICIO } from "@/content/paginas/inicio";
 import { listarServicosPorGrupo } from "@/content/catalogo/servicos";
@@ -75,8 +75,8 @@ export default function PaginaInicial() {
       {/* 5. Vitrine fotográfica da frota própria */}
       <SecaoFrotaDestaque equipamentos={equipamentosDestaque} />
 
-      {/* 6. Manifesto Quadrat em azul cobalto */}
-      <SecaoTagline />
+      {/* 6. Cena animada: do terreno medido à obra */}
+      <SecaoCenaTerreno />
 
       {/* 7. Chamada final */}
       <SecaoCtaFinal
