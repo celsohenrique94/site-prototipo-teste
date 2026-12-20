@@ -7,6 +7,7 @@ import {
   PROGRAMA_MALHA,
   PROGRAMA_NUVEM,
   PROGRAMA_PLANTA,
+  PROGRAMA_VEU,
   PROGRAMA_VOLUMES,
   type DefinicaoPrograma,
 } from "./programas";
@@ -41,6 +42,7 @@ const TOLERANCIA = 1e-4;
 /** A imagem chega um pouco depois do relógio; até aqui perto, o salto ainda não acabou. */
 const FIM_DO_SALTO = 0.02;
 const VERTICES_FEIXE = new Float32Array([0, 0, 0, 1, 0, -38, 1, 0, 36]);
+const CANTOS_VEU = new Float32Array([0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1]);
 
 function criarCamada(
   gl: WebGL2RenderingContext,
@@ -156,6 +158,8 @@ export function iniciarCena({
   const volumes = criarCamada(gl, PROGRAMA_VOLUMES, terreno.volumes);
   const planta = criarCamada(gl, PROGRAMA_PLANTA, terreno.planta);
   const feixe = criarCamada(gl, PROGRAMA_FEIXE, VERTICES_FEIXE);
+  const veu = criarCamada(gl, PROGRAMA_VEU, CANTOS_VEU);
+  const telaEmPe = window.matchMedia("(orientation: portrait)");
   const verticesEdificios = volumes.vertices - terreno.verticesDrone;
   const prefereParado = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
@@ -260,16 +264,16 @@ export function iniciarCena({
       uTamanhoPonto: ((foco * tela.height) / 2) * (telaPequena ? 0.27 : 0.2),
     };
 
-    const fundo = FUNDO_DE_PASSAGEM.map((canal, indice) =>
-      Math.round(
-        claro < 0.5
-          ? misturar(FUNDO_ESCURO[indice], canal, claro * 2)
-          : misturar(canal, FUNDO_CLARO[indice], claro * 2 - 1)
-      )
+    const fundo = FUNDO_DE_PASSAGEM.map(
+      (canal, indice) =>
+        Math.round(
+          claro < 0.5
+            ? misturar(FUNDO_ESCURO[indice], canal, claro * 2)
+            : misturar(canal, FUNDO_CLARO[indice], claro * 2 - 1)
+        ) / 255
     );
-    palco.style.setProperty("--fundo-cena", `rgb(${fundo.join(" ")})`);
     palco.style.setProperty("--progresso-cena", p.toFixed(4));
-    gl.clearColor(fundo[0] / 255, fundo[1] / 255, fundo[2] / 255, 1);
+    gl.clearColor(fundo[0], fundo[1], fundo[2], 1);
     gl.clear(
       gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT
     );
@@ -311,6 +315,11 @@ export function iniciarCena({
       gl.drawArrays(gl.TRIANGLES, 0, feixe.vertices);
       gl.depthMask(true);
     }
+
+    veu.ativar(matriz, { uFundo: fundo, uEmPe: telaEmPe.matches ? 1 : 0 });
+    gl.disable(gl.DEPTH_TEST);
+    gl.drawArrays(gl.TRIANGLES, 0, veu.vertices);
+    gl.enable(gl.DEPTH_TEST);
   };
 
   gl.enable(gl.DEPTH_TEST);
@@ -358,7 +367,7 @@ export function iniciarCena({
       cancelAnimationFrame(idQuadro);
       observadorTamanho.disconnect();
       observadorVisibilidade.disconnect();
-      for (const camada of [nuvem, malha, volumes, planta, feixe]) {
+      for (const camada of [nuvem, malha, volumes, planta, feixe, veu]) {
         camada.liberar();
       }
     },

@@ -2,7 +2,7 @@
 
 import { useState, type SubmitEvent } from "react";
 import { montarLinkWhatsApp } from "@/content/site";
-import { CONTEUDO_CONTATO } from "@/content/paginas/contato";
+import { montarMensagemOrcamento } from "@/lib/mensagem-orcamento";
 import { registrarEvento } from "@/lib/rastreamento";
 import {
   criarValoresIniciais,
@@ -19,9 +19,7 @@ import { ResumoOrcamento } from "./formulario/ResumoOrcamento";
 
 export function FormularioOrcamento() {
   const [etapa, setEtapa] = useState<1 | 2>(1);
-  const [valores, setValores] = useState<ValoresFormulario>(() =>
-    criarValoresIniciais(CONTEUDO_CONTATO.opcoesServicoFormulario[0])
-  );
+  const [valores, setValores] = useState<ValoresFormulario>(criarValoresIniciais);
   const [erros, setErros] = useState<ErrosFormulario>({});
   const [situacao, setSituacao] = useState<SituacaoFormulario>("inicial");
 
@@ -62,15 +60,11 @@ export function FormularioOrcamento() {
   };
 
   const reiniciarFormulario = () => {
-    setValores(
-      criarValoresIniciais(CONTEUDO_CONTATO.opcoesServicoFormulario[0])
-    );
+    setValores(criarValoresIniciais());
     setErros({});
     setEtapa(1);
     setSituacao("inicial");
   };
-
-  const mensagemResumo = `Olá, equipe da Quadrat. Meu nome é ${valores.nome || "cliente"}. Gostaria de solicitar um orçamento de ${valores.servico} em ${valores.cidadeEstado || "minha região"}${valores.mensagem.trim() ? `. Observação: ${valores.mensagem.trim()}` : ""}.`;
 
   return (
     <div className="p-6 bg-white border-2 border-tinta sm:p-8">
@@ -79,7 +73,10 @@ export function FormularioOrcamento() {
       {situacao === "sucesso" ? (
         <ResumoOrcamento
           valores={valores}
-          linkWhatsAppResumo={montarLinkWhatsApp(undefined, mensagemResumo)}
+          linkWhatsAppResumo={montarLinkWhatsApp(
+            undefined,
+            montarMensagemOrcamento(valores)
+          )}
           aoClicarWhatsApp={() =>
             registrarEvento("whatsapp_click", {
               location: "contact_form_success",

@@ -2,17 +2,24 @@
 
 import Link from "next/link";
 import { ArrowUpRightIcon, WhatsappLogoIcon } from "@phosphor-icons/react";
-import { CHAMADA_ORCAMENTO, montarLinkWhatsApp } from "@/content/site";
+import {
+  CHAMADA_FINAL,
+  CHAMADA_ORCAMENTO,
+  montarLinkWhatsApp,
+  type ChamadaFinal,
+} from "@/content/site";
 import { registrarEvento } from "@/lib/rastreamento";
 import { classeBotao } from "@/components/ui/Botao";
 import { MarcaPrisma } from "@/components/ui/MarcaPrisma";
 
 interface PropriedadesSecaoCtaFinal {
+  chamada?: ChamadaFinal;
   assuntoWhatsApp?: string;
   origemRastreamento: string;
 }
 
 export function SecaoCtaFinal({
+  chamada = CHAMADA_FINAL,
   assuntoWhatsApp,
   origemRastreamento,
 }: PropriedadesSecaoCtaFinal) {
@@ -26,9 +33,9 @@ export function SecaoCtaFinal({
         />
 
         <div className="relative z-10 max-w-2xl">
-          <h2 className="titulo2 text-white">{CHAMADA_ORCAMENTO.titulo}</h2>
+          <h2 className="titulo2 text-white">{chamada.titulo}</h2>
           <p className="mt-3 corpoDestaque text-azulGelo">
-            {CHAMADA_ORCAMENTO.descricao}
+            {chamada.descricao}
           </p>
         </div>
 

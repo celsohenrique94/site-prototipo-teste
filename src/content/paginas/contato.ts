@@ -1,9 +1,11 @@
 import { LISTA_SERVICOS } from "@/content/catalogo/servicos";
 
+export const SERVICO_INDEFINIDO = "Ainda não sei";
+
 export const CONTEUDO_CONTATO = {
   opcoesServicoFormulario: [
     ...LISTA_SERVICOS.map((servico) => servico.titulo),
-    "Outro",
+    SERVICO_INDEFINIDO,
   ],
   tituloPerguntas: "Perguntas frequentes",
   introducaoPerguntas:

@@ -278,24 +278,8 @@
   }
 }
 
-/* Cena do terreno: o véu acompanha a cor de fundo e mantém o texto legível */
 .cena-palco {
-  --fundo-cena: var(--color-tinta);
   --progresso-cena: 0;
-}
-
-.cena-veu {
-  background:
-    linear-gradient(180deg, var(--fundo-cena) 30%, transparent 46%),
-    linear-gradient(0deg, var(--fundo-cena) 17%, transparent 28%);
-}
-
-@media (orientation: landscape) {
-  .cena-veu {
-    background:
-      linear-gradient(90deg, var(--fundo-cena) 24%, color-mix(in srgb, var(--fundo-cena) 82%, transparent) 38%, transparent 60%),
-      linear-gradient(0deg, var(--fundo-cena) 6%, transparent 20%);
-  }
 }
 
 .pularParaConteudo {

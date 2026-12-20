@@ -15,9 +15,9 @@ export interface ErrosFormulario {
   whatsapp?: string;
 }
 
-export function criarValoresIniciais(servicoPadrao: string): ValoresFormulario {
+export function criarValoresIniciais(): ValoresFormulario {
   return {
-    servico: servicoPadrao,
+    servico: "",
     cidadeEstado: "",
     nome: "",
     whatsapp: "",

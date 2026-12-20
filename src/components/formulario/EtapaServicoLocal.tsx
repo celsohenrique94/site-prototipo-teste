@@ -31,11 +31,17 @@ export function EtapaServicoLocal({
           id="campo-servico"
           name="servico"
           value={valores.servico}
-          onChange={(evento) => aoAlterar({ servico: evento.target.value })}
+          onChange={(evento) => {
+            aoAlterar({ servico: evento.target.value });
+            if (erros.servico) aoLimparErro("servico");
+          }}
           aria-invalid={Boolean(erros.servico)}
           aria-describedby={erros.servico ? "erro-campo-servico" : undefined}
           className={CLASSE_CAMPO}
         >
+          <option value="" disabled>
+            Escolha um serviço
+          </option>
           {CONTEUDO_CONTATO.opcoesServicoFormulario.map((opcao) => (
             <option key={opcao} value={opcao}>
               {opcao}

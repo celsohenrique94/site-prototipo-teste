@@ -235,3 +235,32 @@ void main() {
   cor = vec4(1., .42, .1, mix(.34, .07, vSolo));
 }`,
 };
+
+/**
+ * Dissolve a cena no fundo, atrás do texto. Fica aqui, e não no CSS, porque o
+ * navegador arredonda a cor semitransparente e deixa listras no fundo claro.
+ */
+export const PROGRAMA_VEU: DefinicaoPrograma = {
+  campos: [["aCanto", 2]],
+  vertices: `
+in vec2 aCanto;
+out vec2 vTela;
+void main() {
+  vTela = aCanto;
+  gl_Position = vec4(aCanto * 2. - 1., 0., 1.);
+}`,
+  pixels: `
+in vec2 vTela;
+uniform vec3 uFundo;
+uniform float uEmPe;
+out vec4 cor;
+void main() {
+  float texto = uEmPe > .5
+    ? 1. - smoothstep(.28, .48, 1. - vTela.y)
+    : 1. - smoothstep(.28, .62, vTela.x);
+  float base = uEmPe > .5
+    ? 1. - smoothstep(.16, .29, vTela.y)
+    : 1. - smoothstep(.05, .21, vTela.y);
+  cor = vec4(uFundo, 1. - (1. - texto) * (1. - base));
+}`,
+};

@@ -1,9 +1,9 @@
 export const CONTEUDO_SOBRE = {
   titulo: "Quem somos",
   introducao:
-    "Uma empresa de engenharia civil e engenharia cartográfica que cuida do seu projeto ou imóvel do terreno ao registro.",
+    "Engenharia civil e engenharia cartográfica para projetar, aprovar, construir e regularizar.",
   quemSomos: {
-    titulo: "Tudo parte do conhecimento exato do terreno",
+    titulo: "Uma só medição serve a todas as etapas",
     paragrafos: [
       "A Quadrat Engenharia e Topografia tem sede em São José dos Pinhais, na Região Metropolitana de Curitiba (PR). Em mais de 4 anos, realizou mais de 1.500 projetos em 7 estados e ajudou a regularizar mais de 2 mil lotes por meio da REURB.",
       "A partir do levantamento topográfico, desenvolvemos os projetos, conduzimos as aprovações e licenças, acompanhamos a obra e, quando o imóvel tem pendências documentais, cuidamos da regularização até o registro em cartório.",

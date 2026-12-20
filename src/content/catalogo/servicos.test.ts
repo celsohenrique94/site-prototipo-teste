@@ -11,7 +11,11 @@ import { CONTEUDO_CONTATO } from "@/content/paginas/contato";
 import { CONTEUDO_INICIO } from "@/content/paginas/inicio";
 import { CONTEUDO_SOBRE } from "@/content/paginas/sobre";
 import { REDIRECIONAMENTOS } from "@/content/redirecionamentos";
-import { SEO_PAGINAS } from "@/content/site";
+import {
+  CHAMADA_FINAL,
+  CHAMADA_ORCAMENTO,
+  SEO_PAGINAS,
+} from "@/content/site";
 
 function existeDestino(destino: string): boolean {
   const [caminho, ancora] = destino.split("#");
@@ -54,6 +58,31 @@ describe("LISTA_SERVICOS", () => {
     for (const servico of LISTA_SERVICOS) {
       expect(listarDestaques(servico).length, servico.slug).toBeGreaterThan(0);
     }
+  });
+
+  it("diz em cada serviço o que a pessoa recebe e o que ter em mãos", () => {
+    for (const servico of LISTA_SERVICOS) {
+      expect(servico.entregas.length, servico.slug).toBeGreaterThanOrEqual(3);
+      expect(
+        servico.paraOrcamento.length,
+        servico.slug
+      ).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("tem uma chamada final própria em cada serviço", () => {
+    const titulos = [
+      CHAMADA_FINAL,
+      CHAMADA_ORCAMENTO,
+      ...LISTA_SERVICOS.map((servico) => servico.chamadaFinal),
+    ].map(({ titulo }) => titulo);
+
+    expect(new Set(titulos).size).toBe(titulos.length);
+  });
+
+  it("tem os nove serviços que o título da página inicial anuncia", () => {
+    expect(CONTEUDO_INICIO.secaoSolucoes.titulo).toContain("Nove serviços");
+    expect(LISTA_SERVICOS).toHaveLength(9);
   });
 
   it("não repete âncoras dentro da mesma página", () => {

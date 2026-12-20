@@ -17,9 +17,9 @@ function criarValoresValidos(): ValoresFormulario {
 }
 
 describe("criarValoresIniciais", () => {
-  it("preenche o serviço padrão e deixa os demais campos vazios", () => {
-    expect(criarValoresIniciais("Topografia")).toEqual({
-      servico: "Topografia",
+  it("começa sem serviço escolhido, para ninguém pedir o errado sem perceber", () => {
+    expect(criarValoresIniciais()).toEqual({
+      servico: "",
       cidadeEstado: "",
       nome: "",
       whatsapp: "",
@@ -36,7 +36,7 @@ describe("validarEtapaServicoLocal", () => {
   it("exige serviço selecionado", () => {
     const erros = validarEtapaServicoLocal({
       ...criarValoresValidos(),
-      servico: "   ",
+      servico: criarValoresIniciais().servico,
     });
 
     expect(erros.servico).toBe("Selecione o tipo de serviço desejado.");

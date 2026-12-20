@@ -4,6 +4,7 @@ import { SecaoCtaFinal } from "@/components/SecaoCtaFinal";
 import { SecaoEtapas } from "@/components/SecaoEtapas";
 import { CabecalhoServico } from "@/components/servico/CabecalhoServico";
 import { CasosRegularizacao } from "@/components/servico/CasosRegularizacao";
+import { EntregasServico } from "@/components/servico/EntregasServico";
 import { SecoesServico } from "@/components/servico/SecoesServico";
 import { PerguntasServico } from "@/components/servico/PerguntasServico";
 import { OutrosServicos } from "@/components/servico/OutrosServicos";
@@ -32,9 +33,11 @@ export function ModeloPaginaServico({
           desenho={servico.processo.desenho}
         />
       )}
+      <EntregasServico servico={servico} />
       <PerguntasServico perguntas={servico.perguntas} />
 
       <SecaoCtaFinal
+        chamada={servico.chamadaFinal}
         assuntoWhatsApp={servico.titulo}
         origemRastreamento={`service_final_${servico.slug}`}
       />

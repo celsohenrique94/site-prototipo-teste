@@ -99,7 +99,6 @@ export function SecaoCenaTerreno() {
         aria-hidden="true"
         className="absolute inset-0 block w-full h-full"
       />
-      <div aria-hidden="true" className="cena-veu absolute inset-0" />
 
       <div className="relative max-w-7xl h-full mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative h-full">

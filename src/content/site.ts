@@ -35,6 +35,17 @@ export function montarLinkWhatsApp(
   return `https://api.whatsapp.com/send/?phone=${DADOS_SITE.numeroWhatsApp}&text=${encodeURIComponent(mensagem)}`;
 }
 
+export interface ChamadaFinal {
+  titulo: string;
+  descricao: string;
+}
+
+export const CHAMADA_FINAL: ChamadaFinal = {
+  titulo: "Conte o que o seu imóvel ou projeto precisa",
+  descricao:
+    "Analisamos a documentação, indicamos o melhor caminho e enviamos uma proposta com etapas e prazos.",
+};
+
 export const CHAMADA_ORCAMENTO = {
   titulo: "Vamos regularizar e tirar o seu projeto do papel?",
   descricao:

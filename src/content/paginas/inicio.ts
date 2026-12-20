@@ -152,7 +152,7 @@ export const CONTEUDO_INICIO = {
   },
   apresentacao: {
     sobretitulo: "A Quadrat",
-    titulo: "Nosso trabalho começa no conhecimento exato do terreno",
+    titulo: "Engenharia civil e cartográfica na mesma empresa",
     paragrafos: [
       "A partir do levantamento topográfico, desenvolvemos os projetos, conduzimos as aprovações e licenças, acompanhamos a obra e, quando o imóvel tem pendências, cuidamos da regularização até o registro em cartório.",
       "Reunir essas etapas em uma só equipe evita retrabalho: a medição que serve ao projeto é a mesma que sustenta o processo na prefeitura e o memorial no cartório.",
@@ -181,9 +181,9 @@ export const CONTEUDO_INICIO = {
   },
   secaoSolucoes: {
     sobretitulo: "O que fazemos",
-    titulo: "Do levantamento ao cartório, com uma só equipe",
+    titulo: "Nove serviços, juntos ou separados",
     introducao:
-      "Selecione um serviço para ver o que está incluído. Eles podem ser contratados juntos ou separadamente.",
+      "Escolha um serviço para ver o que está incluído.",
     rotuloVerTodos: "Ver todos os serviços",
   },
   casos: {
@@ -239,7 +239,7 @@ export const CONTEUDO_INICIO = {
   },
   porQue: {
     sobretitulo: "Por que a Quadrat",
-    titulo: "A mesma equipe, da primeira medição ao documento final",
+    titulo: "Uma equipe só responde pelo seu projeto",
     desenho: "por-que",
     itens: [
       {

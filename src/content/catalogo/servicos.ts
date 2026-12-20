@@ -1,3 +1,4 @@
+import type { ChamadaFinal } from "@/content/site";
 import type { IdCenaCabecalho, IdDesenho } from "@/lib/cabecalhos/cena";
 
 export type GrupoServico = "medir" | "aprovar" | "construir" | "regularizar";
@@ -58,7 +59,12 @@ export interface RegistroServico {
     /** Maquete que avança junto com as etapas. */
     desenho?: IdDesenho;
   };
+  entregas: string[];
+  /** Alvará, certidão e matrícula não dependem só da Quadrat: a página avisa. */
+  dependeDeOrgaoPublico?: boolean;
+  paraOrcamento: string[];
   perguntas: PerguntaServico[];
+  chamadaFinal: ChamadaFinal;
   tituloSeo: string;
   descricaoSeo: string;
 }
@@ -126,6 +132,20 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         desenho: "locacao",
       },
     ],
+    entregas: [
+      "Planta do terreno",
+      "Memorial descritivo, quando o processo exige",
+      "Arquivos digitais, como PDF e DWG",
+      "Anotação de Responsabilidade Técnica (ART)",
+      "Certificação no INCRA, em imóveis rurais",
+    ],
+    dependeDeOrgaoPublico: true,
+    paraOrcamento: [
+      "Endereço ou localização no mapa",
+      "Área aproximada do terreno",
+      "Finalidade: projeto, obra, venda ou regularização",
+      "Matrícula do imóvel, se tiver",
+    ],
     perguntas: [
       {
         id: "topografia-tipos",
@@ -158,13 +178,12 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         resposta:
           "Seguimos a ABNT NBR 13133:2021, norma brasileira para a execução de levantamentos topográficos.",
       },
-      {
-        id: "topografia-orcamento",
-        pergunta: "O que preciso enviar para pedir um orçamento?",
-        resposta:
-          "O endereço ou a localização no mapa, a área aproximada do terreno e a finalidade do levantamento: projeto, obra, venda ou regularização.",
-      },
     ],
+    chamadaFinal: {
+      titulo: "Precisa medir um terreno?",
+      descricao:
+        "Informe onde ele fica, a área aproximada e a finalidade do levantamento. Enviamos uma proposta com etapas e prazos.",
+    },
     tituloSeo:
       "Topografia e Georreferenciamento | Quadrat Engenharia e Topografia",
     descricaoSeo:
@@ -228,6 +247,18 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         ],
       },
     ],
+    entregas: [
+      "Imagem aérea corrigida e em escala (ortofoto)",
+      "Modelo digital do terreno e da superfície",
+      "Nuvem de pontos em formatos como RCP, RCS, E57 e LAS",
+      "Plantas e cálculo de volumes",
+    ],
+    paraOrcamento: [
+      "Localização da área ou da construção",
+      "Tamanho aproximado",
+      "O que você precisa receber: planta, modelo ou volume",
+      "Horários e regras de acesso ao local",
+    ],
     perguntas: [
       {
         id: "mapeamento-precisao-drone",
@@ -254,6 +285,11 @@ export const LISTA_SERVICOS: RegistroServico[] = [
           "Entregamos em formatos usados pelo mercado, como RCP, RCS, E57 e LAS, compatíveis com Revit, AutoCAD, Civil 3D, Archicad e Navisworks.",
       },
     ],
+    chamadaFinal: {
+      titulo: "O que você precisa mapear?",
+      descricao:
+        "Conte onde fica a área ou a construção e o que você precisa receber. Enviamos uma proposta com etapas e prazos.",
+    },
     tituloSeo:
       "Mapeamento 3D: Drone, Laser Scanning e Batimetria | Quadrat Engenharia e Topografia",
     descricaoSeo:
@@ -305,13 +341,18 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         desenho: "arquitetonico",
       },
     ],
+    entregas: [
+      "Projeto pronto para aprovar e executar",
+      "Memorial descritivo e memorial de cálculo",
+      "Quantitativos de materiais e serviços",
+      "Anotação de Responsabilidade Técnica (ART)",
+    ],
+    paraOrcamento: [
+      "Localização do terreno",
+      "O que você pretende construir",
+      "Levantamento do terreno, se já existir; se não, nossa equipe faz",
+    ],
     perguntas: [
-      {
-        id: "projetos-documentos",
-        pergunta: "Que documentos acompanham o projeto?",
-        resposta:
-          "Memorial descritivo, memorial de cálculo, quantitativos e ART, prontos para a aprovação e para a execução.",
-      },
       {
         id: "projetos-levantamento",
         pergunta: "Preciso medir o terreno antes de projetar?",
@@ -325,6 +366,11 @@ export const LISTA_SERVICOS: RegistroServico[] = [
           "As diretrizes da prefeitura, o plano diretor do município e a Lei de Parcelamento do Solo Urbano (Lei nº 6.766/1979).",
       },
     ],
+    chamadaFinal: {
+      titulo: "Já tem o terreno e falta o projeto?",
+      descricao:
+        "Conte onde ele fica e o que você pretende construir. Enviamos uma proposta com etapas e prazos.",
+    },
     tituloSeo: "Projetos de Engenharia | Quadrat Engenharia e Topografia",
     descricaoSeo:
       "Projetos de drenagem, terraplenagem, pavimentação, urbanismo e arquitetura, com memoriais, quantitativos e ART.",
@@ -387,6 +433,19 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         desenho: "impacto-de-vizinhanca",
       },
     ],
+    entregas: [
+      "O documento do órgão: alvará, licença ou habite-se",
+      "Plano de resíduos da obra (PGRCC), quando exigido",
+      "Estudo de Impacto de Vizinhança (EIV), quando exigido",
+      "Acompanhamento do processo e resposta às exigências",
+    ],
+    dependeDeOrgaoPublico: true,
+    paraOrcamento: [
+      "Endereço do imóvel",
+      "Projeto, se já existir",
+      "Matrícula do imóvel, se tiver",
+      "Exigências que o órgão já fez, se o processo começou",
+    ],
     perguntas: [
       {
         id: "aprovacoes-sjp",
@@ -426,6 +485,11 @@ export const LISTA_SERVICOS: RegistroServico[] = [
           "O Estatuto da Cidade (Lei nº 10.257/2001) define o mínimo: adensamento populacional, equipamentos urbanos, uso do solo, valorização imobiliária, tráfego e transporte público, ventilação e iluminação, paisagem e patrimônio. Em São José dos Pinhais, o estudo segue a Instrução Normativa nº 02/2023 e é avaliado pelo CMPDU, o conselho municipal de planejamento.",
       },
     ],
+    chamadaFinal: {
+      titulo: "Precisa aprovar um projeto ou tirar um alvará?",
+      descricao:
+        "Conte em que cidade fica o imóvel e em que ponto está o processo. Enviamos uma proposta com etapas e prazos.",
+    },
     tituloSeo:
       "Aprovações, Alvarás e Licenciamento | Quadrat Engenharia e Topografia",
     descricaoSeo:
@@ -465,6 +529,17 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         desenho: "fiscalizacao",
       },
     ],
+    entregas: [
+      "Relatórios e registros da obra",
+      "Medições para o pagamento de empreiteiros",
+      "Conferência do que foi executado com o projeto",
+      "Levantamento final da obra (as built)",
+    ],
+    paraOrcamento: [
+      "Cidade e etapa em que a obra está",
+      "Projeto aprovado",
+      "Cronograma ou contrato da obra, se houver",
+    ],
     perguntas: [
       {
         id: "acompanhamento-frequencia",
@@ -480,6 +555,11 @@ export const LISTA_SERVICOS: RegistroServico[] = [
           "Sim. Prestamos apoio técnico ao fiscal do contrato, como prevê a Lei de Licitações (Lei nº 14.133/2021), com relatórios, medições e registros que ajudam nas decisões.",
       },
     ],
+    chamadaFinal: {
+      titulo: "Quer a sua obra conferida em cada etapa?",
+      descricao:
+        "Conte em que cidade ela fica e em que etapa está. Enviamos uma proposta com etapas e prazos.",
+    },
     tituloSeo:
       "Acompanhamento e Fiscalização de Obras | Quadrat Engenharia e Topografia",
     descricaoSeo:
@@ -523,6 +603,18 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         desenho: "do-alvara-a-averbacao",
       },
     ],
+    entregas: [
+      "Obra executada conforme o projeto aprovado",
+      "ART de execução",
+      "Habite-se",
+      "Averbação da construção na matrícula",
+    ],
+    dependeDeOrgaoPublico: true,
+    paraOrcamento: [
+      "Tipo de obra: nova, reforma ou ampliação",
+      "Cidade",
+      "Etapa em que estão os projetos",
+    ],
     perguntas: [
       {
         id: "engenharia-contratacao",
@@ -537,6 +629,11 @@ export const LISTA_SERVICOS: RegistroServico[] = [
           "Fale conosco pelo WhatsApp e informe o tipo de obra, a cidade e em que etapa estão os projetos.",
       },
     ],
+    chamadaFinal: {
+      titulo: "Vai construir, reformar ou ampliar?",
+      descricao:
+        "Informe o tipo de obra, a cidade e em que etapa estão os projetos. Enviamos uma proposta com etapas e prazos.",
+    },
     tituloSeo: "Engenharia e Construção | Quadrat Engenharia e Topografia",
     descricaoSeo:
       "Obras de infraestrutura e edificações, com planejamento, orçamento, cronograma, controle de qualidade e ART de execução.",
@@ -545,9 +642,9 @@ export const LISTA_SERVICOS: RegistroServico[] = [
     slug: "incorporacao",
     titulo: "Incorporação",
     grupo: "construir",
-    descricaoCurta: "Empreendimentos imobiliários, do terreno ao registro",
+    descricaoCurta: "Desenvolvimento de empreendimentos imobiliários",
     apresentacao:
-      "Desenvolvemos empreendimentos imobiliários do terreno ao registro. Como dominamos a topografia, os projetos, as aprovações e a obra, cada etapa é conduzida com controle técnico.",
+      "Desenvolvemos empreendimentos imobiliários, do estudo do terreno à entrega das unidades. Como dominamos a topografia, os projetos, as aprovações e a obra, cada etapa é conduzida com controle técnico.",
     cena: "incorporacao",
     secoes: [],
     processo: {
@@ -580,6 +677,18 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         },
       ],
     },
+    entregas: [
+      "Estudo de viabilidade do terreno",
+      "Projetos, licenças e alvarás",
+      "Memorial de incorporação registrado no cartório",
+      "Matrícula individual de cada unidade",
+    ],
+    dependeDeOrgaoPublico: true,
+    paraOrcamento: [
+      "Localização do terreno",
+      "Matrícula do terreno, se tiver",
+      "A ideia do empreendimento, mesmo que inicial",
+    ],
     perguntas: [
       {
         id: "incorporacao-venda",
@@ -600,6 +709,11 @@ export const LISTA_SERVICOS: RegistroServico[] = [
           "É a separação entre os recursos do empreendimento e as demais atividades da incorporadora. Quando adotado, dá mais segurança a quem compra na planta.",
       },
     ],
+    chamadaFinal: {
+      titulo: "Tem um terreno para um empreendimento?",
+      descricao:
+        "Conte onde ele fica e o que você imagina construir ali. Enviamos uma proposta com etapas e prazos.",
+    },
     tituloSeo: "Incorporação Imobiliária | Quadrat Engenharia e Topografia",
     descricaoSeo:
       "Desenvolvimento de empreendimentos imobiliários: estudo do terreno, projetos, aprovações, registro da incorporação, obra e entrega.",
@@ -701,6 +815,19 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         ],
       },
     ],
+    entregas: [
+      "Planta e memorial descritivo com ART",
+      "Projeto de regularização e habite-se, quando há construção",
+      "Acompanhamento na prefeitura, no INCRA e no cartório",
+      "Matrícula aberta ou atualizada",
+    ],
+    dependeDeOrgaoPublico: true,
+    paraOrcamento: [
+      "Matrícula, escritura ou contrato de compra, o que tiver",
+      "Carnê do IPTU ou, em área rural, o CCIR",
+      "Há quanto tempo você está no imóvel",
+      "O que precisa resolver: venda, herança, financiamento ou obra",
+    ],
     perguntas: [
       {
         id: "regularizacao-usucapiao-cartorio",
@@ -733,6 +860,11 @@ export const LISTA_SERVICOS: RegistroServico[] = [
           "Unidades de condomínio ou de loteamento regular dispensam a planta e o memorial descritivo.",
       },
     ],
+    chamadaFinal: {
+      titulo: "O seu imóvel está irregular?",
+      descricao:
+        "Conte a situação. Identificamos o caminho e cuidamos da parte técnica. Enviamos uma proposta com etapas e prazos.",
+    },
     tituloSeo: "Regularização de Imóveis | Quadrat Engenharia e Topografia",
     descricaoSeo:
       "Usucapião, retificação de área, desmembramento, unificação, averbação de construção e regularização de imóveis rurais.",
@@ -776,7 +908,7 @@ export const LISTA_SERVICOS: RegistroServico[] = [
       },
     ],
     processo: {
-      titulo: "Do diagnóstico à matrícula",
+      titulo: "As cinco etapas da REURB",
       desenho: "processo-reurb",
       etapas: [
         {
@@ -806,6 +938,18 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         },
       ],
     },
+    entregas: [
+      "Levantamento dos lotes, das construções e das ruas",
+      "Projeto de regularização fundiária",
+      "Memorial descritivo de cada lote",
+      "Apoio até a Certidão de Regularização Fundiária (CRF) e o registro das matrículas",
+    ],
+    dependeDeOrgaoPublico: true,
+    paraOrcamento: [
+      "Localização do bairro ou loteamento",
+      "Número aproximado de lotes ou de famílias",
+      "Quem faz o pedido: prefeitura, associação ou proprietários",
+    ],
     perguntas: [
       {
         id: "reurb-lei",
@@ -832,6 +976,11 @@ export const LISTA_SERVICOS: RegistroServico[] = [
           "Sim. O Programa Regulariza Paraná (Lei Estadual nº 22.191/2024) facilita a transferência de áreas do Estado aos municípios para regularizar ocupações.",
       },
     ],
+    chamadaFinal: {
+      titulo: "As casas do seu bairro não têm matrícula?",
+      descricao:
+        "Conte onde fica e quantos lotes são, mesmo que seja uma estimativa. Enviamos uma proposta com etapas e prazos.",
+    },
     tituloSeo:
       "REURB, Regularização Fundiária Urbana | Quadrat Engenharia e Topografia",
     descricaoSeo:
