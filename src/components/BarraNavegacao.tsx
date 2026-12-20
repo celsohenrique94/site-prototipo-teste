@@ -114,7 +114,7 @@ export function BarraNavegacao() {
             })}
           >
             <WhatsappLogoIcon size={18} weight="fill" aria-hidden="true" />
-            <span>Solicitar Orçamento</span>
+            <span>Pedir orçamento</span>
           </a>
 
           <button
@@ -205,7 +205,7 @@ export function BarraNavegacao() {
                     weight="fill"
                     aria-hidden="true"
                   />
-                  <span>Solicitar Orçamento no WhatsApp</span>
+                  <span>Pedir orçamento</span>
                 </a>
                 <p className="legendaMono text-ardosiaClara">
                   {DADOS_SITE.endereco.cidade}, {DADOS_SITE.endereco.estado}

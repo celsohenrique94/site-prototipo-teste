@@ -99,7 +99,8 @@ void main() {
   modelo = mix(modelo, vec3(.5, .55, .68), rua * .45);
   modelo = mix(modelo, vec3(.62, .7, .95), aresta * .3);
   vec3 papel = mix(vec3(.957, .957, .945), vec3(.9, .9, .885), rua);
-  cor = vec4(mix(modelo, papel, uClaro), vOpacidade * mix(1., rua, uSoRua));
+  vec3 passagem = mix(vec3(.5, .56, .86), papel, uClaro);
+  cor = vec4(mix(modelo, passagem, uClaro), vOpacidade * mix(1., rua, uSoRua));
 }`,
 };
 

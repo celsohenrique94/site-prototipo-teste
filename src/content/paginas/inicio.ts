@@ -146,7 +146,7 @@ export const CONTEUDO_INICIO = {
       "Do terreno ao registro: engenharia que tira o seu projeto do papel e regulariza o seu imóvel",
     subtitulo:
       "Medimos, projetamos, aprovamos, construímos e regularizamos, a partir de São José dos Pinhais (PR), com atendimento em todo o Brasil.",
-    rotuloCtaPrincipal: "Solicite um orçamento",
+    rotuloCtaPrincipal: "Pedir orçamento",
     rotuloCtaSecundario: "Conheça nossos serviços",
     pilares: ["Topografia", "Engenharia e Construção", "Incorporação"],
     video: "/videos/hero-quadrat-teste.mp4",

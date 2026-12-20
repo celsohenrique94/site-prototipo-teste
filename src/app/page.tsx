@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { SecaoHero } from "@/components/SecaoHero";
 import { SecaoApresentacao } from "@/components/SecaoApresentacao";
+import { SecaoCenaTerreno } from "@/components/SecaoCenaTerreno";
 import { SecaoSolucoes } from "@/components/SecaoSolucoes";
 import { SecaoCasos } from "@/components/SecaoCasos";
 import { SecaoSegmentos } from "@/components/SecaoSegmentos";
 import { SecaoPorQue } from "@/components/SecaoPorQue";
-import { SecaoCenaTerreno } from "@/components/SecaoCenaTerreno";
 import { SecaoCtaFinal } from "@/components/SecaoCtaFinal";
 import {
   LISTA_SERVICOS,
@@ -57,20 +57,20 @@ export default function PaginaInicial() {
       {/* 2. Apresentação da empresa e números */}
       <SecaoApresentacao />
 
-      {/* 3. Explorador interativo dos serviços */}
+      {/* 3. Cena animada: do terreno medido à obra */}
+      <SecaoCenaTerreno />
+
+      {/* 4. Explorador interativo dos serviços */}
       <SecaoSolucoes servicos={LISTA_SERVICOS} />
 
-      {/* 4. Situações de regularização em maquete animada */}
+      {/* 5. Situações de regularização em maquete animada */}
       <SecaoCasos casos={listarCasosRegularizacao()} />
 
-      {/* 5. Segmentos atendidos em fundo escuro de alto contraste */}
+      {/* 6. Segmentos atendidos em fundo escuro de alto contraste */}
       <SecaoSegmentos />
 
-      {/* 6. Motivos para contratar a Quadrat */}
+      {/* 7. Motivos para contratar a Quadrat */}
       <SecaoPorQue />
-
-      {/* 7. Cena animada: do terreno medido à obra */}
-      <SecaoCenaTerreno />
 
       {/* 8. Chamada final */}
       <SecaoCtaFinal origemRastreamento="home_final_cta" />

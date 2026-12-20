@@ -1,5 +1,5 @@
 import { calcularCamera } from "./camera";
-import { calcularQuadroParado } from "./etapas";
+import { calcularParada, calcularProgresso, DURACAO_CENA } from "./etapas";
 import { limitar, misturar, suavizar } from "./matematica";
 import {
   CABECALHO_PROGRAMA,
@@ -13,19 +13,28 @@ import {
 import type { GeometriaTerreno } from "./terreno";
 
 interface ElementosCena {
-  secao: HTMLElement;
   palco: HTMLElement;
   tela: HTMLCanvasElement;
   terreno: GeometriaTerreno;
   telaPequena: boolean;
-  aoProgredir: (progresso: number) => void;
+  /** `saltando` indica a passagem rápida até a etapa que a pessoa escolheu. */
+  aoProgredir: (progresso: number, saltando: boolean) => void;
+}
+
+export interface MotorCena {
+  irPara: (etapa: number) => void;
+  encerrar: () => void;
 }
 
 const FUNDO_ESCURO = [11, 13, 20];
+/** Do escuro ao claro, o fundo passa pelo azul da marca para não acinzentar. */
+const FUNDO_DE_PASSAGEM = [98, 112, 190];
 const FUNDO_CLARO = [244, 244, 241];
 const INICIO_VARREDURA = -72;
 const FIM_VARREDURA = 78;
 const MALHA_OCULTA = -80;
+const SEGUNDOS_DO_SALTO = 1.4;
+const TOLERANCIA = 1e-4;
 const VERTICES_FEIXE = new Float32Array([0, 0, 0, 1, 0, -38, 1, 0, 36]);
 
 function criarCamada(
@@ -120,17 +129,16 @@ export function prepararTerreno(
 }
 
 /**
- * Desenha a cena conforme a rolagem e devolve a função que a encerra.
+ * Toca a cena uma vez, quando metade dela está à vista, e para na obra pronta.
  * Lança erro quando o navegador não oferece WebGL 2.
  */
 export function iniciarCena({
-  secao,
   palco,
   tela,
   terreno,
   telaPequena,
   aoProgredir,
-}: ElementosCena): () => void {
+}: ElementosCena): MotorCena {
   const gl = tela.getContext("webgl2", {
     alpha: false,
     antialias: true,
@@ -144,32 +152,52 @@ export function iniciarCena({
   const planta = criarCamada(gl, PROGRAMA_PLANTA, terreno.planta);
   const feixe = criarCamada(gl, PROGRAMA_FEIXE, VERTICES_FEIXE);
   const verticesEdificios = volumes.vertices - terreno.verticesDrone;
-  const menosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const prefereParado = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
-  let progresso: number | null = null;
+  let iniciada = false;
+  let visivel = false;
+  let tempo = 0;
+  let destino = 0;
+  let velocidade = 1;
+  let progresso = 0;
+  let segundos = 0;
   let instanteAnterior = 0;
   let idQuadro = 0;
 
-  const lerRolagem = () => {
-    const topoPalco = parseFloat(getComputedStyle(palco).top) || 0;
-    const percurso = secao.offsetHeight - palco.offsetHeight;
-    return limitar(
-      (topoPalco - secao.getBoundingClientRect().top) / percurso
+  const avancar = (instante: number) => {
+    idQuadro = 0;
+    const intervalo = Math.min(
+      0.05,
+      (instante - (instanteAnterior || instante)) / 1000
     );
+    instanteAnterior = instante;
+    segundos += intervalo;
+
+    const falta = destino - tempo;
+    const passo = intervalo * velocidade;
+    tempo =
+      prefereParado || Math.abs(falta) <= passo
+        ? destino
+        : tempo + Math.sign(falta) * passo;
+    const alvo = calcularProgresso(tempo);
+    progresso += (alvo - progresso) * (1 - Math.exp(-intervalo * 7));
+    if (prefereParado || Math.abs(alvo - progresso) < TOLERANCIA) {
+      progresso = alvo;
+    }
+
+    desenhar(progresso);
+    aoProgredir(progresso, velocidade > 1 && tempo !== destino);
+    if (tempo !== destino || progresso !== alvo) pedirQuadro();
+    else instanteAnterior = 0;
   };
 
-  const desenhar = (instante: number) => {
-    const intervalo = Math.min(0.05, (instante - instanteAnterior) / 1000);
-    instanteAnterior = instante;
-    const parada = menosMovimento.matches;
-    const destino = parada ? calcularQuadroParado(lerRolagem()) : lerRolagem();
-    progresso =
-      progresso === null || parada
-        ? destino
-        : progresso + (destino - progresso) * (1 - Math.exp(-intervalo * 7));
+  const pedirQuadro = () => {
+    if (visivel && !idQuadro) idQuadro = requestAnimationFrame(avancar);
+  };
 
-    const p = progresso;
-    const segundos = parada ? 0 : instante / 1000;
+  const desenhar = (p: number) => {
     const varredura = misturar(
       INICIO_VARREDURA,
       FIM_VARREDURA,
@@ -185,7 +213,7 @@ export function iniciarCena({
     const oscilacao =
       Math.sin(segundos * 0.35) *
       1.4 *
-      (1 - suavizar(0.6, 0.66, p) + suavizar(0.84, 0.95, p));
+      (1 - suavizar(0.6, 0.66, p));
     const { matriz, foco } = calcularCamera(
       p,
       tela.width / tela.height,
@@ -207,8 +235,12 @@ export function iniciarCena({
       uTamanhoPonto: ((foco * tela.height) / 2) * (telaPequena ? 0.27 : 0.2),
     };
 
-    const fundo = FUNDO_ESCURO.map((canal, indice) =>
-      Math.round(misturar(canal, FUNDO_CLARO[indice], claro))
+    const fundo = FUNDO_DE_PASSAGEM.map((canal, indice) =>
+      Math.round(
+        claro < 0.5
+          ? misturar(FUNDO_ESCURO[indice], canal, claro * 2)
+          : misturar(canal, FUNDO_CLARO[indice], claro * 2 - 1)
+      )
     );
     palco.style.setProperty("--fundo-cena", `rgb(${fundo.join(" ")})`);
     palco.style.setProperty("--progresso-cena", p.toFixed(4));
@@ -254,9 +286,6 @@ export function iniciarCena({
       gl.drawArrays(gl.TRIANGLES, 0, feixe.vertices);
       gl.depthMask(true);
     }
-
-    aoProgredir(p);
-    idQuadro = requestAnimationFrame(desenhar);
   };
 
   gl.enable(gl.DEPTH_TEST);
@@ -268,21 +297,43 @@ export function iniciarCena({
     tela.width = Math.max(1, tela.clientWidth * densidadeTela);
     tela.height = Math.max(1, tela.clientHeight * densidadeTela);
     gl.viewport(0, 0, tela.width, tela.height);
+    desenhar(progresso);
   });
   observadorTamanho.observe(tela);
 
-  const observadorVisibilidade = new IntersectionObserver(([entrada]) => {
-    cancelAnimationFrame(idQuadro);
-    if (entrada.isIntersecting) idQuadro = requestAnimationFrame(desenhar);
-  });
+  const observadorVisibilidade = new IntersectionObserver(
+    ([entrada]) => {
+      visivel = entrada.isIntersecting;
+      if (!visivel) {
+        cancelAnimationFrame(idQuadro);
+        idQuadro = 0;
+        instanteAnterior = 0;
+        return;
+      }
+      if (!iniciada && (prefereParado || entrada.intersectionRatio >= 0.5)) {
+        iniciada = true;
+        destino = DURACAO_CENA;
+      }
+      pedirQuadro();
+    },
+    { threshold: [0, 0.5] }
+  );
   observadorVisibilidade.observe(palco);
 
-  return () => {
-    cancelAnimationFrame(idQuadro);
-    observadorTamanho.disconnect();
-    observadorVisibilidade.disconnect();
-    for (const camada of [nuvem, malha, volumes, planta, feixe]) {
-      camada.liberar();
-    }
+  return {
+    irPara(etapa) {
+      iniciada = true;
+      destino = calcularParada(etapa);
+      velocidade = Math.max(1, Math.abs(destino - tempo) / SEGUNDOS_DO_SALTO);
+      pedirQuadro();
+    },
+    encerrar() {
+      cancelAnimationFrame(idQuadro);
+      observadorTamanho.disconnect();
+      observadorVisibilidade.disconnect();
+      for (const camada of [nuvem, malha, volumes, planta, feixe]) {
+        camada.liberar();
+      }
+    },
   };
 }

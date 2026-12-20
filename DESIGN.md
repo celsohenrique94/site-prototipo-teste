@@ -31,7 +31,7 @@ O site deve transmitir a segurança técnica de uma empresa que cuida do projeto
 | **Azul Névoa de Leitura** | `#C9D2F5` | Texto secundário de alta legibilidade sobre fundos em Preto Técnico (`#0B0D14`) ou Azul Cobalto (`#1D277A`). |
 | **Laranja de Campo** (em teste) | `#FF6B1A` | Só marca o que está sendo medido: varredura do drone, marcos do lote e avanço das animações. Nunca em botões, textos ou fundos. |
 | **Verde Validação Técnica** | `#1F6B43` (fundo `#E6F4EC`) | Reservado exclusivamente a confirmações de estado positivo (ex.: validação do formulário). |
-| **Verde Orçamento** | `#15803D` (hover `#166534`) | Só nos botões de pedir orçamento, que abrem o WhatsApp. |
+| **Verde Orçamento** | `#15803D` (hover `#166534`) | Só nos botões que abrem o WhatsApp: "Pedir orçamento", com o mesmo nome em todo o site, "Falar pelo WhatsApp", na página de Contato, e "Abrir resumo no WhatsApp", no fim do formulário. |
 
 ---
 
@@ -44,7 +44,7 @@ O site deve transmitir a segurança técnica de uma empresa que cuida do projeto
 
 ### Regras Tipográficas
 - Sem itálico em toda a interface (`font-style: normal`).
-- Peso máximo limitado a `700` (bold); nunca usar `900` (black).
+- Títulos e subtítulos em `500`, com entreletra de no máximo `-0.02em`: o tom é firme, não agressivo. Botões em `600`; `700` só nos números de destaque.
 - Títulos com `text-wrap: balance` e textos corridos com `text-wrap: pretty` para evitar palavras órfãs.
 - Números de indicadores e tabelas sempre com `font-variant-numeric: tabular-nums`.
 - Sem hífens soltos no meio de frases editoriais.
@@ -72,10 +72,11 @@ O site deve transmitir a segurança técnica de uma empresa que cuida do projeto
 - **Cabeçalho (`BarraNavegacao`):** barra limpa fixa no topo, fundo branco translúcido, linha inferior nítida (`rgba(11, 13, 20, 0.18)`), rota ativa marcada por barra inferior de 2 px em Azul Cobalto (`#1D277A`) e um único CTA sóbrio à direita, só a partir de 768 px: no celular o pedido de orçamento fica na barra fixa de baixo (`BarraWhatsAppMobile`).
 - **Botões (`Botao`):** cantos retos, foco visível de 2 px em `#1D277A`, feedback físico sutil no clique (`scale(0.98)`). Primário em Azul Cobalto `#1D277A` escurecendo para `#0B0D14` no hover; secundário branco com borda `#0B0D14` invertendo para fundo `#0B0D14` no hover. Pedido de orçamento, que abre o WhatsApp, sempre em verde (`#15803D`, escurecendo para `#166534` no hover), em todo o site.
 - **Lista de serviços (`ListaServicos`):** só tipografia, sem fotos: grupo à esquerda (Medir o terreno, Projetar e aprovar, Construir e incorporar, Regularizar o imóvel) e serviços à direita, com régua superior de 2 px e divisórias finas.
-- **Cabeçalhos internos (`CabecalhoPagina`, `CabecalhoServico` e `CenaCabecalho`):** fundo `#0B0D14` com uma maquete branca que mostra o terreno num momento do trabalho (2D, `src/lib/cabecalhos/`, uma cena por arquivo): Serviços (o lote medido, projetado, construído e registrado, com os quatro grupos clicáveis), Sobre (o símbolo da marca erguido a partir dos pontos medidos), Contato (a equipe chega e marca o terreno), Topografia (a equipe mede ponto a ponto e o terreno vira planta), Mapeamento 3D (o drone varre a área e a nuvem de pontos vira modelo), Projetos de engenharia (as camadas se encaixam), Aprovações (a folha do projeto passa pelos órgãos e volta com os vistos), Acompanhamento (cada piso é medido e comparado com o projeto; o que está fora do lugar é corrigido antes da laje), Engenharia e Construção (da marcação ao telhado), Incorporação (o prédio se abre em unidades, cada uma com a sua matrícula), Regularização de imóveis (o único lote irregular da quadra é medido e a casa entra na matrícula) e REURB (a mesma cena da página inicial). A cena se dissolve no fundo por um gradiente que passa pelo Azul Cobalto, nunca por corte seco. No computador fica ao lado do texto; no celular, abaixo dele. Serviço com foto mantém a foto. Serviços, Sobre e Contato não usam selo acima do título.
+- **Cabeçalhos internos (`CabecalhoPagina`, `CabecalhoServico` e `CenaCabecalho`):** fundo `#0B0D14` com uma maquete branca que mostra o terreno num momento do trabalho (2D, `src/lib/cabecalhos/`, uma cena por arquivo): Serviços (o lote medido, projetado, construído e registrado, com os quatro grupos clicáveis), Sobre (o símbolo da marca erguido a partir dos pontos medidos), Contato (a equipe chega e marca o terreno), Topografia (a equipe mede ponto a ponto e o terreno vira planta), Mapeamento 3D (o drone varre a área e a nuvem de pontos vira modelo), Projetos de engenharia (as camadas se encaixam), Aprovações (a folha do projeto passa pelos órgãos e volta com os vistos), Acompanhamento (cada piso é medido e comparado com o projeto; o que está fora do lugar é corrigido antes da laje), Engenharia e Construção (da marcação ao telhado), Incorporação (o prédio se abre em unidades, cada uma com a sua matrícula), Regularização de imóveis (o único lote irregular da quadra é medido e a casa entra na matrícula) e REURB (a mesma cena da página inicial). A cena se dissolve no fundo por um gradiente que passa pelo Azul Cobalto, nunca por corte seco: a passagem é longa, começa junto ao texto e termina onde o desenho principal aparece. No computador fica ao lado do texto; no celular, abaixo dele. Serviço com foto mantém a foto. Serviços, Sobre e Contato não usam selo acima do título.
 - **Página de serviço (`ModeloPaginaServico`):** cabeçalho escuro com a maquete do próprio serviço (um teste confere se nenhuma se repete), seções com âncora própria, etapas numeradas em faixa Azul Cobalto (`SecaoEtapas`), com uma maquete que avança junto com elas, e leis e prazos no acordeão de perguntas. Na regularização, "Qual é o seu caso?" vem logo após o cabeçalho.
 - **Desenhos do serviço (`DesenhoServico`):** maquetes pequenas no miolo da página, uma para cada parte do serviço (2D, `src/lib/cabecalhos/desenhos/`), sobre Mineral Claro `#F4F4F1` e sem borda. Quando cada item da seção tem o seu desenho, eles ficam em duas colunas, com o desenho acima do título; quando o desenho é da seção, o texto e a lista ficam à esquerda e ele, à direita. Ou todos os itens de uma seção têm desenho, ou nenhum, e toda seção tem o seu (testes conferem). Na Regularização de imóveis, as seções repetem as histórias de "Qual é o seu caso?" (`desenhos/casos.ts`).
 - **Três frentes (em Quem somos):** três colunas clicáveis, sem caixa, cada uma com uma maquete em cima e régua de 2 px em `#0B0D14`. As três mostram o mesmo lote: medido, construído e com cada unidade registrada. No hover, régua e título passam a Azul Cobalto, com deslocamento discreto na seta.
+- **Do terreno à obra (`SecaoCenaTerreno`):** cena 3D em cinco etapas, logo antes de "O que fazemos". Ocupa uma tela, toca sozinha e nunca prende a rolagem. As etapas são clicáveis. O fundo vai do escuro ao claro passando pelo azul.
 - **Explorador de serviços (`SecaoSolucoes`):** lista numerada limpa à esquerda com estado ativo em `#0B0D14` + acento `#1D277A`; à direita, a maquete animada do serviço escolhido, a mesma do cabeçalho da página dele, com painel chanfrado na base. No celular, a maquete abre dentro do item tocado.
 - **Qual é o seu caso? (`SecaoCasos`):** seis situações de regularização em faixa Azul Cobalto. A escolhida mostra uma maquete branca em quatro etapas clicáveis (2D, `src/lib/casos-imovel/`, uma cena por arquivo) e o link para a página do serviço. Laranja só na medição; azul-claro só no que ficou regular. No celular, a maquete abre logo abaixo da situação tocada. As medidas são de exemplo, calculadas pelo próprio desenho, e um teste confere se o texto repete os mesmos números.
 - **Quem conta com a nossa engenharia (`SecaoSegmentos`):** um só território em maquete, com uma área para cada tipo de cliente (`src/lib/cabecalhos/cenas/segmentos.ts`). Cada área é medida em laranja e ganha vida enquanto a linha do item dela enche. Os nomes ficam escritos nas ruas, menos no celular, onde não se leriam.
@@ -95,7 +96,7 @@ Todo movimento precisa ter **propósito funcional**, respeitar a **frequência d
   - Micro-interações frequentes (hover de links, botões, seleção de abas): `150 ms` a `200 ms`.
   - Transições de estado interativo (troca de solução no explorador, abertura de acordeão, menu mobile): `220 ms` a `280 ms`.
   - Revelações de destaque (Hero inicial): até `500 ms`, uma única vez.
-  - Cena do terreno (`SecaoCenaTerreno`): conduzida pela rolagem, sem duração fixa; com `prefers-reduced-motion`, mostra cinco quadros parados.
+  - Cena do terreno (`SecaoCenaTerreno`): cerca de 24 s, toca uma vez quando metade dela está à vista, pausa fora da tela e para na obra pronta; escolher uma etapa leva até ela em cerca de 1 s; com `prefers-reduced-motion`, mostra direto o quadro final e o de cada etapa.
   - Maquetes dos cabeçalhos (`CenaCabecalho`): de 5 a 11 s, tocam uma vez ao abrir a página e param no resultado; com `prefers-reduced-motion`, mostram direto o quadro final.
   - Maquetes dos casos (`SecaoCasos`): cerca de 11 s, tocam uma vez quando entram na tela e param no resultado; com `prefers-reduced-motion`, mostram direto o quadro final de cada etapa.
 - **Sem excesso de fade-in ao rolar:** evitar envolver cada seção e cada card em animações de scroll repetitivas (`whileInView` em todo bloco faz o site parecer artificial e lento para quem rola rápido). Priorizar fluidez real nas **interações que o usuário aciona** (seletor de soluções com crossfade suave, acordeão fluido, feedback tátil de clique).
@@ -109,10 +110,10 @@ Todo movimento precisa ter **propósito funcional**, respeitar a **frequência d
 - **Alternância limpa de atmosferas na Home:**
   1. Abertura fotográfica imersiva (`#0B0D14` + foto real em tela cheia)
   2. Apresentação e números (`#F4F4F1` + foto real + bloco chanfrado `#1D277A`)
-  3. Explorador interativo dos nove serviços (`#FFFFFF` + palco escuro)
-  4. Qual é o seu caso? (`#1D277A` + maquete branca)
-  5. Segmentos atendidos (`#0B0D14` + um território com os sete clientes)
-  6. Por que a Quadrat (`#F4F4F1` + folha do projeto ao lado da lista)
-  7. Cena do terreno à obra (de `#0B0D14` a `#F4F4F1`, encerrada com a frase da marca)
+  3. Cena do terreno à obra (de `#0B0D14` a `#F4F4F1`, encerrada com a frase da marca)
+  4. Explorador interativo dos nove serviços (`#FFFFFF` + palco escuro)
+  5. Qual é o seu caso? (`#1D277A` + maquete branca)
+  6. Segmentos atendidos (`#0B0D14` + um território com os sete clientes)
+  7. Por que a Quadrat (`#F4F4F1` + folha do projeto ao lado da lista)
   8. Chamada final chanfrada (`#FFFFFF` envolvendo bloco `#0B0D14`)
 - **Conversão para WhatsApp sem excesso:** presente apenas nos pontos de decisão naturais (cabeçalho fixo no computador, abertura da Home, páginas de serviço/contato, CTA final e barra mobile).

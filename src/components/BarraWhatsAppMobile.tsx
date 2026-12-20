@@ -29,7 +29,7 @@ export function BarraWhatsAppMobile() {
         })}
       >
         <WhatsappLogoIcon size={18} weight="fill" aria-hidden="true" />
-        <span>Pedir orçamento no WhatsApp</span>
+        <span>Pedir orçamento</span>
         <ArrowUpRightIcon size={16} weight="bold" aria-hidden="true" />
       </a>
     </div>

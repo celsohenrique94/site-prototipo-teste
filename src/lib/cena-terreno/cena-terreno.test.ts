@@ -3,7 +3,9 @@ import { CONTEUDO_INICIO } from "@/content/paginas/inicio";
 import { calcularCamera } from "./camera";
 import {
   calcularEstadoCena,
-  calcularQuadroParado,
+  calcularParada,
+  calcularProgresso,
+  DURACAO_CENA,
   INICIOS_ETAPAS,
   LIMITES_FALAS,
 } from "./etapas";
@@ -48,11 +50,34 @@ describe("etapas da cena", () => {
     expect(calcularEstadoCena(0.6075).falaAtiva).toBe(-1);
   });
 
-  it("com menos movimento, sempre para em um quadro que tem texto", () => {
-    for (let passo = 0; passo <= 100; passo++) {
-      const quadro = calcularQuadroParado(passo / 100);
-      expect(calcularEstadoCena(quadro).falaAtiva).not.toBe(-1);
+  it("toca do começo ao fim sem voltar atrás", () => {
+    expect(calcularProgresso(0)).toBe(0);
+    expect(calcularProgresso(DURACAO_CENA)).toBe(1);
+    expect(calcularProgresso(DURACAO_CENA + 5)).toBe(1);
+    for (let segundo = 0.1; segundo <= DURACAO_CENA; segundo += 0.1) {
+      expect(calcularProgresso(segundo)).toBeGreaterThan(
+        calcularProgresso(segundo - 0.1)
+      );
     }
+  });
+
+  it("deixa cada texto na tela por pelo menos três segundos", () => {
+    const decimosPorFala = INICIOS_ETAPAS.map(() => 0);
+    for (let decimo = 0; decimo < DURACAO_CENA * 10; decimo++) {
+      const { falaAtiva } = calcularEstadoCena(calcularProgresso(decimo / 10));
+      if (falaAtiva >= 0) decimosPorFala[falaAtiva]++;
+    }
+    expect(Math.min(...decimosPorFala)).toBeGreaterThanOrEqual(30);
+  });
+
+  it("ao escolher uma etapa, para nela e com o texto dela à vista", () => {
+    INICIOS_ETAPAS.forEach((_, etapa) => {
+      const parada = calcularParada(etapa);
+      expect(calcularEstadoCena(calcularProgresso(parada))).toMatchObject({
+        falaAtiva: etapa,
+        etapaAtual: etapa,
+      });
+    });
   });
 });
 

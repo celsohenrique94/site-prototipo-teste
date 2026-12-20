@@ -68,7 +68,7 @@ export function ResumoOrcamento({
           target="_blank"
           rel="noopener noreferrer"
           onClick={aoClicarWhatsApp}
-          className="inline-flex items-center gap-2 min-h-12 px-5 py-3 botaoMedio text-white bg-cobalto border border-tinta transition-colors duration-150 hover:bg-tinta"
+          className="inline-flex items-center gap-2 min-h-12 px-5 py-3 botaoMedio text-white bg-sucessoBotao border border-sucessoBotaoBorda transition-colors duration-150 hover:bg-sucessoBotaoHover"
         >
           <WhatsappLogoIcon size={20} weight="fill" aria-hidden="true" />
           <span>Abrir resumo no WhatsApp</span>

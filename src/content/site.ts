@@ -39,7 +39,7 @@ export const CHAMADA_ORCAMENTO = {
   titulo: "Vamos regularizar e tirar o seu projeto do papel?",
   descricao:
     "Conte qual é a situação do seu imóvel ou empreendimento. Analisamos a documentação, indicamos o melhor caminho e enviamos uma proposta com etapas e prazos.",
-  rotuloBotao: "Solicitar orçamento",
+  rotuloBotao: "Pedir orçamento",
 } as const;
 
 export interface ItemNavegacao {

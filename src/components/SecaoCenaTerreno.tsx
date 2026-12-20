@@ -3,27 +3,28 @@
 import { useEffect, useRef, useState } from "react";
 import { CONTEUDO_INICIO } from "@/content/paginas/inicio";
 import { calcularEstadoCena, INICIOS_ETAPAS } from "@/lib/cena-terreno/etapas";
+import type { MotorCena } from "@/lib/cena-terreno/motor";
 import { cn } from "@/lib/estilos";
 
 export function SecaoCenaTerreno() {
   const { titulo, etapas } = CONTEUDO_INICIO.cenaTerreno;
-  const secaoRef = useRef<HTMLElement>(null);
-  const palcoRef = useRef<HTMLDivElement>(null);
+  const palcoRef = useRef<HTMLElement>(null);
   const telaRef = useRef<HTMLCanvasElement>(null);
+  const motorRef = useRef<MotorCena>(null);
   const [cenaDisponivel, setCenaDisponivel] = useState(true);
   const [estado, setEstado] = useState(() => calcularEstadoCena(0));
 
   useEffect(() => {
-    const secao = secaoRef.current;
     const palco = palcoRef.current;
     const tela = telaRef.current;
-    if (!secao || !palco || !tela) return;
+    if (!palco || !tela) return;
 
     let desmontada = false;
-    let encerrarCena: (() => void) | undefined;
 
-    const aoProgredir = (progresso: number) => {
+    const aoProgredir = (progresso: number, saltando: boolean) => {
       const novo = calcularEstadoCena(progresso);
+      // No salto entre etapas, os textos do caminho só piscariam.
+      if (saltando) novo.falaAtiva = -1;
       setEstado((atual) =>
         atual.falaAtiva === novo.falaAtiva &&
         atual.falasEncerradas === novo.falasEncerradas &&
@@ -44,8 +45,7 @@ export function SecaoCenaTerreno() {
             const telaPequena = window.innerWidth < 768;
             const terreno = await prepararTerreno(telaPequena);
             if (desmontada) return;
-            encerrarCena = iniciarCena({
-              secao,
+            motorRef.current = iniciarCena({
               palco,
               tela,
               terreno,
@@ -55,14 +55,15 @@ export function SecaoCenaTerreno() {
           })
           .catch(() => setCenaDisponivel(false));
       },
-      { rootMargin: "150% 0px" }
+      { rootMargin: "50% 0px" }
     );
-    observador.observe(secao);
+    observador.observe(palco);
 
     return () => {
       desmontada = true;
       observador.disconnect();
-      encerrarCena?.();
+      motorRef.current?.encerrar();
+      motorRef.current = null;
     };
   }, []);
 
@@ -81,65 +82,62 @@ export function SecaoCenaTerreno() {
 
   return (
     <section
-      ref={secaoRef}
+      ref={palcoRef}
       aria-labelledby="cena-terreno-titulo"
-      className="relative h-[620svh] bg-tinta"
+      className={cn(
+        "cena-palco relative overflow-hidden h-[calc(100svh-73px)] min-h-[420px] bg-tinta transition-colors duration-300 landscape:max-h-[860px]",
+        estado.fundoClaro ? "text-tinta" : "text-white"
+      )}
     >
       <h2 id="cena-terreno-titulo" className="sr-only">
         {titulo}
       </h2>
-      <div
-        ref={palcoRef}
-        className={cn(
-          "cena-palco sticky top-[73px] overflow-hidden h-[calc(100svh-73px)] transition-colors duration-300",
-          estado.fundoClaro ? "text-tinta" : "text-white"
-        )}
-      >
-        <canvas
-          ref={telaRef}
-          aria-hidden="true"
-          className="absolute inset-0 block w-full h-full"
-        />
-        <div aria-hidden="true" className="cena-veu absolute inset-0" />
+      <canvas
+        ref={telaRef}
+        aria-hidden="true"
+        className="absolute inset-0 block w-full h-full"
+      />
+      <div aria-hidden="true" className="cena-veu absolute inset-0" />
 
-        <div className="relative max-w-7xl h-full mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative h-full">
+      <div className="relative max-w-7xl h-full mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative h-full">
+          {etapas.map((etapa, indice) => {
+            const ativa = estado.falaAtiva === indice;
+            const encerrada = indice < estado.falasEncerradas;
+            return (
+              <div
+                key={etapa.rotulo}
+                className={cn(
+                  "absolute inset-x-0 top-10 max-w-[480px] transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none landscape:top-1/2",
+                  ativa
+                    ? "opacity-100 translate-y-0 landscape:-translate-y-1/2"
+                    : "opacity-0 pointer-events-none",
+                  !ativa &&
+                    (encerrada
+                      ? "-translate-y-6 landscape:translate-y-[calc(-50%-1.5rem)]"
+                      : "translate-y-6 landscape:translate-y-[calc(-50%+1.5rem)]")
+                )}
+              >
+                <h3 className="titulo1">{etapa.titulo}</h3>
+                <p className="mt-3 corpoDestaque md:mt-4">{etapa.texto}</p>
+              </div>
+            );
+          })}
+
+          <ol className="absolute inset-x-0 bottom-20 grid grid-cols-5 gap-1.5 md:bottom-6 md:gap-3">
             {etapas.map((etapa, indice) => {
-              const ativa = estado.falaAtiva === indice;
-              const encerrada = indice < estado.falasEncerradas;
+              const inicio = INICIOS_ETAPAS[indice];
+              const duracao = (INICIOS_ETAPAS[indice + 1] ?? 1) - inicio;
+              const atual = estado.etapaAtual === indice;
               return (
-                <div
-                  key={etapa.rotulo}
-                  className={cn(
-                    "absolute inset-x-0 top-10 max-w-[480px] transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none landscape:top-1/2",
-                    ativa
-                      ? "opacity-100 translate-y-0 landscape:-translate-y-1/2"
-                      : "opacity-0 pointer-events-none",
-                    !ativa &&
-                      (encerrada
-                        ? "-translate-y-6 landscape:translate-y-[calc(-50%-1.5rem)]"
-                        : "translate-y-6 landscape:translate-y-[calc(-50%+1.5rem)]")
-                  )}
-                >
-                  <h3 className="titulo1">{etapa.titulo}</h3>
-                  <p className="mt-3 corpoDestaque md:mt-4">{etapa.texto}</p>
-                </div>
-              );
-            })}
-
-            <ol
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-24 grid grid-cols-5 gap-1.5 md:bottom-9 md:gap-3"
-            >
-              {etapas.map((etapa, indice) => {
-                const inicio = INICIOS_ETAPAS[indice];
-                const duracao = (INICIOS_ETAPAS[indice + 1] ?? 1) - inicio;
-                return (
-                  <li
-                    key={etapa.rotulo}
+                <li key={etapa.rotulo}>
+                  <button
+                    type="button"
+                    aria-current={atual ? "step" : undefined}
+                    onClick={() => motorRef.current?.irPara(indice)}
                     className={cn(
-                      "text-xs font-semibold transition-opacity duration-300 md:text-sm",
-                      estado.etapaAtual === indice ? "opacity-100" : "opacity-70"
+                      "block w-full min-h-11 text-left text-xs font-semibold cursor-pointer transition-opacity duration-300 hover:opacity-100 focus-visible:outline-current md:text-sm",
+                      atual ? "opacity-100" : "opacity-70"
                     )}
                   >
                     <span className="relative block h-0.5 mb-2.5 bg-current/25">
@@ -151,11 +149,11 @@ export function SecaoCenaTerreno() {
                       />
                     </span>
                     {etapa.rotulo}
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </div>
     </section>

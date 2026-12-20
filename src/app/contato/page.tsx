@@ -57,7 +57,7 @@ export default function PaginaContato() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className={classeBotao({
-                      variante: "primario",
+                      variante: "whatsapp",
                       tamanho: "md",
                       className: "w-full mt-5 sm:w-auto",
                     })}
