@@ -1,6 +1,6 @@
 import { CONTEUDO_INICIO } from "@/content/paginas/inicio";
+import { CenaCabecalho } from "@/components/CenaCabecalho";
 import { Selo } from "@/components/ui/Selo";
-import { MarcaPrisma } from "@/components/ui/MarcaPrisma";
 
 export function SecaoSegmentos() {
   const { segmentos } = CONTEUDO_INICIO;
@@ -8,18 +8,11 @@ export function SecaoSegmentos() {
   return (
     <section
       aria-labelledby="home-segments-heading"
-      className="relative overflow-hidden bg-tinta text-white"
+      className="overflow-hidden bg-tinta text-white"
     >
-      {/* Assinatura sutil do prisma da Quadrat ao fundo */}
-      <MarcaPrisma
-        corPrincipal="#1D277A"
-        corBarra="#2B389E"
-        className="pointer-events-none absolute -right-16 -top-10 w-[440px] opacity-20 select-none"
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 py-14 sm:px-6 md:py-20 lg:px-8">
-        <div className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-12">
-          <div className="max-w-2xl mb-4 md:col-span-2 lg:mb-0">
+      <div className="relative">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 pt-14 pb-4 sm:px-6 md:pt-20 lg:min-h-[clamp(420px,42vw,620px)] lg:px-8">
+          <div className="max-w-2xl lg:max-w-[min(400px,34%)]">
             <Selo tom="escuro">{segmentos.sobretitulo}</Selo>
             <h2
               id="home-segments-heading"
@@ -29,17 +22,26 @@ export function SecaoSegmentos() {
             </h2>
             <p className="mt-3 corpo3 text-azulGelo">{segmentos.introducao}</p>
           </div>
-          {segmentos.itens.map((item) => (
-            <div
-              key={item.titulo}
-              className="pt-5 border-t border-white/20 transition-colors duration-200 hover:border-azulHover"
-            >
-              <h3 className="titulo4 text-white">{item.titulo}</h3>
-              <p className="mt-2 corpo6 text-azulGelo">{item.descricao}</p>
-            </div>
-          ))}
         </div>
+        <CenaCabecalho id="segmentos" />
       </div>
+
+      <ul className="grid grid-cols-1 gap-x-8 gap-y-8 max-w-7xl mx-auto px-4 pt-6 pb-14 sm:px-6 md:grid-cols-2 md:pb-20 lg:grid-cols-4 lg:gap-y-10 lg:px-8">
+        {segmentos.itens.map((item, indice) => (
+          <li
+            key={item.titulo}
+            className="relative pt-5 border-t border-white/20"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 -top-px h-0.5 origin-left bg-campo"
+              style={{ transform: `scaleX(var(--etapa-${indice}, 0))` }}
+            />
+            <h3 className="titulo4 text-white">{item.titulo}</h3>
+            <p className="mt-2 corpo6 text-azulGelo">{item.descricao}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

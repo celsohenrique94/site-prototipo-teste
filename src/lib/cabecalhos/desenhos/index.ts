@@ -18,6 +18,7 @@ import { edificacoes } from "./engenharia/edificacoes";
 import { gestaoDaObra } from "./engenharia/gestao-da-obra";
 import { infraestrutura } from "./engenharia/infraestrutura";
 import { processoIncorporacao } from "./incorporacao/processo";
+import { porQue } from "./inicio/por-que";
 import { batimetria } from "./mapeamento/batimetria";
 import { laserScanning } from "./mapeamento/laser-scanning";
 import { vooDeDrone } from "./mapeamento/voo-de-drone";
@@ -84,4 +85,5 @@ export const DESENHOS: Record<IdDesenho, CenaCabecalho> = {
   "frente-engenharia": frenteEngenharia,
   "frente-incorporacao": frenteIncorporacao,
   "processo-sobre": processoSobre,
+  "por-que": porQue,
 };

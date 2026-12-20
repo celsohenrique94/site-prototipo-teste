@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { GRUPOS_SERVICOS, LISTA_SERVICOS } from "@/content/catalogo/servicos";
+import { CONTEUDO_INICIO } from "@/content/paginas/inicio";
 import { CONTEUDO_SOBRE } from "@/content/paginas/sobre";
 import { criarMaquete } from "@/lib/casos-imovel/maquete";
 import { criarPincelFalso } from "@/lib/casos-imovel/pincel-falso";
 import type { CenaCabecalho, IdCenaCabecalho } from "./cena";
 import { CENAS } from "./cenas";
+import { SEGMENTOS } from "./cenas/segmentos";
 import { DESENHOS } from "./desenhos";
 import { volumesDoProjeto } from "./desenhos/projetos/terraplenagem";
 import { criarRetangulo, desenharVolume } from "./volumes";
@@ -49,6 +51,29 @@ describe("cabeçalho de Serviços", () => {
     expect(fins).toHaveLength(GRUPOS_SERVICOS.length);
     expect(fins).toEqual([...new Set(fins)].sort((a, b) => a - b));
     expect(fins.at(-1)).toBe(duracao);
+  });
+});
+
+describe("território dos clientes, na página inicial", () => {
+  const { itens } = CONTEUDO_INICIO.segmentos;
+
+  it("tem uma área para cada item, na mesma ordem e com um nome do título", () => {
+    expect(SEGMENTOS).toHaveLength(itens.length);
+    SEGMENTOS.forEach(({ nome }, i) =>
+      expect(itens[i].titulo.toLowerCase()).toContain(nome.toLowerCase())
+    );
+  });
+
+  it("termina junto com a última área", () => {
+    const { fins = [], duracao } = CENAS.segmentos;
+    expect(fins).toHaveLength(itens.length);
+    expect(fins.at(-1)).toBe(duracao);
+  });
+
+  it("escreve os nomes no computador e não no celular, onde não se leem", () => {
+    const { duracao } = CENAS.segmentos;
+    expect(desenhar("segmentos", duracao, false).textos).toHaveLength(7);
+    expect(desenhar("segmentos", duracao, true).textos).toEqual([]);
   });
 });
 
@@ -114,6 +139,11 @@ describe("desenho do projeto de terraplenagem", () => {
 describe("desenhos das etapas do processo", () => {
   const processos = [
     { slug: "sobre", ...CONTEUDO_SOBRE.processo },
+    {
+      slug: "inicio",
+      etapas: CONTEUDO_INICIO.porQue.itens,
+      desenho: CONTEUDO_INICIO.porQue.desenho,
+    },
     ...LISTA_SERVICOS.flatMap(({ slug, processo }) =>
       processo ? [{ slug, ...processo }] : []
     ),
@@ -153,11 +183,12 @@ it("cada desenho aparece uma única vez no site", () => {
       ...itens.map((item) => item.desenho),
     ]),
   ]).filter(Boolean);
-  const naSobre = [
+  const nasOutras = [
+    CONTEUDO_INICIO.porQue.desenho,
     CONTEUDO_SOBRE.processo.desenho,
     ...CONTEUDO_SOBRE.areasAtuacao.itens.map(({ desenho }) => desenho),
   ];
-  expect([...nosServicos, ...naSobre].sort()).toEqual(
+  expect([...nosServicos, ...nasOutras].sort()).toEqual(
     Object.keys(DESENHOS).sort()
   );
 });

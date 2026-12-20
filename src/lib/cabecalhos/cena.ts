@@ -13,7 +13,8 @@ export type IdCenaCabecalho =
   | "reurb"
   | "topografia"
   | "mapeamento"
-  | "acompanhamento";
+  | "acompanhamento"
+  | "segmentos";
 
 /** Cenas que ocupam a faixa toda e se fundem no fundo; as outras flutuam sobre ele. */
 export const CENAS_COM_VEU: ReadonlySet<IdCenaCabecalho> = new Set([
@@ -43,7 +44,7 @@ export interface CenaCabecalho {
   desenhar: (maquete: Maquete, tempo: number, compacta: boolean) => void;
 }
 
-/** Desenhos do miolo das páginas de serviço e da página Sobre. */
+/** Desenhos do miolo das páginas. */
 export type IdDesenho =
   | "planialtimetrico"
   | "cadastral"
@@ -83,4 +84,5 @@ export type IdDesenho =
   | "frente-topografia"
   | "frente-engenharia"
   | "frente-incorporacao"
-  | "processo-sobre";
+  | "processo-sobre"
+  | "por-que";

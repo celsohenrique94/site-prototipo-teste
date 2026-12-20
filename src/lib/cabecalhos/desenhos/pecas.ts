@@ -16,7 +16,7 @@ import {
 
 export type Retangulo = [x0: number, y0: number, x1: number, y1: number];
 
-interface Peca {
+export interface Peca {
   ponto: Ponto;
   desenhar: () => void;
 }

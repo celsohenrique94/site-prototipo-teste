@@ -78,6 +78,8 @@ O site deve transmitir a segurança técnica de uma empresa que cuida do projeto
 - **Três frentes (em Quem somos):** três colunas clicáveis, sem caixa, cada uma com uma maquete em cima e régua de 2 px em `#0B0D14`. As três mostram o mesmo lote: medido, construído e com cada unidade registrada. No hover, régua e título passam a Azul Cobalto, com deslocamento discreto na seta.
 - **Explorador de serviços (`SecaoSolucoes`):** lista numerada limpa à esquerda com estado ativo em `#0B0D14` + acento `#1D277A`; à direita, a maquete animada do serviço escolhido, a mesma do cabeçalho da página dele, com painel chanfrado na base. No celular, a maquete abre dentro do item tocado.
 - **Qual é o seu caso? (`SecaoCasos`):** seis situações de regularização em faixa Azul Cobalto. A escolhida mostra uma maquete branca em quatro etapas clicáveis (2D, `src/lib/casos-imovel/`, uma cena por arquivo) e o link para a página do serviço. Laranja só na medição; azul-claro só no que ficou regular. No celular, a maquete abre logo abaixo da situação tocada. As medidas são de exemplo, calculadas pelo próprio desenho, e um teste confere se o texto repete os mesmos números.
+- **Quem conta com a nossa engenharia (`SecaoSegmentos`):** um só território em maquete, com uma área para cada tipo de cliente (`src/lib/cabecalhos/cenas/segmentos.ts`). Cada área é medida em laranja e ganha vida enquanto a linha do item dela enche. Os nomes ficam escritos nas ruas, menos no celular, onde não se leriam.
+- **Por que a Quadrat (`SecaoPorQue`):** a folha do projeto, deitada, recebe a medição, os vistos dos órgãos, a assinatura da ART e o andamento, um para cada motivo da lista (`desenhos/inicio/por-que.ts`).
 - **Acordeão (`AcordeaoPerguntas`):** baseado em `@radix-ui/react-accordion`, sem caixas individuais — lista contínua com régua superior de 2 px em `#0B0D14` e divisórias horizontais.
 - **Formulário (`FormularioOrcamento`):** moldura única nítida em `#0B0D14` (2 px), inputs com cantos retos e borda escura definida, foco nítido em `#1D277A`, validação inline sem alertas nativos.
 - **Rodapé (`Rodape`):** compacto, fundo Mineral Claro (`#F4F4F1`), linha superior de 2 px em `#0B0D14`, serviços organizados em 2 colunas enxutas e barra inferior em linha única sem coordenadas decorativas.
@@ -109,8 +111,8 @@ Todo movimento precisa ter **propósito funcional**, respeitar a **frequência d
   2. Apresentação e números (`#F4F4F1` + foto real + bloco chanfrado `#1D277A`)
   3. Explorador interativo dos nove serviços (`#FFFFFF` + palco escuro)
   4. Qual é o seu caso? (`#1D277A` + maquete branca)
-  5. Segmentos atendidos (`#0B0D14` + prisma sutil da marca)
-  6. Por que a Quadrat (`#F4F4F1` + lista tipográfica)
+  5. Segmentos atendidos (`#0B0D14` + um território com os sete clientes)
+  6. Por que a Quadrat (`#F4F4F1` + folha do projeto ao lado da lista)
   7. Cena do terreno à obra (de `#0B0D14` a `#F4F4F1`, encerrada com a frase da marca)
   8. Chamada final chanfrada (`#FFFFFF` envolvendo bloco `#0B0D14`)
 - **Conversão para WhatsApp sem excesso:** presente apenas nos pontos de decisão naturais (cabeçalho fixo, abertura da Home, páginas de serviço/contato, CTA final e barra mobile).

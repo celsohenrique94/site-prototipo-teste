@@ -244,6 +244,7 @@ export const CONTEUDO_INICIO = {
   porQue: {
     sobretitulo: "Por que a Quadrat",
     titulo: "A mesma equipe, da primeira medição ao documento final",
+    desenho: "por-que",
     itens: [
       {
         titulo: "Começamos pela medição",
