@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GRUPOS_SERVICOS, LISTA_SERVICOS } from "@/content/catalogo/servicos";
+import { CONTEUDO_SOBRE } from "@/content/paginas/sobre";
 import { criarMaquete } from "@/lib/casos-imovel/maquete";
 import { criarPincelFalso } from "@/lib/casos-imovel/pincel-falso";
 import type { CenaCabecalho, IdCenaCabecalho } from "./cena";
@@ -111,9 +112,12 @@ describe("desenho do projeto de terraplenagem", () => {
 });
 
 describe("desenhos das etapas do processo", () => {
-  const processos = LISTA_SERVICOS.flatMap(({ slug, processo }) =>
-    processo ? [{ slug, ...processo }] : []
-  );
+  const processos = [
+    { slug: "sobre", ...CONTEUDO_SOBRE.processo },
+    ...LISTA_SERVICOS.flatMap(({ slug, processo }) =>
+      processo ? [{ slug, ...processo }] : []
+    ),
+  ];
 
   it.each(processos)(
     "em $slug, têm um fim para cada etapa e terminam com a última",
@@ -141,6 +145,23 @@ describe("palavras escritas nos desenhos", () => {
   });
 });
 
+it("cada desenho aparece uma única vez no site", () => {
+  const nosServicos = LISTA_SERVICOS.flatMap(({ secoes, processo }) => [
+    processo?.desenho,
+    ...secoes.flatMap(({ desenho, itens = [] }) => [
+      desenho,
+      ...itens.map((item) => item.desenho),
+    ]),
+  ]).filter(Boolean);
+  const naSobre = [
+    CONTEUDO_SOBRE.processo.desenho,
+    ...CONTEUDO_SOBRE.areasAtuacao.itens.map(({ desenho }) => desenho),
+  ];
+  expect([...nosServicos, ...naSobre].sort()).toEqual(
+    Object.keys(DESENHOS).sort()
+  );
+});
+
 describe("páginas de serviço", () => {
   it("têm desenho em todas as seções e processos", () => {
     for (const { slug, secoes, processo } of LISTA_SERVICOS) {
@@ -150,17 +171,6 @@ describe("páginas de serviço", () => {
       }
       if (processo) expect(processo.desenho, slug).toBeDefined();
     }
-  });
-
-  it("usam cada desenho uma única vez", () => {
-    const usados = LISTA_SERVICOS.flatMap(({ secoes, processo }) => [
-      processo?.desenho,
-      ...secoes.flatMap(({ desenho, itens = [] }) => [
-        desenho,
-        ...itens.map((item) => item.desenho),
-      ]),
-    ]).filter(Boolean);
-    expect(usados.sort()).toEqual(Object.keys(DESENHOS).sort());
   });
 
   it("não deixam um item sem desenho ao lado de outro com desenho", () => {

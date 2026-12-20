@@ -43,7 +43,7 @@ export interface CenaCabecalho {
   desenhar: (maquete: Maquete, tempo: number, compacta: boolean) => void;
 }
 
-/** Desenhos do miolo das páginas de serviço. */
+/** Desenhos do miolo das páginas de serviço e da página Sobre. */
 export type IdDesenho =
   | "planialtimetrico"
   | "cadastral"
@@ -79,4 +79,8 @@ export type IdDesenho =
   | "reurb-s"
   | "reurb-e"
   | "quem-atendemos"
-  | "processo-reurb";
+  | "processo-reurb"
+  | "frente-topografia"
+  | "frente-engenharia"
+  | "frente-incorporacao"
+  | "processo-sobre";

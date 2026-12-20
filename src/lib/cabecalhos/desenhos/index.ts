@@ -30,6 +30,12 @@ import { processoReurb } from "./reurb/processo";
 import { quemAtendemos } from "./reurb/quem-atendemos";
 import { reurbE } from "./reurb/reurb-e";
 import { reurbS } from "./reurb/reurb-s";
+import {
+  frenteEngenharia,
+  frenteIncorporacao,
+  frenteTopografia,
+} from "./sobre/frentes";
+import { processoSobre } from "./sobre/processo";
 import { cadastral } from "./topografia/cadastral";
 import { georreferenciamento } from "./topografia/georreferenciamento";
 import { locacao } from "./topografia/locacao";
@@ -37,7 +43,7 @@ import { planialtimetrico } from "./topografia/planialtimetrico";
 import { plantaEMemorial } from "./topografia/planta-e-memorial";
 import { volumesDeTerra } from "./topografia/volumes-de-terra";
 
-/** Desenhos que explicam cada parte do serviço, no miolo da página. */
+/** Desenhos que explicam o trabalho, no miolo das páginas. */
 export const DESENHOS: Record<IdDesenho, CenaCabecalho> = {
   planialtimetrico,
   cadastral,
@@ -74,4 +80,8 @@ export const DESENHOS: Record<IdDesenho, CenaCabecalho> = {
   "reurb-e": reurbE,
   "quem-atendemos": quemAtendemos,
   "processo-reurb": processoReurb,
+  "frente-topografia": frenteTopografia,
+  "frente-engenharia": frenteEngenharia,
+  "frente-incorporacao": frenteIncorporacao,
+  "processo-sobre": processoSobre,
 };

@@ -5,6 +5,7 @@ import { CabecalhoPagina } from "@/components/CabecalhoPagina";
 import { QuadroImagem } from "@/components/QuadroImagem";
 import { SecaoCtaFinal } from "@/components/SecaoCtaFinal";
 import { SecaoEtapas } from "@/components/SecaoEtapas";
+import { DesenhoServico } from "@/components/servico/DesenhoServico";
 import { Selo } from "@/components/ui/Selo";
 import { SEO_PAGINAS } from "@/content/site";
 import { CONTEUDO_SOBRE } from "@/content/paginas/sobre";
@@ -65,14 +66,15 @@ export default function PaginaSobre() {
             {CONTEUDO_SOBRE.areasAtuacao.observacao}
           </p>
 
-          <div className="grid grid-cols-1 gap-6 mt-8 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-10 mt-8 md:grid-cols-3 lg:gap-x-8">
             {CONTEUDO_SOBRE.areasAtuacao.itens.map((area) => (
               <Link
                 key={area.titulo}
                 href={area.caminho}
-                className="group flex flex-col justify-between h-full p-6 bg-white border border-tinta/20 transition-[border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-tinta"
+                className="group flex flex-col h-full"
               >
-                <div>
+                <DesenhoServico id={area.desenho} />
+                <div className="grow mt-2 pt-4 border-t-2 border-tinta transition-colors duration-200 group-hover:border-cobalto">
                   <h3 className="titulo4 text-tinta group-hover:text-cobalto">
                     {area.titulo}
                   </h3>
@@ -80,7 +82,7 @@ export default function PaginaSobre() {
                     {area.descricao}
                   </p>
                 </div>
-                <div className="flex items-center justify-between gap-2 mt-6 pt-4 border-t border-tinta/15">
+                <div className="flex items-center min-h-11 mt-3 gap-2">
                   <span className="subtitulo4 text-tinta group-hover:text-cobalto">
                     Conhecer área
                   </span>
@@ -100,6 +102,7 @@ export default function PaginaSobre() {
       <SecaoEtapas
         titulo={CONTEUDO_SOBRE.processo.titulo}
         etapas={CONTEUDO_SOBRE.processo.etapas}
+        desenho={CONTEUDO_SOBRE.processo.desenho}
       />
 
       {/* Missão, Visão e Valores */}

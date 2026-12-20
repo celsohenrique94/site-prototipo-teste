@@ -17,18 +17,21 @@ export const CONTEUDO_SOBRE = {
       {
         titulo: "Topografia",
         caminho: "/servicos/topografia",
+        desenho: "frente-topografia",
         descricao:
           "Levantamentos, georreferenciamento, mapeamento aéreo, laser scanning e batimetria, do trabalho de campo à entrega dos dados.",
       },
       {
         titulo: "Engenharia e Construção",
         caminho: "/servicos/engenharia-e-construcao",
+        desenho: "frente-engenharia",
         descricao:
           "Projetos, aprovações, licenças, regularizações e execução de obras.",
       },
       {
         titulo: "Incorporação",
         caminho: "/servicos/incorporacao",
+        desenho: "frente-incorporacao",
         descricao:
           "Desenvolvimento de empreendimentos, unindo visão estratégica, planejamento e conhecimento de mercado.",
       },
@@ -36,6 +39,7 @@ export const CONTEUDO_SOBRE = {
   },
   processo: {
     titulo: "Como trabalhamos",
+    desenho: "processo-sobre",
     etapas: [
       {
         titulo: "Diagnóstico",
