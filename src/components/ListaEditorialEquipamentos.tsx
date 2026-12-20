@@ -24,7 +24,7 @@ export function ListaEditorialEquipamentos({
           className="overflow-hidden scroll-mt-24 bg-white border border-tinta/20"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="bg-papelEscuro border-b border-tinta/15 lg:col-span-5 lg:border-r lg:border-b-0">
+            <div className="bg-papelEscuro border-b border-tinta/15 lg:grid lg:col-span-5 lg:border-r lg:border-b-0">
               <QuadroImagem
                 caminho={equipamento.imagem}
                 textoAlternativo={equipamento.textoAlternativoImagem}

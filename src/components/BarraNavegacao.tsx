@@ -52,7 +52,8 @@ export function BarraNavegacao() {
   const linkWhatsApp = montarLinkWhatsApp();
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 border-b border-tinta/20 backdrop-blur-sm">
+    // O desfoque fica no ::before: aplicado direto no header, ele prenderia o menu mobile (fixed) à altura da barra.
+    <header className="sticky top-0 z-40 w-full bg-white/95 border-b border-tinta/20 before:absolute before:inset-0 before:-z-10 before:backdrop-blur-sm">
       <nav
         aria-label="Navegação principal"
         className="flex items-center justify-between max-w-7xl h-18 mx-auto px-4 sm:px-6 lg:px-8"
