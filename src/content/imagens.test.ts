@@ -4,11 +4,14 @@ import { CONTEUDO_INICIO } from "@/content/paginas/inicio";
 import { IMAGEM_COMPARTILHAMENTO } from "@/content/site";
 
 describe("imagens que pesam na primeira visita", () => {
-  it("a foto da abertura tem no máximo 300 KB", () => {
-    const foto = readFileSync(`public${CONTEUDO_INICIO.hero.imagem}`);
+  it.each(CONTEUDO_INICIO.hero.fotos)(
+    "a foto da abertura $imagem tem no máximo 300 KB",
+    ({ imagem }) => {
+      const foto = readFileSync(`public${imagem}`);
 
-    expect(foto.byteLength).toBeLessThanOrEqual(300 * 1024);
-  });
+      expect(foto.byteLength).toBeLessThanOrEqual(300 * 1024);
+    }
+  );
 
   it("a imagem de compartilhamento tem 1200 x 630 e no máximo 300 KB", () => {
     const imagem = readFileSync(`public${IMAGEM_COMPARTILHAMENTO.url}`);

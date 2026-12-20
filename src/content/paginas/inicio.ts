@@ -145,10 +145,19 @@ export const CONTEUDO_INICIO = {
     subtitulo:
       "Engenharia que tira o seu projeto do papel e regulariza o seu imóvel.",
     rotuloCta: "Conheça nossos serviços",
-    video: "/videos/hero-quadrat-teste.mp4",
-    imagem: "/images/hero-topografo.webp",
-    textoAlternativoImagem:
-      "Profissional da Quadrat Engenharia e Topografia medindo uma obra em campo",
+    /** A primeira foto fica sempre embaixo; a segunda aparece e some por cima dela. */
+    fotos: [
+      {
+        imagem: "/images/abertura-rio.webp",
+        textoAlternativo: "Levantamento topográfico em um rio cercado de mata",
+        enquadramento: "object-[19%_center] landscape:object-left",
+      },
+      {
+        imagem: "/images/abertura-lago.webp",
+        textoAlternativo: "Levantamento na margem de um lago em um parque",
+        enquadramento: "object-[46%_center] landscape:object-[30%_center]",
+      },
+    ],
   },
   apresentacao: {
     sobretitulo: "A Quadrat",
@@ -157,7 +166,7 @@ export const CONTEUDO_INICIO = {
       "A partir do levantamento topográfico, desenvolvemos os projetos, conduzimos as aprovações e licenças, acompanhamos a obra e, quando o imóvel tem pendências, cuidamos da regularização até o registro em cartório.",
       "Reunir essas etapas em uma só equipe evita retrabalho: a medição que serve ao projeto é a mesma que sustenta o processo na prefeitura e o memorial no cartório.",
     ],
-    imagem: undefined as string | undefined,
+    imagem: "/images/equipe-em-campo.webp",
     textoAlternativoImagem: "Equipe da Quadrat em um levantamento de campo",
     legendaPlaceholder: "Inserir foto: equipe da Quadrat em campo",
     rotuloBotao: "Conheça a Quadrat",

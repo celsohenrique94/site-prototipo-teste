@@ -109,7 +109,7 @@ Todo movimento precisa ter **propósito funcional**, respeitar a **frequência d
 
 - **Largura máxima de conteúdo:** `1280px` (`max-w-7xl`), com respiro horizontal progressivo (`16px` mobile → `24px` tablet → `32px` desktop).
 - **Alternância limpa de atmosferas na Home:**
-  1. Abertura fotográfica imersiva (`#141A38` + foto real em tela cheia), só com título curto, uma linha de apoio e um botão para os serviços; o vídeo tem botão de pausa no canto
+  1. Abertura fotográfica (`#141A38` + duas fotos reais que se alternam a cada 7 s, dissolvidas no azul-noite), só com título curto, uma linha de apoio e um botão para os serviços. Com a tela deitada, as fotos ficam à direita do texto; com ela em pé, em cima, com o texto embaixo. Há botão de pausa, e com `prefers-reduced-motion` fica só a primeira foto
   2. Apresentação e números (`#F4F4F1` + foto real + bloco chanfrado `#1D277A`)
   3. Cena do terreno à obra (de `#141A38` a `#F4F4F1`, encerrada com a frase da marca)
   4. Explorador interativo dos nove serviços (`#FFFFFF` + palco escuro)

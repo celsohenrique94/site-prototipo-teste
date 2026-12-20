@@ -1,15 +1,17 @@
 "use client";
 
-import { useRef, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, MotionConfig } from "motion/react";
 import { CONTEUDO_INICIO } from "@/content/paginas/inicio";
-import { BotaoPausaVideo } from "@/components/BotaoPausaVideo";
+import { BotaoPausa } from "@/components/BotaoPausa";
 import { classeBotao } from "@/components/ui/Botao";
 import { CURVA_ANIMACAO } from "@/lib/animacao";
+import { cn } from "@/lib/estilos";
 
 const CONSULTA_MENOS_MOVIMENTO = "(prefers-reduced-motion: reduce)";
+const INTERVALO_FOTOS_MS = 7000;
 
 function acompanharPreferencia(avisar: () => void) {
   const consulta = window.matchMedia(CONSULTA_MENOS_MOVIMENTO);
@@ -19,13 +21,23 @@ function acompanharPreferencia(avisar: () => void) {
 
 export function SecaoHero() {
   const { hero } = CONTEUDO_INICIO;
-  const videoRef = useRef<HTMLVideoElement>(null);
-  // O servidor não conhece a preferência: a página nasce com o vídeo nos dois lados e só depois troca pela foto.
+  const [segundaFotoVisivel, setSegundaFotoVisivel] = useState(false);
+  const [pausado, setPausado] = useState(false);
   const prefereMovimentoReduzido = useSyncExternalStore(
     acompanharPreferencia,
     () => window.matchMedia(CONSULTA_MENOS_MOVIMENTO).matches,
     () => false
   );
+  const alternando = !pausado && !prefereMovimentoReduzido;
+
+  useEffect(() => {
+    if (!alternando) return;
+    const idIntervalo = window.setInterval(
+      () => setSegundaFotoVisivel((visivel) => !visivel),
+      INTERVALO_FOTOS_MS
+    );
+    return () => window.clearInterval(idIntervalo);
+  }, [alternando]);
 
   return (
     <section
@@ -33,45 +45,37 @@ export function SecaoHero() {
       aria-labelledby="hero-heading"
       className="relative isolate flex flex-col overflow-hidden min-h-[78svh] bg-tinta lg:min-h-[84svh] lg:max-h-[820px]"
     >
-      {/* Vídeo de abertura em loop (ou foto estática em movimento reduzido) */}
-      {prefereMovimentoReduzido ? (
-        <Image
-          src={hero.imagem}
-          alt={hero.textoAlternativoImagem}
-          fill
-          preload
-          loading="eager"
-          sizes="100vw"
-          className="-z-20 object-cover object-[76%_center] sm:object-[72%_center] lg:object-right"
-        />
-      ) : (
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          poster={hero.imagem}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-20 w-full h-full object-cover object-[76%_center] sm:object-[72%_center] lg:object-right"
-        >
-          <source src={hero.video} type="video/mp4" />
-        </video>
-      )}
+      {/* Fotos em cima com a tela em pé e à direita com ela deitada, para o texto não cobrir o assunto */}
+      <div className="absolute inset-x-0 top-0 bottom-56 -z-10 landscape:bottom-0 landscape:left-[34%]">
+        {hero.fotos.map((foto, indice) => (
+          <Image
+            key={foto.imagem}
+            src={foto.imagem}
+            alt={foto.textoAlternativo}
+            fill
+            preload={indice === 0}
+            loading="eager"
+            sizes="(orientation: landscape) 100vw, 100vh"
+            className={cn(
+              "object-cover transition-opacity duration-[1400ms] ease-in-out",
+              foto.enquadramento,
+              indice === 1 && !segundaFotoVisivel && "opacity-0"
+            )}
+          />
+        ))}
 
-      {/* Véu fotográfico de contraste direcional para envolver o texto na cena */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-tinta/92 via-tinta/68 to-tinta/20 sm:via-tinta/54 sm:to-tinta/10"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-tinta/85 to-transparent"
-      />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-tinta via-tinta/45 via-30% to-tinta/10 to-70% landscape:bg-gradient-to-r landscape:via-tinta/40 landscape:via-35% landscape:to-100%"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 hidden h-32 bg-gradient-to-t from-tinta/85 to-transparent landscape:block"
+        />
+      </div>
 
       {/* Bloco principal de apresentação */}
-      <div className="flex flex-1 items-center max-w-7xl w-full mx-auto px-4 py-14 sm:px-6 md:py-20 lg:px-8">
+      <div className="flex flex-1 items-end max-w-7xl w-full mx-auto px-4 pt-14 pb-8 sm:px-6 md:pb-12 lg:px-8 landscape:items-center landscape:py-10">
         <MotionConfig reducedMotion="user">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -83,7 +87,7 @@ export function SecaoHero() {
               {hero.titulo}
             </h1>
 
-            <p className="max-w-[600px] mt-4 corpoDestaque text-azulTexto">
+            <p className="max-w-[600px] mt-4 corpoDestaque text-azulTexto max-lg:landscape:max-w-[46vw]">
               {hero.subtitulo}
             </p>
 
@@ -101,7 +105,12 @@ export function SecaoHero() {
         </MotionConfig>
       </div>
 
-      {!prefereMovimentoReduzido && <BotaoPausaVideo videoRef={videoRef} />}
+      {!prefereMovimentoReduzido && (
+        <BotaoPausa
+          pausado={pausado}
+          aoAlternar={() => setPausado((valor) => !valor)}
+        />
+      )}
     </section>
   );
 }
