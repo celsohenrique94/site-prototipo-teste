@@ -140,7 +140,7 @@ export function Rodape() {
                 </a>
               </li>
             </ul>
-            <ul className="flex -ml-3 text-tinta md:mt-1 md:-ml-2">
+            <ul className="flex -ml-2 text-tinta md:mt-1 md:-ml-1.5">
               {ICONES_REDES.map(({ nome, endereco, Icone }) => (
                 <li key={nome}>
                   {endereco ? (
@@ -149,13 +149,13 @@ export function Rodape() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${nome} da Quadrat`}
-                      className="flex items-center justify-center size-11 transition-colors duration-150 hover:text-cobalto md:size-9"
+                      className="flex items-center justify-center size-11 transition-colors duration-150 hover:text-cobalto md:size-10"
                     >
-                      <Icone size={20} aria-hidden="true" />
+                      <Icone size={28} aria-hidden="true" />
                     </a>
                   ) : (
-                    <span className="flex items-center justify-center size-11 md:size-9">
-                      <Icone size={20} aria-hidden="true" />
+                    <span className="flex items-center justify-center size-11 md:size-10">
+                      <Icone size={28} aria-hidden="true" />
                     </span>
                   )}
                 </li>
