@@ -164,15 +164,15 @@ export function BarraNavegacao() {
                         aria-current={rotaAtiva ? "page" : undefined}
                         onClick={fecharMenu}
                         className={cn(
-                          "flex items-center justify-between min-h-14 py-3 subtitulo2 transition-colors duration-150",
+                          "flex items-center justify-between min-h-14 px-5 py-3 -mx-5 subtitulo2 transition-colors duration-150",
                           rotaAtiva
-                            ? "text-cobalto"
+                            ? "text-white bg-cobalto"
                             : "text-tinta hover:text-cobalto"
                         )}
                       >
                         <span>{item.rotulo}</span>
                         {rotaAtiva && (
-                          <span className="legendaMono text-cobalto">
+                          <span className="legendaMono text-white">
                             Atual
                           </span>
                         )}
