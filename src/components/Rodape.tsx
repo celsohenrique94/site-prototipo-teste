@@ -3,12 +3,31 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  FacebookLogoIcon,
+  InstagramLogoIcon,
+  WhatsappLogoIcon,
+} from "@phosphor-icons/react";
+import {
   DADOS_SITE,
   ITENS_NAVEGACAO_PRINCIPAL,
   montarLinkWhatsApp,
+  REDES_SOCIAIS,
 } from "@/content/site";
 import { LISTA_SERVICOS } from "@/content/catalogo/servicos";
 import { registrarEvento } from "@/lib/rastreamento";
+
+const ICONES_REDES = [
+  {
+    nome: "Instagram",
+    endereco: REDES_SOCIAIS.instagram,
+    Icone: InstagramLogoIcon,
+  },
+  {
+    nome: "Facebook",
+    endereco: REDES_SOCIAIS.facebook,
+    Icone: FacebookLogoIcon,
+  },
+];
 
 export function Rodape() {
   const linkWhatsApp = montarLinkWhatsApp();
@@ -98,8 +117,13 @@ export function Rodape() {
                       service: "geral",
                     })
                   }
-                  className="inline-flex items-center min-h-11 py-0.5 corpo6 font-semibold text-tinta transition-colors duration-150 hover:text-cobalto md:min-h-0"
+                  className="inline-flex items-center gap-2 min-h-11 py-0.5 corpo6 font-semibold text-tinta transition-colors duration-150 hover:text-cobalto md:min-h-0"
                 >
+                  <WhatsappLogoIcon
+                    size={20}
+                    aria-label="WhatsApp"
+                    className="shrink-0"
+                  />
                   {DADOS_SITE.telefoneWhatsAppExibicao}
                 </a>
               </li>
@@ -115,6 +139,27 @@ export function Rodape() {
                   </span>
                 </a>
               </li>
+            </ul>
+            <ul className="flex -ml-3 text-tinta md:mt-1 md:-ml-2">
+              {ICONES_REDES.map(({ nome, endereco, Icone }) => (
+                <li key={nome}>
+                  {endereco ? (
+                    <a
+                      href={endereco}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${nome} da Quadrat`}
+                      className="flex items-center justify-center size-11 transition-colors duration-150 hover:text-cobalto md:size-9"
+                    >
+                      <Icone size={20} aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <span className="flex items-center justify-center size-11 md:size-9">
+                      <Icone size={20} aria-hidden="true" />
+                    </span>
+                  )}
+                </li>
+              ))}
             </ul>
           </div>
         </div>

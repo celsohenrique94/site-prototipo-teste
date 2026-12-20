@@ -22,6 +22,12 @@ export const DADOS_SITE = {
   horarioAtendimento: "Segunda a sexta, das 08h às 18h",
 } as const;
 
+/** Sem endereço, o ícone aparece no rodapé, mas não é um link. */
+export const REDES_SOCIAIS = {
+  instagram: "",
+  facebook: "",
+};
+
 export function montarLinkWhatsApp(
   assunto?: string,
   mensagemPersonalizada?: string

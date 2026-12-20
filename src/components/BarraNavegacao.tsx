@@ -108,7 +108,7 @@ export function BarraNavegacao() {
               })
             }
             className={classeBotao({
-              variante: "whatsapp",
+              variante: "secundario",
               tamanho: "sm",
               className: "hidden min-h-11 md:inline-flex",
             })}

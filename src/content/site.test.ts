@@ -1,9 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { DADOS_SITE, montarLinkWhatsApp } from "@/content/site";
+import { DADOS_SITE, montarLinkWhatsApp, REDES_SOCIAIS } from "@/content/site";
 
 function extrairMensagem(link: string): string {
   return new URL(link).searchParams.get("text") ?? "";
 }
+
+describe("REDES_SOCIAIS", () => {
+  it.each([
+    ["instagram", /^https:\/\/(www\.)?instagram\.com\/.+/],
+    ["facebook", /^https:\/\/(www\.)?facebook\.com\/.+/],
+  ] as const)("%s está vazio ou leva ao perfil", (rede, formatoPerfil) => {
+    const endereco = REDES_SOCIAIS[rede];
+    expect(endereco === "" || formatoPerfil.test(endereco)).toBe(true);
+  });
+});
 
 describe("montarLinkWhatsApp", () => {
   it("usa o número oficial e a mensagem padrão", () => {
