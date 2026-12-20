@@ -3,6 +3,7 @@ import {
   GRUPOS_SERVICOS,
   LISTA_SERVICOS,
   buscarServicoPorSlug,
+  listarCasosRegularizacao,
   listarDestaques,
   listarServicosPorGrupo,
 } from "@/content/catalogo/servicos";
@@ -66,14 +67,11 @@ describe("LISTA_SERVICOS", () => {
 
 describe("links internos", () => {
   it("leva cada caso de regularização a uma seção que existe", () => {
-    const casos = buscarServicoPorSlug("regularizacao-de-imoveis")?.casos ?? [];
+    const casos = listarCasosRegularizacao();
 
     expect(casos).toHaveLength(6);
     for (const { destino } of casos) {
-      const completo = destino.startsWith("#")
-        ? `/servicos/regularizacao-de-imoveis${destino}`
-        : destino;
-      expect(existeDestino(completo), destino).toBe(true);
+      expect(existeDestino(destino), destino).toBe(true);
     }
   });
 

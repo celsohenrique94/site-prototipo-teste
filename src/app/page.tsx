@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import { SecaoHero } from "@/components/SecaoHero";
 import { SecaoApresentacao } from "@/components/SecaoApresentacao";
 import { SecaoSolucoes } from "@/components/SecaoSolucoes";
+import { SecaoCasos } from "@/components/SecaoCasos";
 import { SecaoSegmentos } from "@/components/SecaoSegmentos";
 import { SecaoPorQue } from "@/components/SecaoPorQue";
 import { SecaoCenaTerreno } from "@/components/SecaoCenaTerreno";
 import { SecaoCtaFinal } from "@/components/SecaoCtaFinal";
-import { LISTA_SERVICOS } from "@/content/catalogo/servicos";
+import {
+  LISTA_SERVICOS,
+  listarCasosRegularizacao,
+} from "@/content/catalogo/servicos";
 import { DADOS_SITE, SEO_PAGINAS } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -56,16 +60,19 @@ export default function PaginaInicial() {
       {/* 3. Explorador interativo dos serviços */}
       <SecaoSolucoes servicos={LISTA_SERVICOS} />
 
-      {/* 4. Segmentos atendidos em fundo escuro de alto contraste */}
+      {/* 4. Situações de regularização em maquete animada */}
+      <SecaoCasos casos={listarCasosRegularizacao()} />
+
+      {/* 5. Segmentos atendidos em fundo escuro de alto contraste */}
       <SecaoSegmentos />
 
-      {/* 5. Motivos para contratar a Quadrat */}
+      {/* 6. Motivos para contratar a Quadrat */}
       <SecaoPorQue />
 
-      {/* 6. Cena animada: do terreno medido à obra */}
+      {/* 7. Cena animada: do terreno medido à obra */}
       <SecaoCenaTerreno />
 
-      {/* 7. Chamada final */}
+      {/* 8. Chamada final */}
       <SecaoCtaFinal origemRastreamento="home_final_cta" />
     </main>
   );

@@ -1,3 +1,144 @@
+import type { IdCaso } from "@/content/catalogo/servicos";
+
+interface EtapaCaso {
+  nome: string;
+  fala: string;
+}
+
+interface HistoriaCaso {
+  caminho: string;
+  etapas: [EtapaCaso, EtapaCaso, EtapaCaso, EtapaCaso];
+}
+
+const HISTORIAS_CASOS: Record<IdCaso, HistoriaCaso> = {
+  reurb: {
+    caminho: "O caminho é a REURB, a regularização fundiária.",
+    etapas: [
+      {
+        nome: "Como está",
+        fala: "Há casas e ruas, mas nenhum lote tem matrícula.",
+      },
+      {
+        nome: "Levantamento",
+        fala: "Medimos cada casa, rua e divisa como ela é hoje.",
+      },
+      {
+        nome: "Projeto",
+        fala: "Os lotes e as ruas são desenhados a partir do que já existe.",
+      },
+      {
+        nome: "Matrículas",
+        fala: "Com o projeto aprovado e registrado, cada lote pode ter a própria matrícula.",
+      },
+    ],
+  },
+  usucapiao: {
+    caminho: "O caminho é a usucapião.",
+    etapas: [
+      {
+        nome: "Como está",
+        fala: "Os vizinhos têm matrícula. Este terreno, ocupado há anos, não tem.",
+      },
+      {
+        nome: "Levantamento",
+        fala: "Medimos o terreno como ele é ocupado hoje.",
+      },
+      {
+        nome: "Planta",
+        fala: "A planta e o memorial recebem a assinatura dos vizinhos de divisa.",
+      },
+      {
+        nome: "Matrícula",
+        fala: "Reconhecida a usucapião, o imóvel passa a ter matrícula em seu nome.",
+      },
+    ],
+  },
+  "retificacao-de-area": {
+    caminho: "O caminho é a retificação de área.",
+    etapas: [
+      {
+        nome: "Como está",
+        fala: "Neste exemplo, a matrícula descreve um terreno de 312,00 m².",
+      },
+      {
+        nome: "Levantamento",
+        fala: "Medimos as divisas que existem de verdade no terreno.",
+      },
+      {
+        nome: "Comparação",
+        fala: "O terreno real tem 392,45 m². O desenho da matrícula não coincide com ele.",
+      },
+      {
+        nome: "Correção",
+        fala: "Com a concordância dos vizinhos, a matrícula passa a descrever o terreno real.",
+      },
+    ],
+  },
+  "desmembramento-e-unificacao": {
+    caminho: "O caminho é o desmembramento ou a unificação.",
+    etapas: [
+      {
+        nome: "Como está",
+        fala: "De um lado, um terreno para dividir. Do outro, dois lotes para juntar.",
+      },
+      {
+        nome: "Levantamento",
+        fala: "Medimos os terrenos e conferimos a frente de cada lote.",
+      },
+      {
+        nome: "Projeto",
+        fala: "No primeiro, nasce uma divisa. No segundo, a divisa deixa de existir.",
+      },
+      {
+        nome: "Matrículas",
+        fala: "Cada novo imóvel ganha a sua própria matrícula.",
+      },
+    ],
+  },
+  "regularizacao-da-construcao": {
+    caminho: "O caminho é a regularização da construção.",
+    etapas: [
+      {
+        nome: "Como está",
+        fala: "A casa existe, mas a matrícula mostra só o terreno.",
+      },
+      {
+        nome: "Levantamento",
+        fala: "Medimos a construção como ela está hoje.",
+      },
+      {
+        nome: "Aprovação",
+        fala: "O projeto é aprovado na prefeitura, que emite o habite-se.",
+      },
+      {
+        nome: "Averbação",
+        fala: "A construção passa a constar na matrícula, com 102,16 m² neste exemplo.",
+      },
+    ],
+  },
+  "imoveis-rurais": {
+    caminho: "O caminho é a regularização rural.",
+    etapas: [
+      {
+        nome: "Como está",
+        fala: "A divisa é incerta e cada cadastro informa uma área diferente.",
+      },
+      {
+        nome: "Levantamento",
+        fala: "Medimos a propriedade marco por marco, até fechar a divisa.",
+      },
+      {
+        nome: "Certificação",
+        fala: "A planta e o memorial passam pela certificação no INCRA.",
+      },
+      {
+        nome: "Cadastros",
+        fala: "Matrícula, CCIR e ITR passam a informar a mesma área.",
+      },
+    ],
+  },
+};
+
 export const CONTEUDO_INICIO = {
   hero: {
     sobretitulo: "Quadrat Engenharia e Topografia",
@@ -48,6 +189,14 @@ export const CONTEUDO_INICIO = {
     introducao:
       "Selecione um serviço para ver o que está incluído. Eles podem ser contratados juntos ou separadamente.",
     rotuloVerTodos: "Ver todos os serviços",
+  },
+  casos: {
+    titulo: "Qual é o seu caso?",
+    introducao:
+      "Escolha a situação do imóvel e veja o caminho até a regularização.",
+    historias: HISTORIAS_CASOS,
+    rotuloRepetir: "Ver de novo",
+    observacao: "Desenhos e medidas de exemplo.",
   },
   segmentos: {
     sobretitulo: "Onde atuamos",

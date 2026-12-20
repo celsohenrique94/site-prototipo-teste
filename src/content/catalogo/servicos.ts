@@ -23,7 +23,16 @@ export interface EtapaProcesso {
   texto: string;
 }
 
+export type IdCaso =
+  | "reurb"
+  | "usucapiao"
+  | "retificacao-de-area"
+  | "desmembramento-e-unificacao"
+  | "regularizacao-da-construcao"
+  | "imoveis-rurais";
+
 export interface CasoRegularizacao {
+  id: IdCaso;
   situacao: string;
   caminho: string;
   destino: string;
@@ -576,34 +585,40 @@ export const LISTA_SERVICOS: RegistroServico[] = [
       "Imóvel irregular é difícil de vender com segurança, financiar, dar em garantia ou partilhar. Identificamos o caminho certo para o seu caso e cuidamos de toda a parte técnica, do levantamento ao cartório.",
     casos: [
       {
+        id: "reurb",
         situacao:
           "O bairro, loteamento ou condomínio foi ocupado sem aprovação ou sem registro",
         caminho: "REURB",
         destino: "/servicos/reurb",
       },
       {
+        id: "usucapiao",
         situacao:
           "Tenho a posse do imóvel há muito tempo, mas não a escritura nem a matrícula",
         caminho: "Usucapião",
         destino: "#usucapiao",
       },
       {
+        id: "retificacao-de-area",
         situacao: "As medidas da matrícula são diferentes do terreno real",
         caminho: "Retificação de área",
         destino: "#retificacao-de-area",
       },
       {
+        id: "desmembramento-e-unificacao",
         situacao: "Preciso dividir um terreno ou juntar lotes vizinhos",
         caminho: "Desmembramento ou unificação",
         destino: "#desmembramento-e-unificacao",
       },
       {
+        id: "regularizacao-da-construcao",
         situacao:
           "A casa ou a ampliação foi feita sem aprovação ou não consta na matrícula",
         caminho: "Regularização da construção",
         destino: "#regularizacao-da-construcao",
       },
       {
+        id: "imoveis-rurais",
         situacao:
           "A propriedade rural tem limites imprecisos ou cadastros desatualizados",
         caminho: "Regularização rural",
@@ -793,6 +808,18 @@ export function listarDestaques(servico: RegistroServico): string[] {
 
 export function buscarServicoPorSlug(slug: string): RegistroServico | undefined {
   return LISTA_SERVICOS.find((servico) => servico.slug === slug);
+}
+
+/** Casos de regularização com o endereço completo, para uso fora da página do serviço. */
+export function listarCasosRegularizacao(): CasoRegularizacao[] {
+  const pagina = LISTA_SERVICOS.find(({ casos }) => casos);
+
+  return (pagina?.casos ?? []).map((caso) => ({
+    ...caso,
+    destino: caso.destino.startsWith("#")
+      ? `/servicos/${pagina?.slug}${caso.destino}`
+      : caso.destino,
+  }));
 }
 
 export function listarServicosPorGrupo(grupo: GrupoServico): RegistroServico[] {

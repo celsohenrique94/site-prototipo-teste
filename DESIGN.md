@@ -29,7 +29,7 @@ O site deve transmitir a segurança técnica de uma empresa que cuida do projeto
 | **Mineral Claro** | `#F4F4F1` | Superfície clara quente e arquitetônica para alternância de seções (substitui o cinza-azulado genérico de templates SaaS). |
 | **Mineral Estrutural** | `#EAEAE5` | Fundo neutro para áreas de imagem em carregamento ou placeholders técnicos discretos. |
 | **Azul Névoa de Leitura** | `#C9D2F5` | Texto secundário de alta legibilidade sobre fundos em Preto Técnico (`#0B0D14`) ou Azul Cobalto (`#1D277A`). |
-| **Laranja de Campo** (em teste) | `#FF6B1A` | Só marca o que está sendo medido: varredura do drone, marcos do lote e avanço da cena do terreno. Nunca em botões, textos ou fundos. |
+| **Laranja de Campo** (em teste) | `#FF6B1A` | Só marca o que está sendo medido: varredura do drone, marcos do lote e avanço das animações. Nunca em botões, textos ou fundos. |
 | **Verde Validação Técnica** | `#1F6B43` (fundo `#E6F4EC`) | Reservado exclusivamente a confirmações de estado positivo (ex.: validação do formulário). |
 
 ---
@@ -74,6 +74,7 @@ O site deve transmitir a segurança técnica de uma empresa que cuida do projeto
 - **Página de serviço (`ModeloPaginaServico`):** cabeçalho escuro (com foto quando houver, com o prisma quando não houver), seções com âncora própria, etapas numeradas em faixa Azul Cobalto (`SecaoEtapas`) e leis e prazos no acordeão de perguntas. Na regularização, "Qual é o seu caso?" vem logo após o cabeçalho.
 - **Cards clicáveis (áreas em Quem somos):** borda única definida (`rgba(11, 13, 20, 0.22)`), fechando em `#0B0D14` no hover com micro-zoom suave na fotografia e deslocamento discreto na seta. Sem sombra sólida deslocada.
 - **Explorador de serviços (`SecaoSolucoes`):** lista numerada limpa à esquerda com estado ativo em `#0B0D14` + acento `#1D277A`; à direita, fotografia em grande formato (ou o prisma da marca, quando não houver foto) com painel chanfrado sobreposto na base e transição fluida entre soluções.
+- **Qual é o seu caso? (`SecaoCasos`):** seis situações de regularização em faixa Azul Cobalto. A escolhida mostra uma maquete branca em quatro etapas clicáveis (2D, `src/lib/casos-imovel/`, uma cena por arquivo) e o link para a página do serviço. Laranja só na medição; azul-claro só no que ficou regular. No celular, a maquete abre logo abaixo da situação tocada. As medidas são de exemplo, calculadas pelo próprio desenho, e um teste confere se o texto repete os mesmos números.
 - **Acordeão (`AcordeaoPerguntas`):** baseado em `@radix-ui/react-accordion`, sem caixas individuais — lista contínua com régua superior de 2 px em `#0B0D14` e divisórias horizontais.
 - **Formulário (`FormularioOrcamento`):** moldura única nítida em `#0B0D14` (2 px), inputs com cantos retos e borda escura definida, foco nítido em `#1D277A`, validação inline sem alertas nativos.
 - **Rodapé (`Rodape`):** compacto, fundo Mineral Claro (`#F4F4F1`), linha superior de 2 px em `#0B0D14`, serviços organizados em 2 colunas enxutas e barra inferior em linha única sem coordenadas decorativas.
@@ -90,6 +91,7 @@ Todo movimento precisa ter **propósito funcional**, respeitar a **frequência d
   - Transições de estado interativo (troca de solução no explorador, abertura de acordeão, menu mobile): `220 ms` a `280 ms`.
   - Revelações de destaque (Hero inicial): até `500 ms`, uma única vez.
   - Cena do terreno (`SecaoCenaTerreno`): conduzida pela rolagem, sem duração fixa; com `prefers-reduced-motion`, mostra cinco quadros parados.
+  - Maquetes dos casos (`SecaoCasos`): cerca de 11 s, tocam uma vez quando entram na tela e param no resultado; com `prefers-reduced-motion`, mostram direto o quadro final de cada etapa.
 - **Sem excesso de fade-in ao rolar:** evitar envolver cada seção e cada card em animações de scroll repetitivas (`whileInView` em todo bloco faz o site parecer artificial e lento para quem rola rápido). Priorizar fluidez real nas **interações que o usuário aciona** (seletor de soluções com crossfade suave, acordeão fluido, feedback tátil de clique).
 - **Performance e acessibilidade:** animar prioritariamente `transform` e `opacity`, evitar animações que bloqueiem interrupção do usuário e respeitar rigorosamente `prefers-reduced-motion`.
 
@@ -102,8 +104,9 @@ Todo movimento precisa ter **propósito funcional**, respeitar a **frequência d
   1. Abertura fotográfica imersiva (`#0B0D14` + foto real em tela cheia)
   2. Apresentação e números (`#F4F4F1` + foto real + bloco chanfrado `#1D277A`)
   3. Explorador interativo dos nove serviços (`#FFFFFF` + palco escuro)
-  4. Segmentos atendidos (`#0B0D14` + prisma sutil da marca)
-  5. Por que a Quadrat (`#F4F4F1` + lista tipográfica)
-  6. Cena do terreno à obra (de `#0B0D14` a `#F4F4F1`, encerrada com a frase da marca)
-  7. Chamada final chanfrada (`#FFFFFF` envolvendo bloco `#0B0D14`)
+  4. Qual é o seu caso? (`#1D277A` + maquete branca)
+  5. Segmentos atendidos (`#0B0D14` + prisma sutil da marca)
+  6. Por que a Quadrat (`#F4F4F1` + lista tipográfica)
+  7. Cena do terreno à obra (de `#0B0D14` a `#F4F4F1`, encerrada com a frase da marca)
+  8. Chamada final chanfrada (`#FFFFFF` envolvendo bloco `#0B0D14`)
 - **Conversão para WhatsApp sem excesso:** presente apenas nos pontos de decisão naturais (cabeçalho fixo, abertura da Home, páginas de serviço/contato, CTA final e barra mobile).
