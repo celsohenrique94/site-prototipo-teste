@@ -24,11 +24,11 @@ export const CORES = {
 } as const;
 
 type Ponto3D = [number, number, number];
-type RGB = [number, number, number];
+export type RGB = [number, number, number];
 
-const FACE_CLARA: RGB = [255, 255, 255];
-const FACE_ESCURA: RGB = [120, 131, 180];
-const DIRECAO_LUZ: Ponto3D = [-0.5493, 0.3496, 0.759];
+export const FACE_CLARA: RGB = [255, 255, 255];
+export const FACE_ESCURA: RGB = [120, 131, 180];
+export const DIRECAO_LUZ: Ponto3D = [-0.5493, 0.3496, 0.759];
 const DIRECAO_SOMBRA: Ponto = [0.62, -0.3];
 const ESPESSURA_BASE = 2.2;
 

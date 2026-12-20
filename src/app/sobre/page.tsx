@@ -28,9 +28,9 @@ export default function PaginaSobre() {
           { rotulo: "Início", caminho: "/" },
           { rotulo: "Sobre" },
         ]}
-        sobretitulo="Institucional"
         titulo={CONTEUDO_SOBRE.titulo}
         introducao={CONTEUDO_SOBRE.introducao}
+        cena="sobre"
       />
 
       {/* Quem somos */}

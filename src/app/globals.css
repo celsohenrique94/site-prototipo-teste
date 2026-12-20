@@ -245,6 +245,28 @@
   line-height: 1.25;
 }
 
+/* Cabeçalhos internos: a cena se dissolve no fundo passando pelo cobalto, para não acinzentar */
+.veu-cabecalho {
+  background: linear-gradient(180deg,
+    #0B0D14 0%,
+    rgb(16 21 60 / 0.84) 6%,
+    rgb(29 39 122 / 0.46) 13%,
+    rgb(29 39 122 / 0.14) 21%,
+    transparent 30%);
+}
+
+@media (min-width: 1024px) {
+  .veu-cabecalho {
+    background: linear-gradient(90deg,
+      #0B0D14 calc(50% - 90px),
+      rgb(15 19 52 / 0.96) calc(50% + 4px),
+      rgb(26 35 108 / 0.74) calc(50% + 70px),
+      rgb(29 39 122 / 0.4) calc(50% + 140px),
+      rgb(29 39 122 / 0.14) calc(50% + 205px),
+      transparent calc(50% + 280px));
+  }
+}
+
 /* Cena do terreno: o véu acompanha a cor de fundo e mantém o texto legível */
 .cena-palco {
   --fundo-cena: #0B0D14;

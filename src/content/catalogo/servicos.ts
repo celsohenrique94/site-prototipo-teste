@@ -1,3 +1,5 @@
+import type { IdCenaCabecalho } from "@/lib/cabecalhos/cena";
+
 export type GrupoServico = "medir" | "aprovar" | "construir" | "regularizar";
 
 export interface PerguntaServico {
@@ -45,6 +47,8 @@ export interface RegistroServico {
   descricaoCurta: string;
   apresentacao: string;
   imagem?: { caminho: string; textoAlternativo: string };
+  /** Maquete animada do cabeçalho, para serviços sem foto. */
+  cena?: IdCenaCabecalho;
   casos?: CasoRegularizacao[];
   secoes: SecaoServico[];
   processo?: { titulo: string; etapas: EtapaProcesso[] };
@@ -255,6 +259,7 @@ export const LISTA_SERVICOS: RegistroServico[] = [
       "Drenagem, terraplenagem, pavimentação, urbanismo e arquitetura",
     apresentacao:
       "Desenvolvemos projetos de infraestrutura e de edificação prontos para aprovar e executar. Todos partem da medição do terreno.",
+    cena: "projetos",
     secoes: [
       {
         id: "drenagem",

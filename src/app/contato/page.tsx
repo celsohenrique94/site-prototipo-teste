@@ -36,9 +36,9 @@ export default function PaginaContato() {
           { rotulo: "Início", caminho: "/" },
           { rotulo: "Contato" },
         ]}
-        sobretitulo="Contato"
         titulo={CHAMADA_ORCAMENTO.titulo}
         introducao={CHAMADA_ORCAMENTO.descricao}
+        cena="contato"
       />
 
       {/* Canais e Formulário */}

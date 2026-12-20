@@ -1,36 +1,35 @@
+import { CenaCabecalho } from "@/components/CenaCabecalho";
 import { TrilhaNavegacao, type ItemTrilha } from "@/components/TrilhaNavegacao";
-import { Selo } from "@/components/ui/Selo";
-import { MarcaPrisma } from "@/components/ui/MarcaPrisma";
+import type { IdCenaCabecalho } from "@/lib/cabecalhos/cena";
 
 interface PropriedadesCabecalhoPagina {
   itensTrilha: ItemTrilha[];
-  sobretitulo: string;
   titulo: string;
   introducao: string;
+  cena: IdCenaCabecalho;
+  children?: React.ReactNode;
 }
 
 export function CabecalhoPagina({
   itensTrilha,
-  sobretitulo,
   titulo,
   introducao,
+  cena,
+  children,
 }: PropriedadesCabecalhoPagina) {
   return (
     <section className="relative overflow-hidden bg-tinta text-white">
-      <MarcaPrisma
-        corPrincipal="#1D277A"
-        corBarra="#2B389E"
-        className="pointer-events-none absolute -right-12 top-1/2 -translate-y-1/2 w-[340px] opacity-25 select-none"
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 pt-8 pb-12 sm:px-6 md:pt-10 md:pb-14 lg:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 pt-8 pb-6 sm:px-6 md:pt-10 lg:min-h-[440px] lg:px-8 lg:pb-14">
         <TrilhaNavegacao tom="escuro" itens={itensTrilha} />
-        <Selo tom="escuro">{sobretitulo}</Selo>
-        <h1 className="max-w-3xl mt-3 titulo1 text-white">{titulo}</h1>
-        <p className="max-w-2xl mt-3 corpoDestaque text-azulGelo">
+        <h1 className="max-w-[620px] titulo1 text-white lg:max-w-[min(620px,50%)]">
+          {titulo}
+        </h1>
+        <p className="max-w-[500px] mt-4 corpoDestaque text-azulGelo lg:max-w-[min(500px,46%)]">
           {introducao}
         </p>
+        {children}
       </div>
+      <CenaCabecalho id={cena} comVeu />
     </section>
   );
 }

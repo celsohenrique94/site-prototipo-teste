@@ -1,0 +1,24 @@
+import type { Ponto } from "@/lib/casos-imovel/geometria";
+import type { Maquete } from "@/lib/casos-imovel/maquete";
+
+export type IdCenaCabecalho = "servicos" | "sobre" | "contato" | "projetos";
+
+export interface Vista {
+  giro: number;
+  inclinacao: number;
+  /** Quantos metros da cena cabem na largura reservada para ela. */
+  largura: number;
+  foco: Ponto;
+  /** Quanto a cena desce na tela, em metros. */
+  descida?: number;
+  /** Quanto a cena acompanha o mouse, de 0 a 1. */
+  soltura?: number;
+}
+
+export interface CenaCabecalho {
+  duracao: number;
+  /** Instante em que termina cada etapa mostrada no cabeçalho. */
+  fins?: number[];
+  calcularVista: (tempo: number, compacta: boolean) => Vista;
+  desenhar: (maquete: Maquete, tempo: number, compacta: boolean) => void;
+}

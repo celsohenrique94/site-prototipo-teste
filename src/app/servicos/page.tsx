@@ -24,10 +24,31 @@ export default function PaginaServicos() {
           { rotulo: "Início", caminho: "/" },
           { rotulo: "Serviços" },
         ]}
-        sobretitulo="O que fazemos"
         titulo="Serviços"
         introducao="Medimos, projetamos, aprovamos, construímos e regularizamos. Os serviços podem ser contratados juntos ou separadamente."
-      />
+        cena="servicos"
+      >
+        <nav
+          aria-label="Grupos de serviços"
+          className="grid grid-cols-2 max-w-[610px] mt-7 gap-3.5 lg:max-w-[min(610px,50%)] xl:grid-cols-4 xl:mt-10"
+        >
+          {GRUPOS_SERVICOS.map(({ id, titulo }, indice) => (
+            <a
+              key={id}
+              href={`#grupo-${id}`}
+              className="min-h-11 text-[13px] font-semibold underline-offset-4 hover:underline focus-visible:outline-white"
+            >
+              <span className="block h-0.5 mb-2.5 bg-white/25">
+                <span
+                  className="block h-full origin-left bg-campo"
+                  style={{ transform: `scaleX(var(--etapa-${indice}, 0))` }}
+                />
+              </span>
+              {titulo}
+            </a>
+          ))}
+        </nav>
+      </CabecalhoPagina>
 
       <div className="flex flex-col gap-12 max-w-7xl mx-auto px-4 py-12 sm:px-6 md:gap-16 md:py-16 lg:px-8">
         {GRUPOS_SERVICOS.map((grupo) => (
@@ -38,7 +59,7 @@ export default function PaginaServicos() {
           >
             <h2
               id={`grupo-${grupo.id}`}
-              className="titulo4 text-cobalto lg:col-span-4 lg:pt-7"
+              className="scroll-mt-28 titulo4 text-cobalto lg:col-span-4 lg:scroll-mt-20 lg:pt-7"
             >
               {grupo.titulo}
             </h2>

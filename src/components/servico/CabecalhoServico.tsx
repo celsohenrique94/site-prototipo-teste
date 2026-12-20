@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { WhatsappLogoIcon } from "@phosphor-icons/react";
+import { CenaCabecalho } from "@/components/CenaCabecalho";
 import { TrilhaNavegacao } from "@/components/TrilhaNavegacao";
 import { CHAMADA_ORCAMENTO, montarLinkWhatsApp } from "@/content/site";
 import {
@@ -22,18 +23,25 @@ export function CabecalhoServico({ servico }: PropriedadesCabecalhoServico) {
 
   return (
     <section className="relative overflow-hidden bg-tinta text-white">
-      <MarcaPrisma
-        corPrincipal="#1D277A"
-        corBarra="#2B389E"
-        className={cn(
-          "pointer-events-none absolute select-none",
-          servico.imagem
-            ? "-left-16 -bottom-16 w-[360px] opacity-20"
-            : "-right-12 top-1/2 w-[440px] -translate-y-1/2 opacity-25 lg:right-8 lg:opacity-60"
-        )}
-      />
+      {!servico.cena && (
+        <MarcaPrisma
+          corPrincipal="#1D277A"
+          corBarra="#2B389E"
+          className={cn(
+            "pointer-events-none absolute select-none",
+            servico.imagem
+              ? "-left-16 -bottom-16 w-[360px] opacity-20"
+              : "-right-12 top-1/2 w-[440px] -translate-y-1/2 opacity-25 lg:right-8 lg:opacity-60"
+          )}
+        />
+      )}
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 pt-8 pb-12 sm:px-6 md:pt-10 md:pb-16 lg:px-8">
+      <div
+        className={cn(
+          "relative z-10 max-w-7xl mx-auto px-4 pt-8 sm:px-6 md:pt-10 lg:px-8",
+          servico.cena ? "pb-3 lg:min-h-[520px] lg:pb-16" : "pb-12 md:pb-16"
+        )}
+      >
         <TrilhaNavegacao
           tom="escuro"
           itens={[
@@ -44,7 +52,11 @@ export function CabecalhoServico({ servico }: PropriedadesCabecalhoServico) {
         />
 
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className={servico.imagem ? "lg:col-span-6" : "lg:col-span-7"}>
+          <div
+            className={
+              servico.imagem || servico.cena ? "lg:col-span-6" : "lg:col-span-7"
+            }
+          >
             <Selo tom="escuro">{grupo?.titulo}</Selo>
             <h1 className="mt-3 titulo1 text-white">{servico.titulo}</h1>
             <p className="mt-4 corpoDestaque text-azulGelo">
@@ -95,6 +107,7 @@ export function CabecalhoServico({ servico }: PropriedadesCabecalhoServico) {
           )}
         </div>
       </div>
+      {servico.cena && <CenaCabecalho id={servico.cena} />}
     </section>
   );
 }
