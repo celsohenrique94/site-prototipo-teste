@@ -57,6 +57,46 @@ const PARTES: { contornos: Poligono[]; cor: RGB; inicio: number }[] = [
 ];
 const MARCOS = [...LETRA, ...PLANO, ...BARRA];
 
+/** Contornos das letras do logo, em pixels da imagem original; o segundo de cada uma é o furo. */
+const A: [number, number][][] = [
+  [[0, 0], [45, 0], [45, 45], [35, 45], [35, 37], [10, 37], [10, 45], [0, 45]],
+  [[10, 10], [35, 10], [35, 27], [10, 27]],
+];
+const LETRAS_DO_LOGO: [number, number][][][] = [
+  // Q
+  [
+    [[0, 0], [45, 0], [45, 45], [34, 45], [34, 56], [24, 56], [24, 45], [0, 45]],
+    [[10, 10], [35, 10], [35, 35], [10, 35]],
+  ],
+  // U
+  [[[0, 0], [10, 0], [10, 35], [35, 35], [35, 0], [45, 0], [45, 45], [0, 45]]],
+  A,
+  // D
+  [[[0, 0], [45, 0], [45, 45], [0, 45], [0, 18], [10, 18], [10, 35], [35, 35], [35, 10], [0, 10]]],
+  // R
+  [
+    [[0, 0], [45, 0], [45, 37], [37, 37], [44, 45], [32, 45], [24, 37], [10, 37], [10, 45], [0, 45]],
+    [[10, 10], [35, 10], [35, 27], [10, 27]],
+  ],
+  A,
+  // T
+  [[[0, 0], [45, 0], [45, 10], [27, 10], [27, 45], [17, 45], [17, 10], [0, 10]]],
+];
+const DISTANCIA_ENTRE_LETRAS = 54;
+
+/** Nome da empresa embaixo do símbolo, na mesma proporção do logo. */
+export const NOME: Poligono[][] = LETRAS_DO_LOGO.map((contornos, i) =>
+  contornos.map((contorno) =>
+    emMetros(
+      contorno.map(([x, y]) => [
+        15.2 + (x + i * DISTANCIA_ENTRE_LETRAS) * 0.796,
+        286 + y * 0.796,
+      ])
+    )
+  )
+);
+const INICIO_DO_NOME = 6.6;
+
 const tingir = (de: RGB, para: RGB, proporcao: number): RGB => [
   Math.round(misturar(de[0], para[0], proporcao)),
   Math.round(misturar(de[1], para[1], proporcao)),
@@ -64,16 +104,16 @@ const tingir = (de: RGB, para: RGB, proporcao: number): RGB => [
 ];
 const clarear = ([r, g, b]: RGB): RGB => [r + 60, g + 60, b + 60];
 
-/** Os pontos medidos no chão viram volumes que, vistos de cima, formam a marca. */
+/** Os pontos medidos no chão viram volumes que, vistos de cima, formam a marca; depois, o nome é traçado embaixo. */
 export const sobre: CenaCabecalho = {
-  duracao: 7.6,
+  duracao: 9.4,
   calcularVista(tempo, compacta) {
     const doAlto = trecho(tempo, 4.6, 7.2);
     return {
       giro: misturar(-0.46, 0, doAlto),
       inclinacao: misturar(0.72, 1.5, doAlto),
-      largura: misturar(compacta ? 74 : 90, compacta ? 96 : 112, doAlto),
-      foco: [misturar(1, 0, doAlto), 0],
+      largura: misturar(compacta ? 74 : 90, compacta ? 111 : 126, doAlto),
+      foco: [misturar(1, 0, doAlto), misturar(0, 6.7, doAlto)],
       descida: compacta ? 2 : 0,
       // Girar com o mouse deformaria a marca pronta.
       soltura: 1 - doAlto,
@@ -138,5 +178,29 @@ export const sobre: CenaCabecalho = {
         );
       })
     );
+
+    NOME.forEach((contornos, i) => {
+      const comeco = INICIO_DO_NOME + i * 0.2;
+      const preenchido = trecho(tempo, comeco + 0.7, comeco + 1.3);
+      maquete.comOpacidade(1 - preenchido, () =>
+        contornos.forEach((contorno) =>
+          maquete.tracar(
+            noChao(fechar(contorno)),
+            trecho(tempo, comeco, comeco + 0.9),
+            CORES.campo,
+            calcularEspessuraDaMedicao(maquete)
+          )
+        )
+      );
+      maquete.comOpacidade(preenchido, () => {
+        ctx.beginPath();
+        for (const contorno of contornos) {
+          maquete.percorrer(noChao(contorno));
+          ctx.closePath();
+        }
+        ctx.fillStyle = CORES.tinta;
+        ctx.fill("evenodd");
+      });
+    });
   },
 };

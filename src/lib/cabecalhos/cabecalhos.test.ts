@@ -7,6 +7,7 @@ import { criarPincelFalso } from "@/lib/casos-imovel/pincel-falso";
 import type { CenaCabecalho, IdCenaCabecalho } from "./cena";
 import { CENAS } from "./cenas";
 import { SEGMENTOS } from "./cenas/segmentos";
+import { NOME } from "./cenas/sobre";
 import { DESENHOS } from "./desenhos";
 import { volumesDoProjeto } from "./desenhos/projetos/terraplenagem";
 import { criarRetangulo, desenharVolume } from "./volumes";
@@ -85,6 +86,22 @@ describe("cabeçalho de Sobre", () => {
     );
     expect(giro).toBe(0);
     expect(soltura).toBe(0);
+  });
+
+  it.each([
+    ["no celular", true, 360, 250],
+    ["no computador", false, 1440 * 0.6, 440],
+  ])("termina com o nome inteiro à vista %s", (_lugar, compacta, largura, altura) => {
+    const { duracao, calcularVista } = CENAS.sobre;
+    const vista = calcularVista(duracao, compacta);
+    const escala = largura / vista.largura;
+    const descida = vista.descida ?? 0;
+    const pontos = NOME.flat(2);
+    const pe = Math.max(...pontos.map(([, y]) => y)) - vista.foco[1] + descida;
+    const beirada = Math.max(...pontos.map(([x]) => Math.abs(x)));
+    expect(NOME).toHaveLength("QUADRAT".length);
+    expect(pe * escala).toBeLessThan(altura / 2 - 16);
+    expect(beirada * escala).toBeLessThan(largura / 2 - 16);
   });
 });
 
