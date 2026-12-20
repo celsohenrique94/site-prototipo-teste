@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ModeloPaginaServico } from "@/components/ModeloPaginaServico";
 import { LISTA_SERVICOS, buscarServicoPorSlug } from "@/content/catalogo/servicos";
+import { IMAGEM_COMPARTILHAMENTO } from "@/content/site";
 
 interface PropriedadesPaginaDetalheServico {
   params: Promise<{ slug: string }>;
@@ -27,6 +28,7 @@ export async function generateMetadata({
       title: servico.tituloSeo,
       description: servico.descricaoSeo,
       url: canonica,
+      images: [IMAGEM_COMPARTILHAMENTO],
     },
   };
 }

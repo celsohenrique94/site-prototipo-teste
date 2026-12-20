@@ -50,7 +50,7 @@ export function PainelVisualSolucoes({
             {listarDestaques(servicoAtivo).map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-2 text-xs leading-5 text-azulGeloClaro"
+                className="flex items-start gap-2 text-sm leading-5 text-azulGeloClaro"
               >
                 <CheckIcon
                   size={14}

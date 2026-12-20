@@ -1,10 +1,11 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, MotionConfig } from "motion/react";
 import { CONTEUDO_INICIO } from "@/content/paginas/inicio";
+import { BotaoPausaVideo } from "@/components/BotaoPausaVideo";
 import { classeBotao } from "@/components/ui/Botao";
 import { CURVA_ANIMACAO } from "@/lib/animacao";
 
@@ -18,6 +19,7 @@ function acompanharPreferencia(avisar: () => void) {
 
 export function SecaoHero() {
   const { hero } = CONTEUDO_INICIO;
+  const videoRef = useRef<HTMLVideoElement>(null);
   // O servidor não conhece a preferência: a página nasce com o vídeo nos dois lados e só depois troca pela foto.
   const prefereMovimentoReduzido = useSyncExternalStore(
     acompanharPreferencia,
@@ -44,6 +46,7 @@ export function SecaoHero() {
         />
       ) : (
         <video
+          ref={videoRef}
           autoPlay
           loop
           muted
@@ -97,6 +100,8 @@ export function SecaoHero() {
           </motion.div>
         </MotionConfig>
       </div>
+
+      {!prefereMovimentoReduzido && <BotaoPausaVideo videoRef={videoRef} />}
     </section>
   );
 }

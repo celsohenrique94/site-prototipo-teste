@@ -12,6 +12,7 @@ import { classeBotao } from "@/components/ui/Botao";
 import {
   CHAMADA_ORCAMENTO,
   DADOS_SITE,
+  IMAGEM_COMPARTILHAMENTO,
   SEO_PAGINAS,
   montarLinkWhatsApp,
 } from "@/content/site";
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
     title: SEO_PAGINAS.contato.titulo,
     description: SEO_PAGINAS.contato.descricao,
     url: SEO_PAGINAS.contato.canonica,
+    images: [IMAGEM_COMPARTILHAMENTO],
   },
 };
 
@@ -86,7 +88,7 @@ export default function PaginaContato() {
                         href={montarLinkWhatsApp()}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-tinta transition-colors duration-150 hover:text-cobalto"
+                        className="inline-flex items-center min-h-11 text-tinta transition-colors duration-150 hover:text-cobalto"
                       >
                         {DADOS_SITE.telefoneWhatsAppExibicao}
                       </a>
@@ -100,7 +102,7 @@ export default function PaginaContato() {
                     <dd className="mt-1 subtitulo3 text-tinta">
                       <a
                         href={`mailto:${DADOS_SITE.email}`}
-                        className="text-tinta transition-colors duration-150 hover:text-cobalto"
+                        className="inline-flex items-center min-h-11 text-tinta transition-colors duration-150 hover:text-cobalto"
                       >
                         {DADOS_SITE.email}
                       </a>

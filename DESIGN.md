@@ -42,6 +42,7 @@ O site deve transmitir a segurança técnica de uma empresa que cuida do projeto
 - **Números de sequência (`01`, `02`):** grandes (30 px), em `600` e azuis: `#1D277A` sobre fundo claro, `#9EADF5` sobre fundo escuro ou cobalto. O site não usa fonte monoespaçada.
 
 ### Regras Tipográficas
+- Texto corrido com 15 px ou mais. Selos, legendas e trilha com 13 px; só os nomes de etapa, em quatro ou cinco colunas no celular, usam 12 px.
 - Sem itálico em toda a interface (`font-style: normal`).
 - Títulos e subtítulos em `500`, com entreletra de no máximo `-0.02em`: o tom é firme, não agressivo. Botões em `600`; `700` só nos números de destaque.
 - Títulos com `text-wrap: balance` e textos corridos com `text-wrap: pretty` para evitar palavras órfãs.
@@ -78,7 +79,7 @@ O site deve transmitir a segurança técnica de uma empresa que cuida do projeto
 - **Do terreno à obra (`SecaoCenaTerreno`):** cena 3D em cinco etapas, logo antes de "O que fazemos". Ocupa uma tela, toca sozinha e nunca prende a rolagem. As etapas são clicáveis. O fundo vai do escuro ao claro passando pelo azul.
 - **Explorador de serviços (`SecaoSolucoes`):** lista à esquerda com números grandes em Manrope `600`, azuis, e estado ativo em `#141A38` + acento `#1D277A`; à direita, a maquete animada do serviço escolhido, a mesma do cabeçalho da página dele, com painel chanfrado na base. No celular, a maquete abre dentro do item tocado.
 - **Qual é o seu caso? (`SecaoCasos`):** seis situações de regularização em faixa Azul Cobalto. A escolhida mostra uma maquete branca em quatro etapas clicáveis (2D, `src/lib/casos-imovel/`, uma cena por arquivo) e o link para a página do serviço. Laranja só na medição; azul-claro só no que ficou regular. No celular, a maquete abre logo abaixo da situação tocada. As medidas são de exemplo, calculadas pelo próprio desenho, e um teste confere se o texto repete os mesmos números.
-- **Quem conta com a nossa engenharia (`SecaoSegmentos`):** um só território em maquete, com uma área para cada tipo de cliente (`src/lib/cabecalhos/cenas/segmentos.ts`). Cada área é medida em laranja e ganha vida enquanto a linha do item dela enche. Os nomes ficam escritos nas ruas, menos no celular, onde não se leriam.
+- **Quem conta com a nossa engenharia (`SecaoSegmentos`):** um só território em maquete, com uma área para cada tipo de cliente (`src/lib/cabecalhos/cenas/segmentos.ts`). Cada área é medida em laranja e ganha vida enquanto a linha do item dela enche. Os nomes ficam escritos nas ruas, menos no celular, onde não se leriam. No celular, a lista mostra só os nomes, em duas colunas.
 - **Por que a Quadrat (`SecaoPorQue`):** a folha do projeto, deitada, recebe a medição, os vistos dos órgãos, a assinatura da ART e o andamento, um para cada motivo da lista (`desenhos/inicio/por-que.ts`).
 - **Acordeão (`AcordeaoPerguntas`):** baseado em `@radix-ui/react-accordion`, sem caixas individuais — lista contínua com régua superior de 2 px em `#141A38` e divisórias horizontais.
 - **Formulário (`FormularioOrcamento`):** moldura única nítida em `#141A38` (2 px), inputs com cantos retos e borda escura definida, foco nítido em `#1D277A`, validação inline sem alertas nativos.
@@ -107,7 +108,7 @@ Todo movimento precisa ter **propósito funcional**, respeitar a **frequência d
 
 - **Largura máxima de conteúdo:** `1280px` (`max-w-7xl`), com respiro horizontal progressivo (`16px` mobile → `24px` tablet → `32px` desktop).
 - **Alternância limpa de atmosferas na Home:**
-  1. Abertura fotográfica imersiva (`#141A38` + foto real em tela cheia), só com título curto, uma linha de apoio e um botão para os serviços
+  1. Abertura fotográfica imersiva (`#141A38` + foto real em tela cheia), só com título curto, uma linha de apoio e um botão para os serviços; o vídeo tem botão de pausa no canto
   2. Apresentação e números (`#F4F4F1` + foto real + bloco chanfrado `#1D277A`)
   3. Cena do terreno à obra (de `#141A38` a `#F4F4F1`, encerrada com a frase da marca)
   4. Explorador interativo dos nove serviços (`#FFFFFF` + palco escuro)

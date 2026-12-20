@@ -5,7 +5,11 @@ import { BarraNavegacao } from "@/components/BarraNavegacao";
 import { Rodape } from "@/components/Rodape";
 import { BarraWhatsAppMobile } from "@/components/BarraWhatsAppMobile";
 import { AvisoLgpd } from "@/components/AvisoLgpd";
-import { DADOS_SITE, SEO_PAGINAS } from "@/content/site";
+import {
+  DADOS_SITE,
+  IMAGEM_COMPARTILHAMENTO,
+  SEO_PAGINAS,
+} from "@/content/site";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -40,18 +44,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     siteName: DADOS_SITE.nomeMarca,
-    images: [
-      {
-        url: "/images/servico-topografia.png",
-        width: 1536,
-        height: 1024,
-        alt: "Equipe de topografia da Quadrat Engenharia e Topografia",
-      },
-    ],
+    images: [IMAGEM_COMPARTILHAMENTO],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/images/servico-topografia.png"],
   },
 };
 

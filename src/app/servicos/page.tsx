@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CabecalhoPagina } from "@/components/CabecalhoPagina";
 import { ListaServicos } from "@/components/ListaServicos";
 import { SecaoCtaFinal } from "@/components/SecaoCtaFinal";
-import { SEO_PAGINAS } from "@/content/site";
+import { IMAGEM_COMPARTILHAMENTO, SEO_PAGINAS } from "@/content/site";
 import { GRUPOS_SERVICOS, listarServicosPorGrupo } from "@/content/catalogo/servicos";
 
 export const metadata: Metadata = {
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     title: SEO_PAGINAS.servicos.titulo,
     description: SEO_PAGINAS.servicos.descricao,
     url: SEO_PAGINAS.servicos.canonica,
+    images: [IMAGEM_COMPARTILHAMENTO],
   },
 };
 

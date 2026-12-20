@@ -63,7 +63,7 @@ export function SeletorSolucoes({
                 />
               )}
 
-              <div className="relative z-10 flex items-center gap-4">
+              <div className="relative z-10 flex items-center gap-3 sm:gap-4">
                 <span
                   className={cn(
                     "shrink-0 w-10 text-3xl leading-none font-semibold tracking-tight tabular-nums transition-colors duration-150",
@@ -76,7 +76,7 @@ export function SeletorSolucoes({
                   <span className="block titulo5">{servico.titulo}</span>
                   <span
                     className={cn(
-                      "block mt-0.5 text-xs leading-5 transition-colors duration-150 sm:text-sm",
+                      "block mt-0.5 text-sm leading-5 transition-colors duration-150",
                       ativo ? "text-azulGelo" : "text-ardosiaClara"
                     )}
                   >

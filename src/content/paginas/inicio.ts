@@ -146,7 +146,7 @@ export const CONTEUDO_INICIO = {
       "Engenharia que tira o seu projeto do papel e regulariza o seu imóvel.",
     rotuloCta: "Conheça nossos serviços",
     video: "/videos/hero-quadrat-teste.mp4",
-    imagem: "/images/hero-topografo.png",
+    imagem: "/images/hero-topografo.webp",
     textoAlternativoImagem:
       "Profissional da Quadrat Engenharia e Topografia medindo uma obra em campo",
   },

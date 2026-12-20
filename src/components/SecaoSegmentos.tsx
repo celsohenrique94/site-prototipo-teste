@@ -26,11 +26,11 @@ export function SecaoSegmentos() {
         <CenaCabecalho id="segmentos" />
       </div>
 
-      <ul className="grid grid-cols-1 gap-x-8 gap-y-8 max-w-7xl mx-auto px-4 pt-6 pb-14 sm:px-6 md:grid-cols-2 md:pb-20 lg:grid-cols-4 lg:gap-y-10 lg:px-8">
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-6 max-w-7xl mx-auto px-4 pt-6 pb-14 sm:px-6 md:gap-x-8 md:gap-y-8 md:pb-20 lg:grid-cols-4 lg:gap-y-10 lg:px-8">
         {segmentos.itens.map((item, indice) => (
           <li
             key={item.titulo}
-            className="relative pt-5 border-t border-white/20"
+            className="relative pt-3 border-t border-white/20 md:pt-5"
           >
             <span
               aria-hidden="true"
@@ -38,7 +38,7 @@ export function SecaoSegmentos() {
               style={{ transform: `scaleX(var(--etapa-${indice}, 0))` }}
             />
             <h3 className="titulo4 text-white">{item.titulo}</h3>
-            <p className="mt-2 corpo6 text-azulGelo">{item.descricao}</p>
+            <p className="hidden mt-2 corpo6 text-azulGelo md:block">{item.descricao}</p>
           </li>
         ))}
       </ul>

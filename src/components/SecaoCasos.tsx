@@ -159,7 +159,7 @@ export function SecaoCasos({ casos }: PropriedadesSecaoCasos) {
                     aria-current={indice === etapaAtual ? "step" : undefined}
                     onClick={() => irPara(indice)}
                     className={cn(
-                      "block w-full min-h-11 text-left text-xs font-semibold cursor-pointer transition-colors duration-200 hover:text-white focus-visible:outline-white lg:text-sm",
+                      "block w-full min-h-11 text-left text-[0.75rem] font-semibold cursor-pointer transition-colors duration-200 hover:text-white focus-visible:outline-white lg:text-sm",
                       indice === etapaAtual ? "text-white" : "text-azulGelo"
                     )}
                   >

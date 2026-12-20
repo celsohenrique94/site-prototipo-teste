@@ -54,6 +54,14 @@ export const ITENS_NAVEGACAO_PRINCIPAL: ItemNavegacao[] = [
   { rotulo: "Contato", caminho: "/contato" },
 ];
 
+/** Aparece quando alguém compartilha um link. O openGraph de cada página substitui o do layout, então todas precisam citar. */
+export const IMAGEM_COMPARTILHAMENTO = {
+  url: "/images/compartilhamento.png",
+  width: 1200,
+  height: 630,
+  alt: DADOS_SITE.textoAlternativoLogo,
+};
+
 export const SEO_PAGINAS = {
   inicio: {
     titulo:

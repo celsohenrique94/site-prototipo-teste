@@ -149,7 +149,7 @@ export function SecaoCenaTerreno() {
                       aria-current={atual ? "step" : undefined}
                       onClick={() => motorRef.current?.irPara(indice)}
                       className={cn(
-                        "block w-full min-h-11 text-left text-xs font-semibold cursor-pointer transition-opacity duration-300 hover:opacity-100 focus-visible:outline-current md:text-sm",
+                        "block w-full min-h-11 text-left text-[0.75rem] font-semibold cursor-pointer transition-opacity duration-300 hover:opacity-100 focus-visible:outline-current md:text-sm",
                         atual ? "opacity-100" : "opacity-70"
                       )}
                     >

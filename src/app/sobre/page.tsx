@@ -7,7 +7,7 @@ import { SecaoCtaFinal } from "@/components/SecaoCtaFinal";
 import { SecaoEtapas } from "@/components/SecaoEtapas";
 import { DesenhoServico } from "@/components/servico/DesenhoServico";
 import { Selo } from "@/components/ui/Selo";
-import { SEO_PAGINAS } from "@/content/site";
+import { IMAGEM_COMPARTILHAMENTO, SEO_PAGINAS } from "@/content/site";
 import { CONTEUDO_SOBRE } from "@/content/paginas/sobre";
 
 export const metadata: Metadata = {
@@ -18,6 +18,7 @@ export const metadata: Metadata = {
     title: SEO_PAGINAS.sobre.titulo,
     description: SEO_PAGINAS.sobre.descricao,
     url: SEO_PAGINAS.sobre.canonica,
+    images: [IMAGEM_COMPARTILHAMENTO],
   },
 };
 

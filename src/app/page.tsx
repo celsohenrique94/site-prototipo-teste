@@ -11,7 +11,11 @@ import {
   LISTA_SERVICOS,
   listarCasosRegularizacao,
 } from "@/content/catalogo/servicos";
-import { DADOS_SITE, SEO_PAGINAS } from "@/content/site";
+import {
+  DADOS_SITE,
+  IMAGEM_COMPARTILHAMENTO,
+  SEO_PAGINAS,
+} from "@/content/site";
 
 export const metadata: Metadata = {
   title: SEO_PAGINAS.inicio.titulo,
@@ -21,6 +25,7 @@ export const metadata: Metadata = {
     title: SEO_PAGINAS.inicio.titulo,
     description: SEO_PAGINAS.inicio.descricao,
     url: SEO_PAGINAS.inicio.canonica,
+    images: [IMAGEM_COMPARTILHAMENTO],
   },
 };
 

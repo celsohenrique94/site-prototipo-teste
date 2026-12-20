@@ -48,12 +48,12 @@ export function Rodape() {
             <p className="legendaMonoMedia uppercase tracking-wider text-tinta">
               Navegação
             </p>
-            <ul className="flex flex-col gap-1 mt-2">
+            <ul className="flex flex-col mt-2 md:gap-1">
               {ITENS_NAVEGACAO_PRINCIPAL.map((item) => (
                 <li key={item.caminho}>
                   <Link
                     href={item.caminho}
-                    className="inline-flex items-center py-0.5 corpo6 text-corpo transition-colors duration-150 hover:text-cobalto"
+                    className="inline-flex items-center min-h-11 py-0.5 corpo6 text-corpo transition-colors duration-150 hover:text-cobalto md:min-h-0"
                   >
                     {item.rotulo}
                   </Link>
@@ -67,12 +67,12 @@ export function Rodape() {
             <p className="legendaMonoMedia uppercase tracking-wider text-tinta">
               Serviços
             </p>
-            <ul className="columns-2 gap-x-4 mt-2 md:columns-1 lg:columns-2">
+            <ul className="gap-x-4 mt-2 min-[360px]:columns-2 md:columns-1 lg:columns-2">
               {LISTA_SERVICOS.map((servico) => (
-                <li key={servico.slug} className="mb-1 break-inside-avoid">
+                <li key={servico.slug} className="break-inside-avoid md:mb-1">
                   <Link
                     href={`/servicos/${servico.slug}`}
-                    className="inline-flex items-center py-0.5 corpo6 text-corpo transition-colors duration-150 hover:text-cobalto"
+                    className="inline-flex items-center min-h-11 py-0.5 corpo6 text-corpo transition-colors duration-150 hover:text-cobalto md:min-h-0"
                   >
                     {servico.titulo}
                   </Link>
@@ -86,7 +86,7 @@ export function Rodape() {
             <p className="legendaMonoMedia uppercase tracking-wider text-tinta">
               Contato
             </p>
-            <ul className="flex flex-col gap-1 mt-2">
+            <ul className="flex flex-col mt-2 md:gap-1">
               <li>
                 <a
                   href={linkWhatsApp}
@@ -98,7 +98,7 @@ export function Rodape() {
                       service: "geral",
                     })
                   }
-                  className="inline-flex items-center py-0.5 corpo6 font-semibold text-tinta transition-colors duration-150 hover:text-cobalto"
+                  className="inline-flex items-center min-h-11 py-0.5 corpo6 font-semibold text-tinta transition-colors duration-150 hover:text-cobalto md:min-h-0"
                 >
                   {DADOS_SITE.telefoneWhatsAppExibicao}
                 </a>
@@ -106,7 +106,7 @@ export function Rodape() {
               <li>
                 <a
                   href={`mailto:${DADOS_SITE.email}`}
-                  className="inline-flex items-center py-0.5 text-xs font-medium text-cobalto transition-colors duration-150 hover:text-tinta"
+                  className="inline-flex items-center min-h-11 py-0.5 text-sm font-medium text-cobalto transition-colors duration-150 hover:text-tinta md:min-h-0"
                 >
                   {/* No tablet o e-mail não cabe em uma linha: só pode quebrar depois do @. */}
                   <span>
@@ -127,13 +127,13 @@ export function Rodape() {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 legendaMono text-ardosiaClara">
             <Link
               href="/politica-de-privacidade"
-              className="transition-colors duration-150 hover:text-tinta"
+              className="inline-flex items-center min-h-11 transition-colors duration-150 hover:text-tinta md:min-h-0"
             >
               Privacidade
             </Link>
             <Link
               href="/termos"
-              className="transition-colors duration-150 hover:text-tinta"
+              className="inline-flex items-center min-h-11 transition-colors duration-150 hover:text-tinta md:min-h-0"
             >
               Termos de Uso
             </Link>
