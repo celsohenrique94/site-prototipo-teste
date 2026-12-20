@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { CONTEUDO_INICIO } from "@/content/paginas/inicio";
+import { QuadroImagem } from "@/components/QuadroImagem";
 import { Selo } from "@/components/ui/Selo";
 import { classeBotao } from "@/components/ui/Botao";
 
@@ -14,16 +14,12 @@ export function SecaoApresentacao() {
           {/* Fotografia real + faixa editorial sobreposta */}
           <div className="lg:col-span-6">
             <div className="relative">
-              <div className="relative overflow-hidden w-full aspect-[4/3] bg-tinta">
-                <Image
-                  src={apresentacao.imagem}
-                  alt={apresentacao.textoAlternativoImagem}
-                  fill
-                  loading="lazy"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center"
-                />
-              </div>
+              <QuadroImagem
+                caminho={apresentacao.imagem}
+                textoAlternativo={apresentacao.textoAlternativoImagem}
+                legendaPlaceholder={apresentacao.legendaPlaceholder}
+                comBorda
+              />
 
               {/* Bloco geométrico chanfrado sobreposto à imagem */}
               <div className="chanfro-quadrat-sm relative z-10 mt-4 p-5 bg-cobalto text-white sm:w-[82%] sm:-mt-14 sm:ml-auto sm:p-6">

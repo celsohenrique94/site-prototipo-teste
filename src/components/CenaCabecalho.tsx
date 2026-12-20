@@ -6,10 +6,17 @@ import { cn } from "@/lib/estilos";
 
 interface PropriedadesCenaCabecalho {
   id: IdCenaCabecalho;
+  /** Gradiente que dissolve a cena no fundo, para haver texto ao lado. */
+  comVeu?: boolean;
+  className?: string;
 }
 
-/** Maquete animada do cabeçalho: abaixo do texto no celular, ao lado dele no computador. */
-export function CenaCabecalho({ id }: PropriedadesCenaCabecalho) {
+/** Maquete animada. No cabeçalho, fica abaixo do texto no celular e ao lado dele no computador. */
+export function CenaCabecalho({
+  id,
+  comVeu = CENAS_COM_VEU.has(id),
+  className,
+}: PropriedadesCenaCabecalho) {
   const telaRef = useRef<HTMLCanvasElement>(null);
   const [situacao, setSituacao] = useState<
     "carregando" | "pronta" | "indisponivel"
@@ -17,7 +24,7 @@ export function CenaCabecalho({ id }: PropriedadesCenaCabecalho) {
 
   useEffect(() => {
     const tela = telaRef.current;
-    // O cabeçalho inteiro acompanha o mouse e recebe o andamento das etapas.
+    // A seção inteira acompanha o mouse e recebe o andamento das etapas.
     const palco = tela?.closest("section");
     if (!tela || !palco) return;
 
@@ -45,13 +52,12 @@ export function CenaCabecalho({ id }: PropriedadesCenaCabecalho) {
       aria-hidden="true"
       className={cn(
         "relative h-[250px] transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-[340px] lg:absolute lg:inset-0 lg:h-auto",
-        situacao === "pronta" ? "opacity-100" : "opacity-0"
+        situacao === "pronta" ? "opacity-100" : "opacity-0",
+        className
       )}
     >
       <canvas ref={telaRef} className="block w-full h-full" />
-      {CENAS_COM_VEU.has(id) && (
-        <div className="veu-cabecalho absolute inset-0" />
-      )}
+      {comVeu && <div className="veu-cabecalho absolute inset-0" />}
     </div>
   );
 }

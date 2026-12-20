@@ -46,9 +46,8 @@ export interface RegistroServico {
   grupo: GrupoServico;
   descricaoCurta: string;
   apresentacao: string;
-  imagem?: { caminho: string; textoAlternativo: string };
-  /** Maquete animada do cabeçalho, para serviços sem foto. */
-  cena?: IdCenaCabecalho;
+  /** Maquete animada do cabeçalho e da lista da página inicial. */
+  cena: IdCenaCabecalho;
   casos?: CasoRegularizacao[];
   secoes: SecaoServico[];
   processo?: { titulo: string; etapas: EtapaProcesso[] };
@@ -73,10 +72,7 @@ export const LISTA_SERVICOS: RegistroServico[] = [
       "Medição do terreno, georreferenciamento de imóveis e locação de obras",
     apresentacao:
       "Medimos o terreno com a precisão que cada finalidade exige e entregamos plantas, memoriais e arquivos digitais prontos para projeto, aprovação e cartório.",
-    imagem: {
-      caminho: "/images/servico-topografia.png",
-      textoAlternativo: "Topógrafo da Quadrat medindo um terreno em campo",
-    },
+    cena: "topografia",
     secoes: [
       {
         id: "levantamento-topografico",
@@ -169,11 +165,7 @@ export const LISTA_SERVICOS: RegistroServico[] = [
       "Drone, laser scanning e batimetria para áreas, construções e corpos d'água",
     apresentacao:
       "Registramos em três dimensões grandes áreas, construções e o fundo de rios e reservatórios, e transformamos esses dados em plantas, modelos e volumes.",
-    imagem: {
-      caminho: "/images/servico-aerofotogrametria.png",
-      textoAlternativo:
-        "Profissional da Quadrat fazendo o mapeamento aéreo de uma região",
-    },
+    cena: "mapeamento",
     secoes: [
       {
         id: "aerofotogrametria",
@@ -420,11 +412,7 @@ export const LISTA_SERVICOS: RegistroServico[] = [
     descricaoCurta: "Controle técnico para a obra seguir o projeto aprovado",
     apresentacao:
       "Acompanhamos a execução para que a obra saia como foi projetada e aprovada, no prazo e no custo previstos.",
-    imagem: {
-      caminho: "/images/hero-topografo.png",
-      textoAlternativo:
-        "Profissional da Quadrat conferindo medidas em uma obra",
-    },
+    cena: "acompanhamento",
     secoes: [
       {
         id: "acompanhamento",

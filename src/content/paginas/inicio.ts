@@ -161,9 +161,9 @@ export const CONTEUDO_INICIO = {
       "A partir do levantamento topográfico, desenvolvemos os projetos, conduzimos as aprovações e licenças, acompanhamos a obra e, quando o imóvel tem pendências, cuidamos da regularização até o registro em cartório.",
       "Reunir essas etapas em uma só equipe evita retrabalho: a medição que serve ao projeto é a mesma que sustenta o processo na prefeitura e o memorial no cartório.",
     ],
-    imagem: "/images/servico-topografia.png",
-    textoAlternativoImagem:
-      "Topógrafo da Quadrat fazendo um levantamento em área aberta",
+    imagem: undefined as string | undefined,
+    textoAlternativoImagem: "Equipe da Quadrat em um levantamento de campo",
+    legendaPlaceholder: "Inserir foto: equipe da Quadrat em campo",
     rotuloBotao: "Conheça a Quadrat",
   },
   numeros: {

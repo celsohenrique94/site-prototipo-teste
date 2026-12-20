@@ -83,11 +83,19 @@ describe("cabeçalho de Aprovações", () => {
   });
 });
 
+describe("cabeçalho de Topografia", () => {
+  it("só escreve as medidas quando o terreno já virou planta", () => {
+    expect(desenhar("topografia", 3, false).textos).toEqual([]);
+    const { textos } = desenhar("topografia", CENAS.topografia.duracao, false);
+    expect(new Set(textos).size).toBe(4);
+    for (const medida of textos) expect(medida).toMatch(/^\d+,\d{2} m$/);
+  });
+});
+
 describe("páginas de serviço", () => {
-  it("mostram uma foto ou uma maquete no cabeçalho, nunca as duas", () => {
-    for (const { slug, cena, imagem } of LISTA_SERVICOS) {
-      expect(Boolean(cena), slug).toBe(!imagem);
-    }
+  it("têm cada uma a sua maquete, sem repetir", () => {
+    const usadas = LISTA_SERVICOS.map(({ cena }) => cena);
+    expect(new Set(usadas).size).toBe(LISTA_SERVICOS.length);
   });
 });
 

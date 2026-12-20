@@ -15,6 +15,9 @@ interface OpcoesMotor {
   id: IdCenaCabecalho;
 }
 
+/** Parte da maquete que precisa estar na tela para a animação andar. */
+const PARTE_VISIVEL = 0.3;
+
 /** Toca a cena uma vez e para no resultado. Devolve a função que encerra tudo. */
 export function iniciarMotor({ palco, tela, id }: OpcoesMotor): () => void {
   const ctx = tela.getContext("2d");
@@ -90,7 +93,8 @@ export function iniciarMotor({ palco, tela, id }: OpcoesMotor): () => void {
 
   function aoMoverPonteiro(evento: PointerEvent) {
     if (prefereParado || evento.pointerType !== "mouse") return;
-    desvioDesejado = (evento.clientX / largura - 0.5) * 0.14;
+    const { left } = tela.getBoundingClientRect();
+    desvioDesejado = (limitar((evento.clientX - left) / largura) - 0.5) * 0.14;
     pedirQuadro();
   }
 
@@ -103,15 +107,18 @@ export function iniciarMotor({ palco, tela, id }: OpcoesMotor): () => void {
     ajustarTela();
     pintar();
   });
-  const observadorVisivel = new IntersectionObserver(([entrada]) => {
-    visivel = entrada.isIntersecting;
-    if (visivel) pedirQuadro();
-    else {
-      cancelAnimationFrame(quadro);
-      quadro = 0;
-      ultimoQuadro = 0;
-    }
-  });
+  const observadorVisivel = new IntersectionObserver(
+    ([entrada]) => {
+      visivel = entrada.intersectionRatio >= PARTE_VISIVEL;
+      if (visivel) pedirQuadro();
+      else {
+        cancelAnimationFrame(quadro);
+        quadro = 0;
+        ultimoQuadro = 0;
+      }
+    },
+    { threshold: PARTE_VISIVEL }
+  );
 
   palco.addEventListener("pointermove", aoMoverPonteiro);
   palco.addEventListener("pointerleave", aoSairPonteiro);

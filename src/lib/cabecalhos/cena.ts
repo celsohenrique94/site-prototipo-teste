@@ -10,7 +10,10 @@ export type IdCenaCabecalho =
   | "construcao"
   | "incorporacao"
   | "regularizacao"
-  | "reurb";
+  | "reurb"
+  | "topografia"
+  | "mapeamento"
+  | "acompanhamento";
 
 /** Cenas que ocupam a faixa toda e se fundem no fundo; as outras flutuam sobre ele. */
 export const CENAS_COM_VEU: ReadonlySet<IdCenaCabecalho> = new Set([

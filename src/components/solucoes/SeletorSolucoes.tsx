@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRightIcon, CheckIcon } from "@phosphor-icons/react";
@@ -6,6 +5,7 @@ import {
   listarDestaques,
   type RegistroServico,
 } from "@/content/catalogo/servicos";
+import { CenaCabecalho } from "@/components/CenaCabecalho";
 import { classeBotao } from "@/components/ui/Botao";
 import { cn } from "@/lib/estilos";
 import { CURVA_ANIMACAO } from "@/lib/animacao";
@@ -107,17 +107,9 @@ export function SeletorSolucoes({
                 transition={{ duration: 0.2, ease: CURVA_ANIMACAO }}
                 className="p-4 bg-papel lg:hidden"
               >
-                {servico.imagem && (
-                  <div className="relative overflow-hidden w-full mb-4 aspect-[16/10] bg-tinta">
-                    <Image
-                      src={servico.imagem.caminho}
-                      alt={servico.imagem.textoAlternativo}
-                      fill
-                      sizes="100vw"
-                      className="object-cover object-center"
-                    />
-                  </div>
-                )}
+                <div className="overflow-hidden mb-4 bg-tinta">
+                  <CenaCabecalho id={servico.cena} comVeu={false} />
+                </div>
                 <p className="corpo6 text-corpo">{servico.apresentacao}</p>
                 <ul className="flex flex-col gap-2 mt-4">
                   {listarDestaques(servico).map((item) => (

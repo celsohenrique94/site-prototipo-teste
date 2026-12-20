@@ -68,10 +68,7 @@ export function SecaoSolucoes({ servicos }: PropriedadesSecaoSolucoes) {
               aoSelecionar={setSlugSelecionado}
             />
 
-            <PainelVisualSolucoes
-              servicos={servicos}
-              servicoAtivo={servicoAtivo}
-            />
+            <PainelVisualSolucoes servicoAtivo={servicoAtivo} />
           </MotionConfig>
         </div>
       </div>

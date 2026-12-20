@@ -27,14 +27,6 @@ export async function generateMetadata({
       title: servico.tituloSeo,
       description: servico.descricaoSeo,
       url: canonica,
-      images: servico.imagem
-        ? [
-            {
-              url: servico.imagem.caminho,
-              alt: servico.imagem.textoAlternativo,
-            },
-          ]
-        : undefined,
     },
   };
 }
