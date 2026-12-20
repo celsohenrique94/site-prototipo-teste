@@ -324,6 +324,7 @@ export const LISTA_SERVICOS: RegistroServico[] = [
       "Alvarás, habite-se, licença ambiental, terraplenagem e EIV",
     apresentacao:
       "Cuidamos da tramitação que separa o projeto da obra liberada: reunimos os documentos, protocolamos, acompanhamos e respondemos às exigências até sair cada licença.",
+    cena: "aprovacoes",
     secoes: [
       {
         id: "aprovacao-de-projetos",
@@ -475,6 +476,7 @@ export const LISTA_SERVICOS: RegistroServico[] = [
     descricaoCurta: "Execução de obras com responsabilidade técnica",
     apresentacao:
       "Executamos obras com a mesma base que usamos nos projetos: o terreno medido com precisão, o projeto aprovado e a equipe de topografia no canteiro.",
+    cena: "construcao",
     secoes: [
       {
         id: "infraestrutura",
@@ -526,6 +528,7 @@ export const LISTA_SERVICOS: RegistroServico[] = [
     descricaoCurta: "Empreendimentos imobiliários, do terreno ao registro",
     apresentacao:
       "Desenvolvemos empreendimentos imobiliários do terreno ao registro. Como dominamos a topografia, os projetos, as aprovações e a obra, cada etapa é conduzida com controle técnico.",
+    cena: "incorporacao",
     secoes: [],
     processo: {
       titulo: "Como desenvolvemos um empreendimento",
@@ -588,6 +591,7 @@ export const LISTA_SERVICOS: RegistroServico[] = [
       "Usucapião, retificação, desmembramento e averbação de construção",
     apresentacao:
       "Imóvel irregular é difícil de vender com segurança, financiar, dar em garantia ou partilhar. Identificamos o caminho certo para o seu caso e cuidamos de toda a parte técnica, do levantamento ao cartório.",
+    cena: "regularizacao",
     casos: [
       {
         id: "reurb",
@@ -715,6 +719,7 @@ export const LISTA_SERVICOS: RegistroServico[] = [
       "Matrícula e título para quem vive em áreas sem aprovação ou registro",
     apresentacao:
       "A REURB incorpora bairros e loteamentos informais à cidade e garante o título de propriedade aos ocupantes. Já são mais de 2 mil lotes regularizados pela Quadrat por esse caminho.",
+    cena: "reurb",
     secoes: [
       {
         id: "modalidades",

@@ -73,10 +73,20 @@ describe("cabeçalho de Projetos de engenharia", () => {
   });
 });
 
-describe("serviços com maquete no cabeçalho", () => {
-  it("não têm foto, que ocuparia o mesmo lugar", () => {
+describe("cabeçalho de Aprovações", () => {
+  it("só cita órgãos que a página menciona", () => {
+    const { textos } = desenhar("aprovacoes", 1, false);
+    const servico = LISTA_SERVICOS.find(({ cena }) => cena === "aprovacoes");
+    const pagina = JSON.stringify(servico).toLowerCase();
+    expect(textos).toHaveLength(3);
+    for (const nome of textos) expect(pagina).toContain(nome.toLowerCase());
+  });
+});
+
+describe("páginas de serviço", () => {
+  it("mostram uma foto ou uma maquete no cabeçalho, nunca as duas", () => {
     for (const { slug, cena, imagem } of LISTA_SERVICOS) {
-      expect(Boolean(cena && imagem), slug).toBe(false);
+      expect(Boolean(cena), slug).toBe(!imagem);
     }
   });
 });

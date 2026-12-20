@@ -1,7 +1,24 @@
 import type { Ponto } from "@/lib/casos-imovel/geometria";
 import type { Maquete } from "@/lib/casos-imovel/maquete";
 
-export type IdCenaCabecalho = "servicos" | "sobre" | "contato" | "projetos";
+export type IdCenaCabecalho =
+  | "servicos"
+  | "sobre"
+  | "contato"
+  | "projetos"
+  | "aprovacoes"
+  | "construcao"
+  | "incorporacao"
+  | "regularizacao"
+  | "reurb";
+
+/** Cenas que ocupam a faixa toda e se fundem no fundo; as outras flutuam sobre ele. */
+export const CENAS_COM_VEU: ReadonlySet<IdCenaCabecalho> = new Set([
+  "servicos",
+  "sobre",
+  "contato",
+  "regularizacao",
+] as const);
 
 export interface Vista {
   giro: number;

@@ -1,20 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { IdCenaCabecalho } from "@/lib/cabecalhos/cena";
+import { CENAS_COM_VEU, type IdCenaCabecalho } from "@/lib/cabecalhos/cena";
 import { cn } from "@/lib/estilos";
 
 interface PropriedadesCenaCabecalho {
   id: IdCenaCabecalho;
-  /** Funde a cena no fundo escuro; dispensado quando a maquete já flutua sobre ele. */
-  comVeu?: boolean;
 }
 
 /** Maquete animada do cabeçalho: abaixo do texto no celular, ao lado dele no computador. */
-export function CenaCabecalho({
-  id,
-  comVeu = false,
-}: PropriedadesCenaCabecalho) {
+export function CenaCabecalho({ id }: PropriedadesCenaCabecalho) {
   const telaRef = useRef<HTMLCanvasElement>(null);
   const [situacao, setSituacao] = useState<
     "carregando" | "pronta" | "indisponivel"
@@ -54,7 +49,9 @@ export function CenaCabecalho({
       )}
     >
       <canvas ref={telaRef} className="block w-full h-full" />
-      {comVeu && <div className="veu-cabecalho absolute inset-0" />}
+      {CENAS_COM_VEU.has(id) && (
+        <div className="veu-cabecalho absolute inset-0" />
+      )}
     </div>
   );
 }

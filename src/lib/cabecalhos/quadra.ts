@@ -68,6 +68,18 @@ export const casas = MEDIDAS_DAS_CASAS.map(
 const DIVISAS_DA_FRENTE = [-62, -46, -30, -13, 13, 30.5, 46, 62];
 const DIVISAS_DO_FUNDO = [-56, -37, -18, 1.5, 20.5, 39.5, 58];
 
+const criarLotes = (divisas: number[], fundo: number, frente: number) =>
+  divisas
+    .slice(0, -1)
+    .map((inicio, i) => criarRetangulo(inicio, fundo, divisas[i + 1], frente));
+
+export const LOTES_VIZINHOS = [
+  ...criarLotes(DIVISAS_DO_FUNDO, FUNDO_DA_QUADRA, FUNDO_DOS_LOTES),
+  ...criarLotes(DIVISAS_DA_FRENTE, FUNDO_DOS_LOTES, FRENTE_DOS_LOTES).filter(
+    ([[inicio]]) => inicio !== LOTE[0][0]
+  ),
+];
+
 const muros = [
   ...DIVISAS_DA_FRENTE.flatMap((x) =>
     criarMuro([x, FUNDO_DOS_LOTES], [x, FRENTE_DOS_LOTES])

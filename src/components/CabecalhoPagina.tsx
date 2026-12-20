@@ -29,7 +29,7 @@ export function CabecalhoPagina({
         </p>
         {children}
       </div>
-      <CenaCabecalho id={cena} comVeu />
+      <CenaCabecalho id={cena} />
     </section>
   );
 }

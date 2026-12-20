@@ -55,6 +55,12 @@ interface OpcoesDocumento {
   opacidade?: number;
 }
 
+/** Construção desenhada dentro do lote, na miniatura da matrícula. */
+interface Construcao {
+  contorno: Poligono;
+  proporcao: number;
+}
+
 interface OpcoesFicha {
   lote: Poligono;
   posicao?: Ponto;
@@ -62,6 +68,7 @@ interface OpcoesFicha {
   chegou?: number;
   opacidade?: number;
   largura?: number;
+  construcao?: Construcao;
 }
 
 /**
@@ -557,6 +564,43 @@ export function criarMaquete(ctx: CanvasRenderingContext2D, fonte: string) {
     });
   }
 
+  function pintarFicha(
+    x: number,
+    y: number,
+    largura: number,
+    lote: Poligono,
+    construcao?: Construcao
+  ) {
+    const altura = largura * 1.32;
+    comSombra(10, 4, "rgba(11,13,60,.3)", () =>
+      pintarFolha(x, y, largura, altura)
+    );
+    const espaco: [number, number, number, number] = [
+      x + largura * 0.2,
+      y + altura * 0.12,
+      largura * 0.6,
+      altura * 0.46,
+    ];
+    const miniatura = reduzir(lote, espaco);
+    pintarForma(miniatura, "rgba(29,39,122,.16)");
+    contornar(fechar(miniatura), CORES.cobalto, 1.3);
+    if (construcao) {
+      const { contorno, proporcao } = construcao;
+      const casa = reduzir(contorno, espaco, lote);
+      comOpacidade(proporcao, () => pintarForma(casa, CORES.cobalto));
+      tracar(fechar(casa), proporcao, CORES.cobalto, 1.3);
+    }
+    ctx.fillStyle = "#B9BFD6";
+    [0.68, 0.78, 0.88].forEach((linha, i) =>
+      ctx.fillRect(
+        x + largura * 0.18,
+        y + altura * linha,
+        largura * (i === 2 ? 0.38 : 0.64),
+        Math.max(1.2, altura * 0.035)
+      )
+    );
+  }
+
   /** Matrícula pequena, presa ao lote por uma haste. */
   function desenharFicha(opcoes: OpcoesFicha) {
     const {
@@ -566,33 +610,18 @@ export function criarMaquete(ctx: CanvasRenderingContext2D, fonte: string) {
       chegou = 1,
       opacidade = 1,
       largura = Math.max(27, camera.escala * 5),
+      construcao,
     } = opcoes;
     comOpacidade(Math.min(limitar(chegou * 1.6), opacidade), () => {
-      const altura = largura * 1.32;
       const pe = projetar(...posicao, base);
       const topo = projetar(...posicao, base + 5.5 * chegou);
-      const x = topo[0] - largura / 2;
-      const y = topo[1] - altura;
       contornar([topo, pe], CORES.cobalto, 1.4);
-      comSombra(10, 4, "rgba(11,13,60,.3)", () =>
-        pintarFolha(x, y, largura, altura)
-      );
-      const miniatura = reduzir(lote, [
-        x + largura * 0.2,
-        y + altura * 0.12,
-        largura * 0.6,
-        altura * 0.46,
-      ]);
-      pintarForma(miniatura, "rgba(29,39,122,.16)");
-      contornar(fechar(miniatura), CORES.cobalto, 1.3);
-      ctx.fillStyle = "#B9BFD6";
-      [0.68, 0.78, 0.88].forEach((linha, i) =>
-        ctx.fillRect(
-          x + largura * 0.18,
-          y + altura * linha,
-          largura * (i === 2 ? 0.38 : 0.64),
-          Math.max(1.2, altura * 0.035)
-        )
+      pintarFicha(
+        topo[0] - largura / 2,
+        topo[1] - largura * 1.32,
+        largura,
+        lote,
+        construcao
       );
     });
   }
@@ -616,6 +645,8 @@ export function criarMaquete(ctx: CanvasRenderingContext2D, fonte: string) {
     desenharMarco,
     escreverNoChao,
     escreverMedida,
+    pintarFolha,
+    pintarFicha,
     reduzir,
     desenharDocumento,
     escrever,
