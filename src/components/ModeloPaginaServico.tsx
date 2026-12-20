@@ -29,6 +29,7 @@ export function ModeloPaginaServico({
         <SecaoEtapas
           titulo={servico.processo.titulo}
           etapas={servico.processo.etapas}
+          desenho={servico.processo.desenho}
         />
       )}
       <PerguntasServico perguntas={servico.perguntas} />

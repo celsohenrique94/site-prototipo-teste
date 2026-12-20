@@ -1,22 +1,46 @@
 import type { EtapaProcesso } from "@/content/catalogo/servicos";
+import type { IdDesenho } from "@/lib/cabecalhos/cena";
+import { DesenhoServico } from "@/components/servico/DesenhoServico";
 
 interface PropriedadesSecaoEtapas {
   titulo: string;
   etapas: readonly EtapaProcesso[];
+  /** Maquete que avança junto com as etapas. */
+  desenho?: IdDesenho;
 }
 
-export function SecaoEtapas({ titulo, etapas }: PropriedadesSecaoEtapas) {
+export function SecaoEtapas({
+  titulo,
+  etapas,
+  desenho,
+}: PropriedadesSecaoEtapas) {
   return (
     <section className="bg-cobalto text-white">
       <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 md:py-16 lg:px-8">
-        <h2 className="titulo2 text-white">{titulo}</h2>
+        {desenho ? (
+          <div className="grid grid-cols-1 items-center gap-x-12 gap-y-6 lg:grid-cols-12">
+            <h2 className="titulo2 text-white lg:col-span-5">{titulo}</h2>
+            <div className="lg:col-span-7">
+              <DesenhoServico id={desenho} className="bg-transparent" />
+            </div>
+          </div>
+        ) : (
+          <h2 className="titulo2 text-white">{titulo}</h2>
+        )}
 
         <ol className="grid grid-cols-1 gap-8 mt-10 lg:grid-cols-5 lg:gap-6">
           {etapas.map((etapa, indice) => (
             <li
               key={etapa.titulo}
-              className="grid grid-cols-[2.5rem_1fr] pt-4 border-t border-white/30 lg:block"
+              className="relative grid grid-cols-[2.5rem_1fr] pt-4 border-t border-white/30 lg:block"
             >
+              {desenho && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 -top-px h-0.5 origin-left bg-campo"
+                  style={{ transform: `scaleX(var(--etapa-${indice}, 0))` }}
+                />
+              )}
               <span
                 aria-hidden="true"
                 className="text-sm font-semibold numeroIndicador text-azulGelo"

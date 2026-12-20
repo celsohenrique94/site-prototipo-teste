@@ -9,20 +9,30 @@ const carregarDesenho = (id: IdDesenho) =>
 
 interface PropriedadesDesenhoServico {
   id: IdDesenho;
+  className?: string;
 }
 
 /** Maquete pequena que explica uma parte do serviço; toca quando aparece na tela. */
-export function DesenhoServico({ id }: PropriedadesDesenhoServico) {
+export function DesenhoServico({
+  id,
+  className,
+}: PropriedadesDesenhoServico) {
   const { telaRef, situacao } = useMaquete(id, carregarDesenho);
 
   if (situacao === "indisponivel") return null;
 
   return (
-    <div aria-hidden="true" className="h-[250px] bg-papel sm:h-[340px]">
+    <div
+      aria-hidden="true"
+      className={cn(
+        "relative w-full max-h-[378px] aspect-[10/7] bg-papel",
+        className
+      )}
+    >
       <canvas
         ref={telaRef}
         className={cn(
-          "block w-full h-full transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          "absolute inset-0 w-full h-full transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
           situacao === "pronta" ? "opacity-100" : "opacity-0"
         )}
       />

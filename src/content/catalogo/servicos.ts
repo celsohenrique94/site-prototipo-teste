@@ -52,7 +52,12 @@ export interface RegistroServico {
   cena: IdCenaCabecalho;
   casos?: CasoRegularizacao[];
   secoes: SecaoServico[];
-  processo?: { titulo: string; etapas: EtapaProcesso[] };
+  processo?: {
+    titulo: string;
+    etapas: EtapaProcesso[];
+    /** Maquete que avança junto com as etapas. */
+    desenho?: IdDesenho;
+  };
   perguntas: PerguntaServico[];
   tituloSeo: string;
   descricaoSeo: string;
@@ -180,6 +185,7 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         titulo: "Aerofotogrametria com drone",
         texto:
           "Mapeamos grandes áreas em poucas horas de voo. É especialmente útil em loteamentos, REURB, áreas rurais e obras de terraplenagem.",
+        desenho: "voo-de-drone",
         itens: [
           {
             titulo: "Ortofoto",
@@ -196,6 +202,7 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         titulo: "Laser scanning 3D",
         texto:
           "Capturamos milhões de pontos de edificações, indústrias e estruturas em poucas horas. O resultado é uma nuvem de pontos fiel ao que existe.",
+        desenho: "laser-scanning",
         itens: [
           { titulo: "Registro de como a obra ficou (as built)" },
           { titulo: "Modelagem BIM de edificações existentes" },
@@ -209,6 +216,7 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         titulo: "Batimetria",
         texto:
           "Medimos o fundo de rios, lagos, reservatórios, barragens e portos para obter profundidades, volumes e o relevo submerso.",
+        desenho: "batimetria",
         itens: [
           {
             titulo:
@@ -266,30 +274,35 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         titulo: "Projeto de drenagem",
         texto:
           "Dimensionamos o caminho da água da chuva para proteger lotes, vias e construções contra alagamento e erosão. O projeto define bocas de lobo, galerias, sarjetas, caixas de passagem e pontos de lançamento, com base na bacia e nas chuvas da região.",
+        desenho: "drenagem",
       },
       {
         id: "terraplenagem",
         titulo: "Projeto de terraplenagem",
         texto:
           "Definimos como o terreno será cortado, aterrado e nivelado. O projeto equilibra os volumes de corte e aterro, o que reduz o transporte de terra e o custo da obra, e serve de base para a licença exigida por muitos municípios.",
+        desenho: "terraplenagem",
       },
       {
         id: "pavimentacao",
         titulo: "Projeto de pavimentação",
         texto:
           "Projetamos ruas, acessos, pátios e estacionamentos conforme o tráfego previsto e o solo do local. O projeto conversa com a drenagem e a terraplenagem para o pavimento durar e a água escoar.",
+        desenho: "pavimentacao",
       },
       {
         id: "urbanistico",
         titulo: "Projeto urbanístico",
         texto:
           "Desenhamos loteamentos, desmembramentos e condomínios: quadras, lotes, ruas, áreas verdes e áreas institucionais. É a peça central para aprovar o empreendimento e registrá-lo em cartório.",
+        desenho: "urbanistico",
       },
       {
         id: "arquitetonico",
         titulo: "Projeto arquitetônico",
         texto:
           "Projetamos residências, edificações comerciais e ampliações, do estudo preliminar ao projeto legal para a prefeitura. Também desenhamos construções que já existem, quando é preciso regularizá-las.",
+        desenho: "arquitetonico",
       },
     ],
     perguntas: [
@@ -331,12 +344,14 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         titulo: "Aprovação de projetos",
         texto:
           "Aprovamos projetos de edificação, loteamento, desmembramento e infraestrutura na prefeitura e nas concessionárias de água, esgoto e energia. Antes de protocolar, conferimos o plano diretor, o zoneamento e o código de obras, o que diminui as idas e vindas.",
+        desenho: "aprovacao-de-projetos",
       },
       {
         id: "alvaras",
         titulo: "Alvarás e habite-se",
         texto:
           "Conduzimos o pedido de cada alvará necessário ao empreendimento, do início ao fim da obra.",
+        desenho: "alvaras",
         itens: [
           {
             titulo: "Alvará de construção",
@@ -355,18 +370,21 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         titulo: "Licença de terraplenagem",
         texto:
           "Muitos municípios exigem autorização para movimentar terra, mesmo sem obra vinculada. Preparamos o projeto, o levantamento do terreno, a definição do destino do material excedente e a ART, e acompanhamos o processo até a liberação.",
+        desenho: "licenca-de-terraplenagem",
       },
       {
         id: "licenca-ambiental",
         titulo: "Licença ambiental",
         texto:
           "Identificamos a modalidade de licença do seu empreendimento, elaboramos ou coordenamos os estudos exigidos e acompanhamos o processo no órgão competente.",
+        desenho: "licenca-ambiental",
       },
       {
         id: "estudo-de-impacto-de-vizinhanca",
         titulo: "Estudo de Impacto de Vizinhança (EIV)",
         texto:
           "É exigido por lei municipal para empreendimentos que podem alterar a vida no entorno, como condomínios, loteamentos, galpões e comércios de grande porte. Elaboramos o estudo e o relatório e propomos medidas para reduzir ou compensar os impactos.",
+        desenho: "impacto-de-vizinhanca",
       },
     ],
     perguntas: [
@@ -427,6 +445,7 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         titulo: "Acompanhamento de obra",
         texto:
           "Atuamos ao lado do proprietário ou do empreendedor durante a construção.",
+        desenho: "medicao-de-servicos",
         itens: [
           { titulo: "Locação da obra, dos lotes, das vias e das redes" },
           { titulo: "Controle de cotas, alinhamentos e volumes de terra" },
@@ -443,6 +462,7 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         titulo: "Fiscalização de obras",
         texto:
           "Fiscalizamos obras de terceiros em nome do contratante: registramos ocorrências, conferimos qualidade e quantidades e apontamos o que precisa ser corrigido.",
+        desenho: "fiscalizacao",
       },
     ],
     perguntas: [
@@ -479,24 +499,28 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         titulo: "Obras de infraestrutura",
         texto:
           "Terraplenagem, drenagem, pavimentação e redes para loteamentos, condomínios e áreas industriais.",
+        desenho: "infraestrutura",
       },
       {
         id: "edificacoes",
         titulo: "Edificações",
         texto:
           "Construção, reforma e ampliação de edificações residenciais, comerciais e industriais.",
+        desenho: "edificacoes",
       },
       {
         id: "gestao-da-obra",
         titulo: "Gestão da obra",
         texto:
           "Planejamento, orçamento, cronograma, compras e controle de qualidade, com ART de execução.",
+        desenho: "gestao-da-obra",
       },
       {
         id: "do-alvara-a-averbacao",
         titulo: "Do alvará à averbação",
         texto:
           "Cuidamos dos alvarás antes da obra e, ao final, do habite-se e da averbação da construção na matrícula.",
+        desenho: "do-alvara-a-averbacao",
       },
     ],
     perguntas: [
@@ -528,6 +552,7 @@ export const LISTA_SERVICOS: RegistroServico[] = [
     secoes: [],
     processo: {
       titulo: "Como desenvolvemos um empreendimento",
+      desenho: "processo-incorporacao",
       etapas: [
         {
           titulo: "Estudo do terreno",
@@ -636,30 +661,35 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         titulo: "Usucapião",
         texto:
           "Quem tem a posse de um imóvel por tempo suficiente, de forma contínua e sem contestação, pode se tornar proprietário. Elaboramos a planta e o memorial descritivo com ART e colhemos as assinaturas dos vizinhos de divisa. A parte jurídica é conduzida por advogado, o seu ou um parceiro indicado.",
+        desenho: "usucapiao",
       },
       {
         id: "retificacao-de-area",
         titulo: "Retificação de área",
         texto:
           "Corrigimos a matrícula quando as medidas, a área ou as divisas não correspondem ao terreno real. Fazemos o levantamento, a planta e o memorial com ART, colhemos a concordância dos vizinhos e acompanhamos o processo até a averbação.",
+        desenho: "retificacao-de-area",
       },
       {
         id: "desmembramento-e-unificacao",
         titulo: "Desmembramento, desdobro e unificação",
         texto:
           "Dividimos um terreno em dois ou mais imóveis, ou unimos lotes vizinhos em um só. Cuidamos do levantamento, do projeto, da aprovação na prefeitura e da abertura das novas matrículas.",
+        desenho: "desmembramento-e-unificacao",
       },
       {
         id: "regularizacao-da-construcao",
         titulo: "Regularização e averbação da construção",
         texto:
           "Muitas casas e prédios foram construídos ou ampliados sem aprovação, ou nunca entraram na matrícula. Fazemos o levantamento do que existe, o projeto de regularização, a aprovação e o habite-se, e apoiamos a averbação no cartório.",
+        desenho: "regularizacao-da-construcao",
       },
       {
         id: "imoveis-rurais",
         titulo: "Regularização de imóveis rurais",
         texto:
           "Reunimos o que a propriedade precisa para ficar em dia e apta para venda, partilha e crédito rural.",
+        desenho: "imoveis-rurais",
         itens: [
           { titulo: "Georreferenciamento e certificação no INCRA" },
           { titulo: "Atualização do CCIR, o cadastro do imóvel no INCRA" },
@@ -727,11 +757,13 @@ export const LISTA_SERVICOS: RegistroServico[] = [
             titulo: "REURB-S, de interesse social",
             texto:
               "Para núcleos ocupados principalmente por população de baixa renda. Os custos ficam com o poder público, que pode contratar empresas técnicas.",
+            desenho: "reurb-s",
           },
           {
             titulo: "REURB-E, de interesse específico",
             texto:
               "Para os demais casos. É contratada e paga pelos interessados, como moradores, associações ou loteadores.",
+            desenho: "reurb-e",
           },
         ],
       },
@@ -740,10 +772,12 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         titulo: "Quem atendemos",
         texto:
           "Prefeituras, associações de moradores e proprietários. Atuamos em São José dos Pinhais, na Região Metropolitana de Curitiba e em outros estados, conforme a lei e o procedimento de cada município.",
+        desenho: "quem-atendemos",
       },
     ],
     processo: {
       titulo: "Do diagnóstico à matrícula",
+      desenho: "processo-reurb",
       etapas: [
         {
           titulo: "Diagnóstico",

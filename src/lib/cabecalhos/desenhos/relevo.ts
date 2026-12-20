@@ -12,7 +12,7 @@ const PASSO = 2;
 
 type Altura = (x: number, y: number) => number;
 
-interface Tons {
+export interface Tons {
   escuro: RGB;
   claro: RGB;
 }
@@ -31,7 +31,8 @@ for (let x = -MEIA_LARGURA; x < MEIA_LARGURA; x += PASSO) {
 
 interface OpcoesSuperficie {
   altura: Altura;
-  tons?: Tons;
+  /** Uma cor só ou uma para cada ponto do terreno. */
+  tons?: Tons | ((x: number, y: number) => Tons);
   /** Deixa de fora as partes do terreno que não interessam. */
   incluir?: (x: number, y: number) => boolean;
 }
@@ -57,8 +58,10 @@ export function desenharSuperficie(maquete: Maquete, opcoes: OpcoesSuperficie) {
         (-subidaX * DIRECAO_LUZ[0] - subidaY * DIRECAO_LUZ[1] + DIRECAO_LUZ[2]) /
         Math.hypot(subidaX, subidaY, 1);
       const brilho = limitar((luz - 0.35) / 0.55);
-      const canais = tons.escuro.map((canal, i) =>
-        Math.round(misturar(canal, tons.claro[i], brilho))
+      const { escuro, claro } =
+        typeof tons === "function" ? tons(meioX, meioY) : tons;
+      const canais = escuro.map((canal, i) =>
+        Math.round(misturar(canal, claro[i], brilho))
       );
       const face = [
         [x, y],

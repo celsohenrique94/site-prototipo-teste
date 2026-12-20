@@ -61,6 +61,7 @@ export function SecoesServico({ secoes }: PropriedadesSecoesServico) {
                   <div className="lg:col-span-5">
                     <h2 className="titulo3 text-tinta">{titulo}</h2>
                     <p className="mt-4 corpoDestaque text-corpo">{texto}</p>
+                    {itens && <ListaDeItens itens={itens} />}
                   </div>
                   <div className="mt-2 lg:col-span-7 lg:mt-0">
                     <DesenhoServico id={desenho} />

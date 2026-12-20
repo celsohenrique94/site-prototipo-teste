@@ -5,6 +5,7 @@ import { criarPincelFalso } from "@/lib/casos-imovel/pincel-falso";
 import type { CenaCabecalho, IdCenaCabecalho } from "./cena";
 import { CENAS } from "./cenas";
 import { DESENHOS } from "./desenhos";
+import { volumesDoProjeto } from "./desenhos/projetos/terraplenagem";
 import { criarRetangulo, desenharVolume } from "./volumes";
 
 const animacoes = Object.entries({ ...CENAS, ...DESENHOS });
@@ -101,14 +102,64 @@ describe("desenho da planta e memorial", () => {
   });
 });
 
+describe("desenho do projeto de terraplenagem", () => {
+  it("equilibra o corte e o aterro, como diz o texto da página", () => {
+    const { corte, aterro } = volumesDoProjeto;
+    expect(corte).toBeGreaterThan(0);
+    expect(Math.round(corte)).toBe(Math.round(aterro));
+  });
+});
+
+describe("desenhos das etapas do processo", () => {
+  const processos = LISTA_SERVICOS.flatMap(({ slug, processo }) =>
+    processo ? [{ slug, ...processo }] : []
+  );
+
+  it.each(processos)(
+    "em $slug, têm um fim para cada etapa e terminam com a última",
+    ({ etapas, desenho }) => {
+      const { fins = [], duracao } = DESENHOS[desenho!];
+      expect(fins).toHaveLength(etapas.length);
+      expect(fins).toEqual([...new Set(fins)].sort((a, b) => a - b));
+      expect(fins.at(-1)).toBe(duracao);
+    }
+  );
+});
+
+describe("palavras escritas nos desenhos", () => {
+  it.each([
+    ["pavimentacao", ["Solo", "Sub-base", "Base", "Asfalto"]],
+    ["urbanistico", ["Área verde", "Institucional"]],
+    ["edificacoes", ["Residencial", "Comercial", "Industrial"]],
+    ["do-alvara-a-averbacao", ["Alvará", "Habite-se", "Matrícula"]],
+    ["quem-atendemos", ["Prefeitura", "Associação", "Proprietário"]],
+    ["reurb-s", ["Prefeitura"]],
+  ] as const)("%s termina com todos os nomes à mostra", (id, nomes) => {
+    const cena = DESENHOS[id];
+    const { textos } = desenharCena(cena, cena.duracao, true);
+    expect([...new Set(textos)].sort()).toEqual([...nomes].sort());
+  });
+});
+
 describe("páginas de serviço", () => {
+  it("têm desenho em todas as seções e processos", () => {
+    for (const { slug, secoes, processo } of LISTA_SERVICOS) {
+      for (const { id, desenho, itens = [] } of secoes) {
+        const desenhada = desenho ?? itens[0]?.desenho;
+        expect(desenhada, `${slug}#${id}`).toBeDefined();
+      }
+      if (processo) expect(processo.desenho, slug).toBeDefined();
+    }
+  });
+
   it("usam cada desenho uma única vez", () => {
-    const usados = LISTA_SERVICOS.flatMap(({ secoes }) =>
-      secoes.flatMap(({ desenho, itens = [] }) => [
+    const usados = LISTA_SERVICOS.flatMap(({ secoes, processo }) => [
+      processo?.desenho,
+      ...secoes.flatMap(({ desenho, itens = [] }) => [
         desenho,
         ...itens.map((item) => item.desenho),
-      ])
-    ).filter(Boolean);
+      ]),
+    ]).filter(Boolean);
     expect(usados.sort()).toEqual(Object.keys(DESENHOS).sort());
   });
 
