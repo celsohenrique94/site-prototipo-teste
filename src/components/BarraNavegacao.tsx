@@ -110,7 +110,7 @@ export function BarraNavegacao() {
             className={classeBotao({
               variante: "whatsapp",
               tamanho: "sm",
-              className: "min-h-11",
+              className: "hidden min-h-11 md:inline-flex",
             })}
           >
             <WhatsappLogoIcon size={18} weight="fill" aria-hidden="true" />
