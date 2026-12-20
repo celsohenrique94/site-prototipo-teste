@@ -8,7 +8,7 @@ Documento oficial de direção visual, tipografia, geometria, componentes e movi
 
 **Identidade:** Engenharia de precisão, presença sólida em campo e linguagem arquitetônica brasileira.
 
-O site deve transmitir a segurança técnica de uma empresa de topografia com frota própria de sensores avançados (CHCNAV, Leica e DJI) — no mesmo patamar institucional de grandes empresas de engenharia e infraestrutura (`Priner`, `TSE Engenharia`, `TPF Engenharia`), mantendo foco central em **Topografia** e conduzindo o visitante ao contato pelo WhatsApp de maneira natural e sem insistência.
+O site deve transmitir a segurança técnica de uma empresa que cuida do projeto ou do imóvel **do terreno ao registro**: mede, projeta, aprova, constrói e regulariza — no mesmo patamar institucional de grandes empresas de engenharia e infraestrutura (`Priner`, `TSE Engenharia`, `TPF Engenharia`). Por decisão do contratante, **não lista equipamentos nem cita marcas ou modelos**, e dá destaque à **regularização de imóveis**, conduzindo o visitante ao contato pelo WhatsApp de maneira natural e sem insistência.
 
 - **Clima geral:** Sóbrio, preciso, fotográfico e arquitetônico.
 - **Relação entre texto e imagem:** Conteúdo e fotografia trabalham envolvidos entre si (composições em largura total, sobreposições editoriais e contraste direto), nunca como “caixinhas soltas” desconectadas do contexto de campo.
@@ -38,7 +38,7 @@ O site deve transmitir a segurança técnica de uma empresa de topografia com fr
 
 ### Famílias Tipográficas
 - **Fonte principal (UI, títulos e corpo):** **Manrope** (`400`, `500`, `600`, `700`) — sem serifa, formal, geométrica com refinamento arquitetônico contemporâneo (evolução sutil sobre a Public Sans, mantendo a mesma seriedade institucional com leitura mais limpa e autoral).
-- **Fonte técnica auxiliar:** **IBM Plex Mono** (`400`, `500`) — uso **estritamente funcional** apenas em números tabulares, especificações técnicas de equipamentos e códigos numéricos de sequência (`01`, `02`).
+- **Fonte técnica auxiliar:** **IBM Plex Mono** (`400`, `500`) — uso **estritamente funcional** apenas em números tabulares e códigos numéricos de sequência (`01`, `02`).
   - **Restrição:** não usar monospace em links de navegação, breadcrumbs, rodapé ou rótulos genéricos de texto corrido.
 
 ### Regras Tipográficas
@@ -70,8 +70,10 @@ O site deve transmitir a segurança técnica de uma empresa de topografia com fr
 
 - **Cabeçalho (`BarraNavegacao`):** barra limpa fixa no topo, fundo branco translúcido, linha inferior nítida (`rgba(11, 13, 20, 0.18)`), rota ativa marcada por barra inferior de 2 px em Azul Cobalto (`#1D277A`) e um único CTA sóbrio à direita.
 - **Botões (`Botao`):** cantos retos, foco visível de 2 px em `#1D277A`, feedback físico sutil no clique (`scale(0.98)`). Primário em Azul Cobalto `#1D277A` escurecendo para `#0B0D14` no hover; secundário branco com borda `#0B0D14` invertendo para fundo `#0B0D14` no hover.
-- **Cards clicáveis (Serviços e áreas):** borda única definida (`rgba(11, 13, 20, 0.22)`), fechando em `#0B0D14` no hover com micro-zoom suave na fotografia e deslocamento discreto na seta. Sem sombra sólida deslocada.
-- **Explorador de soluções (`SecaoSolucoesTopografia`):** lista numerada limpa à esquerda com estado ativo em `#0B0D14` + acento `#1D277A`; à direita, fotografia real em grande formato com painel chanfrado sobreposto na base e transição fluida entre soluções.
+- **Lista de serviços (`ListaServicos`):** só tipografia, sem fotos: grupo à esquerda (Medir o terreno, Projetar e aprovar, Construir e incorporar, Regularizar o imóvel) e serviços à direita, com régua superior de 2 px e divisórias finas.
+- **Página de serviço (`ModeloPaginaServico`):** cabeçalho escuro (com foto quando houver, com o prisma quando não houver), seções com âncora própria, etapas numeradas em faixa Azul Cobalto (`SecaoEtapas`) e leis e prazos no acordeão de perguntas. Na regularização, "Qual é o seu caso?" vem logo após o cabeçalho.
+- **Cards clicáveis (áreas em Quem somos):** borda única definida (`rgba(11, 13, 20, 0.22)`), fechando em `#0B0D14` no hover com micro-zoom suave na fotografia e deslocamento discreto na seta. Sem sombra sólida deslocada.
+- **Explorador de serviços (`SecaoSolucoes`):** lista numerada limpa à esquerda com estado ativo em `#0B0D14` + acento `#1D277A`; à direita, fotografia em grande formato (ou o prisma da marca, quando não houver foto) com painel chanfrado sobreposto na base e transição fluida entre soluções.
 - **Acordeão (`AcordeaoPerguntas`):** baseado em `@radix-ui/react-accordion`, sem caixas individuais — lista contínua com régua superior de 2 px em `#0B0D14` e divisórias horizontais.
 - **Formulário (`FormularioOrcamento`):** moldura única nítida em `#0B0D14` (2 px), inputs com cantos retos e borda escura definida, foco nítido em `#1D277A`, validação inline sem alertas nativos.
 - **Rodapé (`Rodape`):** compacto, fundo Mineral Claro (`#F4F4F1`), linha superior de 2 px em `#0B0D14`, serviços organizados em 2 colunas enxutas e barra inferior em linha única sem coordenadas decorativas.
@@ -98,10 +100,10 @@ Todo movimento precisa ter **propósito funcional**, respeitar a **frequência d
 - **Largura máxima de conteúdo:** `1280px` (`max-w-7xl`), com respiro horizontal progressivo (`16px` mobile → `24px` tablet → `32px` desktop).
 - **Alternância limpa de atmosferas na Home:**
   1. Abertura fotográfica imersiva (`#0B0D14` + foto real em tela cheia)
-  2. Apresentação em campo (`#F4F4F1` + foto real + bloco chanfrado `#1D277A`)
-  3. Explorador interativo de soluções em Topografia (`#FFFFFF` + palco fotográfico escuro)
+  2. Apresentação e números (`#F4F4F1` + foto real + bloco chanfrado `#1D277A`)
+  3. Explorador interativo dos nove serviços (`#FFFFFF` + palco escuro)
   4. Segmentos atendidos (`#0B0D14` + prisma sutil da marca)
-  5. Frota própria em ação (`#F4F4F1` + vitrine fotográfica real dos sensores)
+  5. Por que a Quadrat (`#F4F4F1` + lista tipográfica)
   6. Cena do terreno à obra (de `#0B0D14` a `#F4F4F1`, encerrada com a frase da marca)
   7. Chamada final chanfrada (`#FFFFFF` envolvendo bloco `#0B0D14`)
 - **Conversão para WhatsApp sem excesso:** presente apenas nos pontos de decisão naturais (cabeçalho fixo, abertura da Home, páginas de serviço/contato, CTA final e barra mobile).

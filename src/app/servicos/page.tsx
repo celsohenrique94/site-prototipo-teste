@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { CabecalhoPagina } from "@/components/CabecalhoPagina";
-import { ListaEditorialServicos } from "@/components/ListaEditorialServicos";
+import { ListaServicos } from "@/components/ListaServicos";
 import { SecaoCtaFinal } from "@/components/SecaoCtaFinal";
-import { Selo } from "@/components/ui/Selo";
 import { SEO_PAGINAS } from "@/content/site";
 import { GRUPOS_SERVICOS, listarServicosPorGrupo } from "@/content/catalogo/servicos";
 
@@ -18,9 +17,6 @@ export const metadata: Metadata = {
 };
 
 export default function PaginaServicos() {
-  const servicosGeotecnologia = listarServicosPorGrupo("geotecnologia");
-  const servicosEngenharia = listarServicosPorGrupo("engenharia-incorporacao");
-
   return (
     <main id="conteudo-principal" className="bg-white">
       <CabecalhoPagina
@@ -28,59 +24,32 @@ export default function PaginaServicos() {
           { rotulo: "Início", caminho: "/" },
           { rotulo: "Serviços" },
         ]}
-        sobretitulo="Soluções técnicas"
+        sobretitulo="O que fazemos"
         titulo="Serviços"
-        introducao="Atuação completa em topografia, mapeamento 3D, batimetria e georreferenciamento, além de frentes independentes em engenharia e incorporação."
+        introducao="Medimos, projetamos, aprovamos, construímos e regularizamos. Os serviços podem ser contratados juntos ou separadamente."
       />
 
-      <section aria-labelledby="group-geo-heading" className="bg-white">
-        <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 md:py-16 lg:px-8">
-          <div className="mb-8">
-            <Selo tom="azul">Área 01</Selo>
+      <div className="flex flex-col gap-12 max-w-7xl mx-auto px-4 py-12 sm:px-6 md:gap-16 md:py-16 lg:px-8">
+        {GRUPOS_SERVICOS.map((grupo) => (
+          <section
+            key={grupo.id}
+            aria-labelledby={`grupo-${grupo.id}`}
+            className="grid grid-cols-1 gap-x-12 gap-y-5 lg:grid-cols-12"
+          >
             <h2
-              id="group-geo-heading"
-              className="mt-2 titulo2 text-tinta"
+              id={`grupo-${grupo.id}`}
+              className="titulo4 text-cobalto lg:col-span-4 lg:pt-7"
             >
-              {GRUPOS_SERVICOS.geotecnologia.titulo}
+              {grupo.titulo}
             </h2>
-          </div>
+            <div className="lg:col-span-8">
+              <ListaServicos servicos={listarServicosPorGrupo(grupo.id)} />
+            </div>
+          </section>
+        ))}
+      </div>
 
-          <ListaEditorialServicos
-            servicos={servicosGeotecnologia}
-            rotuloPrevia="Topografia e geotecnologia"
-          />
-        </div>
-      </section>
-
-      <section aria-labelledby="group-eng-heading" className="bg-papel">
-        <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 md:py-16 lg:px-8">
-          <div className="mb-8">
-            <Selo tom="azul">Áreas independentes</Selo>
-            <h2
-              id="group-eng-heading"
-              className="mt-2 titulo2 text-tinta"
-            >
-              {GRUPOS_SERVICOS["engenharia-incorporacao"].titulo}
-            </h2>
-            {GRUPOS_SERVICOS["engenharia-incorporacao"].observacao && (
-              <p className="max-w-3xl mt-4 pt-3 corpo3 text-tinta border-t-2 border-tinta">
-                {GRUPOS_SERVICOS["engenharia-incorporacao"].observacao}
-              </p>
-            )}
-          </div>
-
-          <ListaEditorialServicos
-            servicos={servicosEngenharia}
-            rotuloPrevia="Engenharia e Incorporação"
-          />
-        </div>
-      </section>
-
-      <SecaoCtaFinal
-        titulo="Precisa de apoio para definir o levantamento ideal?"
-        descricao="Conte qual é o objetivo do seu projeto pelo WhatsApp. Nossa equipe técnica indica a metodologia mais adequada e prepara o orçamento."
-        origemRastreamento="servicos_index_cta"
-      />
+      <SecaoCtaFinal origemRastreamento="servicos_index_cta" />
     </main>
   );
 }

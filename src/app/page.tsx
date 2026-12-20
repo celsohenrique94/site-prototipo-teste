@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import { SecaoHero } from "@/components/SecaoHero";
 import { SecaoApresentacao } from "@/components/SecaoApresentacao";
-import { SecaoSolucoesTopografia } from "@/components/SecaoSolucoesTopografia";
+import { SecaoSolucoes } from "@/components/SecaoSolucoes";
 import { SecaoSegmentos } from "@/components/SecaoSegmentos";
-import { SecaoFrotaDestaque } from "@/components/SecaoFrotaDestaque";
+import { SecaoPorQue } from "@/components/SecaoPorQue";
 import { SecaoCenaTerreno } from "@/components/SecaoCenaTerreno";
 import { SecaoCtaFinal } from "@/components/SecaoCtaFinal";
-import { CONTEUDO_INICIO } from "@/content/paginas/inicio";
-import { listarServicosPorGrupo } from "@/content/catalogo/servicos";
-import { listarEquipamentosPorSlugs } from "@/content/catalogo/tecnologia";
+import { LISTA_SERVICOS } from "@/content/catalogo/servicos";
 import { DADOS_SITE, SEO_PAGINAS } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -40,14 +38,6 @@ const dadosEstruturadosNegocio = {
 };
 
 export default function PaginaInicial() {
-  const servicosTopografia = listarServicosPorGrupo("geotecnologia");
-  const servicosIndependentes = listarServicosPorGrupo(
-    "engenharia-incorporacao"
-  );
-  const equipamentosDestaque = listarEquipamentosPorSlugs([
-    ...CONTEUDO_INICIO.frotaDestaque.slugsDestaque,
-  ]);
-
   return (
     <main id="conteudo-principal" className="bg-white">
       <script
@@ -60,31 +50,23 @@ export default function PaginaInicial() {
       {/* 1. Abertura fotográfica de apresentação */}
       <SecaoHero />
 
-      {/* 2. A Quadrat em campo: foto + credenciais sobrepostas + apresentação */}
+      {/* 2. Apresentação da empresa e números */}
       <SecaoApresentacao />
 
-      {/* 3. Explorador interativo de soluções em Topografia */}
-      <SecaoSolucoesTopografia
-        servicosTopografia={servicosTopografia}
-        servicosIndependentes={servicosIndependentes}
-      />
+      {/* 3. Explorador interativo dos serviços */}
+      <SecaoSolucoes servicos={LISTA_SERVICOS} />
 
       {/* 4. Segmentos atendidos em fundo escuro de alto contraste */}
       <SecaoSegmentos />
 
-      {/* 5. Vitrine fotográfica da frota própria */}
-      <SecaoFrotaDestaque equipamentos={equipamentosDestaque} />
+      {/* 5. Motivos para contratar a Quadrat */}
+      <SecaoPorQue />
 
       {/* 6. Cena animada: do terreno medido à obra */}
       <SecaoCenaTerreno />
 
       {/* 7. Chamada final */}
-      <SecaoCtaFinal
-        titulo={CONTEUDO_INICIO.ctaFinal.titulo}
-        descricao={CONTEUDO_INICIO.ctaFinal.descricao}
-        rotuloBotao={CONTEUDO_INICIO.ctaFinal.rotuloBotao}
-        origemRastreamento="home_final_cta"
-      />
+      <SecaoCtaFinal origemRastreamento="home_final_cta" />
     </main>
   );
 }

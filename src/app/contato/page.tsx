@@ -9,7 +9,12 @@ import { FormularioOrcamento } from "@/components/FormularioOrcamento";
 import { AcordeaoPerguntas } from "@/components/AcordeaoPerguntas";
 import { Selo } from "@/components/ui/Selo";
 import { classeBotao } from "@/components/ui/Botao";
-import { DADOS_SITE, SEO_PAGINAS, montarLinkWhatsApp } from "@/content/site";
+import {
+  CHAMADA_ORCAMENTO,
+  DADOS_SITE,
+  SEO_PAGINAS,
+  montarLinkWhatsApp,
+} from "@/content/site";
 import { CONTEUDO_CONTATO } from "@/content/paginas/contato";
 
 export const metadata: Metadata = {
@@ -31,9 +36,9 @@ export default function PaginaContato() {
           { rotulo: "Início", caminho: "/" },
           { rotulo: "Contato" },
         ]}
-        sobretitulo="Atendimento técnico"
-        titulo={CONTEUDO_CONTATO.titulo}
-        introducao={CONTEUDO_CONTATO.introducao}
+        sobretitulo="Contato"
+        titulo={CHAMADA_ORCAMENTO.titulo}
+        introducao={CHAMADA_ORCAMENTO.descricao}
       />
 
       {/* Canais e Formulário */}

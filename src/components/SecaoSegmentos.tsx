@@ -18,18 +18,17 @@ export function SecaoSegmentos() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 py-14 sm:px-6 md:py-20 lg:px-8">
-        <div className="max-w-2xl">
-          <Selo tom="escuro">{segmentos.sobretitulo}</Selo>
-          <h2
-            id="home-segments-heading"
-            className="mt-3 titulo2 text-white"
-          >
-            {segmentos.titulo}
-          </h2>
-          <p className="mt-3 corpo3 text-azulGelo">{segmentos.introducao}</p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-x-10 gap-y-8 mt-12 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-12">
+          <div className="max-w-2xl mb-4 md:col-span-2 lg:mb-0">
+            <Selo tom="escuro">{segmentos.sobretitulo}</Selo>
+            <h2
+              id="home-segments-heading"
+              className="mt-3 titulo2 text-white"
+            >
+              {segmentos.titulo}
+            </h2>
+            <p className="mt-3 corpo3 text-azulGelo">{segmentos.introducao}</p>
+          </div>
           {segmentos.itens.map((item) => (
             <div
               key={item.titulo}

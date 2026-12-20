@@ -61,14 +61,14 @@ export function Rodape() {
             </ul>
           </div>
 
-          {/* Serviços em 2 colunas compactas */}
+          {/* Serviços em 2 colunas; no tablet, em 1, porque os nomes longos não cabem */}
           <div className="md:col-span-4">
             <p className="legendaMonoMedia uppercase tracking-wider text-tinta">
               Serviços
             </p>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-1 mt-2">
+            <ul className="columns-2 gap-x-4 mt-2 md:columns-1 lg:columns-2">
               {LISTA_SERVICOS.map((servico) => (
-                <li key={servico.slug}>
+                <li key={servico.slug} className="mb-1 break-inside-avoid">
                   <Link
                     href={`/servicos/${servico.slug}`}
                     className="inline-flex items-center py-0.5 corpo6 text-corpo transition-colors duration-150 hover:text-cobalto"
@@ -116,7 +116,7 @@ export function Rodape() {
 
         <div className="flex flex-col items-start justify-between gap-2 mt-6 pt-4 border-t border-tinta/15 sm:flex-row sm:items-center">
           <p className="legendaMono text-ardosiaClara">
-            © 2026 {DADOS_SITE.nomeMarca}
+            © 2026 {DADOS_SITE.razaoSocial} · CNPJ&nbsp;{DADOS_SITE.cnpj}
           </p>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 legendaMono text-ardosiaClara">

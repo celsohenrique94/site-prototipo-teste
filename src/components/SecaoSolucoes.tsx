@@ -10,25 +10,19 @@ import { Selo } from "@/components/ui/Selo";
 import { classeBotao } from "@/components/ui/Botao";
 import { SeletorSolucoes } from "@/components/solucoes/SeletorSolucoes";
 import { PainelVisualSolucoes } from "@/components/solucoes/PainelVisualSolucoes";
-import { FaixaFrentesIndependentes } from "@/components/solucoes/FaixaFrentesIndependentes";
 
-interface PropriedadesSecaoSolucoesTopografia {
-  servicosTopografia: RegistroServico[];
-  servicosIndependentes: RegistroServico[];
+interface PropriedadesSecaoSolucoes {
+  servicos: RegistroServico[];
 }
 
-export function SecaoSolucoesTopografia({
-  servicosTopografia,
-  servicosIndependentes,
-}: PropriedadesSecaoSolucoesTopografia) {
+export function SecaoSolucoes({ servicos }: PropriedadesSecaoSolucoes) {
   const [slugSelecionado, setSlugSelecionado] = useState<string>(
-    servicosTopografia[0]?.slug ?? ""
+    servicos[0]?.slug ?? ""
   );
   const prefereMovimentoReduzido = useReducedMotion();
 
   const servicoAtivo =
-    servicosTopografia.find((item) => item.slug === slugSelecionado) ??
-    servicosTopografia[0];
+    servicos.find((item) => item.slug === slugSelecionado) ?? servicos[0];
 
   if (!servicoAtivo) return null;
 
@@ -66,23 +60,21 @@ export function SecaoSolucoesTopografia({
           </Link>
         </div>
 
-        {/* Explorador interativo de soluções em Topografia */}
+        {/* Explorador interativo dos serviços */}
         <div className="grid grid-cols-1 gap-8 mt-10 lg:grid-cols-12 lg:gap-0 lg:items-stretch">
           <SeletorSolucoes
-            servicos={servicosTopografia}
+            servicos={servicos}
             servicoAtivo={servicoAtivo}
             aoSelecionar={setSlugSelecionado}
             prefereMovimentoReduzido={prefereMovimentoReduzido}
           />
 
           <PainelVisualSolucoes
-            servicos={servicosTopografia}
+            servicos={servicos}
             servicoAtivo={servicoAtivo}
             prefereMovimentoReduzido={prefereMovimentoReduzido}
           />
         </div>
-
-        <FaixaFrentesIndependentes servicos={servicosIndependentes} />
       </div>
     </section>
   );

@@ -2,23 +2,17 @@
 
 import Link from "next/link";
 import { ArrowUpRightIcon, WhatsappLogoIcon } from "@phosphor-icons/react";
-import { montarLinkWhatsApp } from "@/content/site";
+import { CHAMADA_ORCAMENTO, montarLinkWhatsApp } from "@/content/site";
 import { registrarEvento } from "@/lib/rastreamento";
 import { classeBotao } from "@/components/ui/Botao";
 import { MarcaPrisma } from "@/components/ui/MarcaPrisma";
 
 interface PropriedadesSecaoCtaFinal {
-  titulo: string;
-  descricao?: string;
-  rotuloBotao?: string;
   assuntoWhatsApp?: string;
   origemRastreamento: string;
 }
 
 export function SecaoCtaFinal({
-  titulo,
-  descricao,
-  rotuloBotao = "Pedir orçamento no WhatsApp",
   assuntoWhatsApp,
   origemRastreamento,
 }: PropriedadesSecaoCtaFinal) {
@@ -32,10 +26,10 @@ export function SecaoCtaFinal({
         />
 
         <div className="relative z-10 max-w-2xl">
-          <h2 className="titulo2 text-white">{titulo}</h2>
-          {descricao && (
-            <p className="mt-3 corpoDestaque text-azulGelo">{descricao}</p>
-          )}
+          <h2 className="titulo2 text-white">{CHAMADA_ORCAMENTO.titulo}</h2>
+          <p className="mt-3 corpoDestaque text-azulGelo">
+            {CHAMADA_ORCAMENTO.descricao}
+          </p>
         </div>
 
         <div className="relative z-10 flex flex-col gap-3 w-full shrink-0 sm:flex-row sm:w-auto">
@@ -56,7 +50,7 @@ export function SecaoCtaFinal({
             })}
           >
             <WhatsappLogoIcon size={20} weight="fill" aria-hidden="true" />
-            <span>{rotuloBotao}</span>
+            <span>{CHAMADA_ORCAMENTO.rotuloBotao}</span>
             <ArrowUpRightIcon size={18} weight="bold" aria-hidden="true" />
           </a>
 

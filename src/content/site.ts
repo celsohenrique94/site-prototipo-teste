@@ -1,5 +1,7 @@
 export const DADOS_SITE = {
   nomeMarca: "Quadrat Engenharia e Topografia",
+  razaoSocial: "Quadrat Incorporação e Geotecnologias Ltda",
+  cnpj: "45.905.226/0001-70",
   tagline: "Precisão que transforma dados em decisões.",
   urlSite: "https://quadratengenharia.com",
   logo: "/images/logo-quadrat.png",
@@ -33,6 +35,13 @@ export function montarLinkWhatsApp(
   return `https://api.whatsapp.com/send/?phone=${DADOS_SITE.numeroWhatsApp}&text=${encodeURIComponent(mensagem)}`;
 }
 
+export const CHAMADA_ORCAMENTO = {
+  titulo: "Vamos regularizar e tirar o seu projeto do papel?",
+  descricao:
+    "Conte qual é a situação do seu imóvel ou empreendimento. Analisamos a documentação, indicamos o melhor caminho e enviamos uma proposta com etapas e prazos.",
+  rotuloBotao: "Solicitar orçamento",
+} as const;
+
 export interface ItemNavegacao {
   rotulo: string;
   caminho: string;
@@ -41,7 +50,6 @@ export interface ItemNavegacao {
 export const ITENS_NAVEGACAO_PRINCIPAL: ItemNavegacao[] = [
   { rotulo: "Início", caminho: "/" },
   { rotulo: "Serviços", caminho: "/servicos" },
-  { rotulo: "Tecnologia", caminho: "/tecnologia" },
   { rotulo: "Sobre", caminho: "/sobre" },
   { rotulo: "Contato", caminho: "/contato" },
 ];
@@ -49,33 +57,27 @@ export const ITENS_NAVEGACAO_PRINCIPAL: ItemNavegacao[] = [
 export const SEO_PAGINAS = {
   inicio: {
     titulo:
-      "Quadrat Engenharia e Topografia | Topografia, Laser Scanning e Geotecnologia",
+      "Quadrat Engenharia e Topografia | Topografia, Projetos e Regularização de Imóveis",
     descricao:
-      "Levantamentos topográficos planialtimétricos, laser scanning 3D, batimetria, georreferenciamento, locação de obras e aerofotogrametria. Sede em São José dos Pinhais, PR, com atendimento em todo o Brasil.",
+      "Topografia, projetos de engenharia, aprovações, obras e regularização de imóveis, incluindo REURB. Sede em São José dos Pinhais, PR, com atendimento em todo o Brasil.",
     canonica: "/",
   },
   servicos: {
     titulo: "Serviços | Quadrat Engenharia e Topografia",
     descricao:
-      "Conheça os serviços da Quadrat: topografia, laser scanning 3D, batimetria, georreferenciamento, locação de obras, aerofotogrametria, engenharia e incorporação.",
+      "Conheça os serviços da Quadrat: topografia, mapeamento 3D, projetos, aprovações, fiscalização de obras, construção, incorporação, regularização de imóveis e REURB.",
     canonica: "/servicos",
   },
-  tecnologia: {
-    titulo: "Tecnologia e Equipamentos | Quadrat Engenharia e Topografia",
-    descricao:
-      "Frota própria da Quadrat: receptores GNSS CHCNAV, estação total, drones DJI com sensor LiDAR, embarcação batimétrica Apache 3 Pro e laser scanner Leica RTC360 VIS.",
-    canonica: "/tecnologia",
-  },
   sobre: {
-    titulo: "Sobre a Quadrat | Quadrat Engenharia e Topografia",
+    titulo: "Quem somos | Quadrat Engenharia e Topografia",
     descricao:
-      "Conheça a Quadrat Engenharia e Topografia: estrutura independente em topografia, engenharia e incorporação, com sede em São José dos Pinhais e atuação nacional.",
+      "Empresa de engenharia civil e cartográfica com sede em São José dos Pinhais, PR: mais de 1.500 projetos em 7 estados e mais de 2 mil lotes regularizados.",
     canonica: "/sobre",
   },
   contato: {
     titulo: "Contato e Orçamento | Quadrat Engenharia e Topografia",
     descricao:
-      "Solicite orçamento de topografia e engenharia pelo WhatsApp ou formulário. Atendimento da Quadrat em São José dos Pinhais, PR, para projetos em todo o Brasil.",
+      "Solicite orçamento de topografia, projetos, aprovações, obras e regularização de imóveis. Atendimento da Quadrat em São José dos Pinhais, PR, para todo o Brasil.",
     canonica: "/contato",
   },
   privacidade: {

@@ -28,7 +28,12 @@ export async function generateMetadata({
       description: servico.descricaoSeo,
       url: canonica,
       images: servico.imagem
-        ? [{ url: servico.imagem, alt: servico.textoAlternativoImagem }]
+        ? [
+            {
+              url: servico.imagem.caminho,
+              alt: servico.imagem.textoAlternativo,
+            },
+          ]
         : undefined,
     },
   };

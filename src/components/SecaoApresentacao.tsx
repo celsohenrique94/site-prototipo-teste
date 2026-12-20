@@ -5,7 +5,7 @@ import { Selo } from "@/components/ui/Selo";
 import { classeBotao } from "@/components/ui/Botao";
 
 export function SecaoApresentacao() {
-  const { apresentacao, numeros, observacaoNumeros } = CONTEUDO_INICIO;
+  const { apresentacao, numeros } = CONTEUDO_INICIO;
 
   return (
     <section aria-labelledby="about-home-heading" className="bg-papel">
@@ -28,25 +28,19 @@ export function SecaoApresentacao() {
               {/* Bloco geométrico chanfrado sobreposto à imagem */}
               <div className="chanfro-quadrat-sm relative z-10 mt-4 p-5 bg-cobalto text-white sm:w-[82%] sm:-mt-14 sm:ml-auto sm:p-6">
                 <p className="legendaMonoMedia uppercase tracking-wider text-azulGelo">
-                  Precisão comprovada em campo
+                  {numeros.titulo}
                 </p>
                 <div className="grid grid-cols-2 gap-4 mt-3">
-                  <div>
-                    <p className="numeroIndicadorDestaque text-white">
-                      {numeros[1].valor}
-                    </p>
-                    <p className="mt-1 corpo6 text-azulTextoClaro">
-                      {numeros[1].rotulo}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="numeroIndicadorDestaque text-white">
-                      {numeros[3].valor}
-                    </p>
-                    <p className="mt-1 corpo6 text-azulTextoClaro">
-                      {numeros[3].rotulo}
-                    </p>
-                  </div>
+                  {numeros.destaques.map((item) => (
+                    <div key={item.rotulo}>
+                      <p className="numeroIndicadorDestaque text-white">
+                        {item.valor}
+                      </p>
+                      <p className="mt-1 corpo6 text-azulTextoClaro">
+                        {item.rotulo}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -71,8 +65,8 @@ export function SecaoApresentacao() {
             </div>
 
             {/* Demais indicadores integrados diretamente na leitura */}
-            <dl className="grid grid-cols-3 gap-4 mt-7 pt-6 border-t-2 border-tinta">
-              {[numeros[0], numeros[2], numeros[4]].map((item) => (
+            <dl className="grid grid-cols-[1fr_1fr_2fr] gap-4 mt-7 pt-6 border-t-2 border-tinta">
+              {numeros.demais.map((item) => (
                 <div key={item.rotulo}>
                   <dd className="text-2xl font-bold tracking-tight text-cobalto sm:text-3xl">
                     {item.valor}
@@ -83,8 +77,8 @@ export function SecaoApresentacao() {
                 </div>
               ))}
             </dl>
-            <p className="mt-2 legendaMono text-ardosiaClara">
-              [{observacaoNumeros}]
+            <p className="mt-4 legendaMono text-ardosiaClara">
+              {numeros.observacao}
             </p>
 
             <div className="mt-7">

@@ -1,4 +1,4 @@
-export type GrupoServico = "geotecnologia" | "engenharia-incorporacao";
+export type GrupoServico = "medir" | "aprovar" | "construir" | "regularizar";
 
 export interface PerguntaServico {
   id: string;
@@ -6,477 +6,790 @@ export interface PerguntaServico {
   resposta: string;
 }
 
+export interface ItemSecaoServico {
+  titulo: string;
+  texto?: string;
+}
+
+export interface SecaoServico {
+  id: string;
+  titulo: string;
+  texto: string;
+  itens?: ItemSecaoServico[];
+}
+
+export interface EtapaProcesso {
+  titulo: string;
+  texto: string;
+}
+
+export interface CasoRegularizacao {
+  situacao: string;
+  caminho: string;
+  destino: string;
+}
+
 export interface RegistroServico {
   slug: string;
   titulo: string;
   grupo: GrupoServico;
   descricaoCurta: string;
-  assuntoWhatsApp: string;
-  imagem?: string;
-  textoAlternativoImagem: string;
-  legendaPlaceholderImagem: string;
-  oQueE: string;
-  paraQuemEQuandoContratar: string;
-  checklistIncluso: string[];
-  comoEFeito: string;
-  slugsEquipamentos?: string[]; // Omitido em Engenharia e Construção e em Incorporação
-  oQueVoceRecebe: string[];
+  apresentacao: string;
+  imagem?: { caminho: string; textoAlternativo: string };
+  casos?: CasoRegularizacao[];
+  secoes: SecaoServico[];
+  processo?: { titulo: string; etapas: EtapaProcesso[] };
   perguntas: PerguntaServico[];
   tituloSeo: string;
   descricaoSeo: string;
 }
 
-export const GRUPOS_SERVICOS: Record<
-  GrupoServico,
-  { titulo: string; observacao?: string }
-> = {
-  geotecnologia: {
-    titulo: "Topografia e geotecnologia",
-  },
-  "engenharia-incorporacao": {
-    titulo: "Engenharia e Incorporação",
-    observacao:
-      "Áreas independentes da Quadrat, com estrutura própria e contratáveis separadamente dos serviços de topografia.",
-  },
-};
+export const GRUPOS_SERVICOS: { id: GrupoServico; titulo: string }[] = [
+  { id: "medir", titulo: "Medir o terreno" },
+  { id: "aprovar", titulo: "Projetar e aprovar" },
+  { id: "construir", titulo: "Construir e incorporar" },
+  { id: "regularizar", titulo: "Regularizar o imóvel" },
+];
 
 export const LISTA_SERVICOS: RegistroServico[] = [
   {
     slug: "topografia",
-    titulo: "Topografia",
-    grupo: "geotecnologia",
+    titulo: "Topografia e georreferenciamento",
+    grupo: "medir",
     descricaoCurta:
-      "Levantamentos planialtimétricos e cadastrais com precisão centimétrica",
-    assuntoWhatsApp: "Topografia",
-    imagem: "/images/servico-topografia.png",
-    textoAlternativoImagem:
-      "Topógrafo da Quadrat operando estação total em campo",
-    legendaPlaceholderImagem: "Foto: equipe de topografia da Quadrat em campo",
-    oQueE:
-      "O levantamento topográfico mapeia com exatidão as dimensões, divisas, curvas de nível, edificações, redes existentes e demais elementos físicos de um terreno urbano ou rural, servindo de base confiável para projetos e regularizações.",
-    paraQuemEQuandoContratar:
-      "Indicado para construtoras, incorporadoras, arquitetos, engenheiros e proprietários antes de elaborar projetos arquitetônicos, iniciar terraplenagem, aprovar plantas na prefeitura ou conferir limites de matrícula.",
-    checklistIncluso: [
-      "Levantamento planialtimétrico cadastral",
-      "Locação de obras e projetos",
-      "Apoio a projetos de engenharia",
-      "Levantamentos para terraplenagem",
-      "Georreferenciamento de áreas",
-    ],
-    comoEFeito:
-      "A equipe implanta pontos de apoio georreferenciados em SIRGAS 2000, realiza a coleta em campo com receptores GNSS RTK e estação total, processa a malha de pontos em escritório e confere todos os elementos cadastrais antes da emissão final.",
-    slugsEquipamentos: ["chcnav-i73", "chcnav-i93", "chcnav-cts-a100"],
-    oQueVoceRecebe: [
-      "Planta topográfica planialtimétrica cadastral em DWG e PDF",
-      "Arquivo de pontos cotados e curvas de nível em formatos compatíveis com CAD e Civil 3D",
-      "Memorial descritivo e ART registrada por responsável técnico",
+      "Medição do terreno, georreferenciamento de imóveis e locação de obras",
+    apresentacao:
+      "Medimos o terreno com a precisão que cada finalidade exige e entregamos plantas, memoriais e arquivos digitais prontos para projeto, aprovação e cartório.",
+    imagem: {
+      caminho: "/images/servico-topografia.png",
+      textoAlternativo: "Topógrafo da Quadrat medindo um terreno em campo",
+    },
+    secoes: [
+      {
+        id: "levantamento-topografico",
+        titulo: "Levantamento topográfico",
+        texto:
+          "É a base de qualquer projeto, aprovação ou regularização. Escolhemos o tipo de levantamento conforme o uso que você vai dar a ele.",
+        itens: [
+          {
+            titulo: "Planialtimétrico",
+            texto: "Medidas, área, relevo e cotas do terreno.",
+          },
+          {
+            titulo: "Cadastral",
+            texto:
+              "Tudo o que existe no imóvel e no entorno: construções, muros, árvores, redes e calçadas.",
+          },
+          {
+            titulo: "Planta e memorial descritivo",
+            texto:
+              "Descrição técnica do perímetro, exigida em retificações, usucapião, desmembramentos e escrituras.",
+          },
+          {
+            titulo: "Cálculo de volumes",
+            texto: "Corte, aterro e estoques de material.",
+          },
+        ],
+      },
+      {
+        id: "georreferenciamento",
+        titulo: "Georreferenciamento de imóveis rurais",
+        texto:
+          "Definimos com exatidão os limites da propriedade, conforme as normas do INCRA, e conduzimos a certificação no SIGEF e a averbação no cartório. Isso evita sobreposição com vizinhos e dá segurança para vender, dividir, herdar ou oferecer a terra em garantia.",
+      },
+      {
+        id: "locacao-de-obras",
+        titulo: "Locação e controle de obras",
+        texto:
+          "Marcamos o projeto no terreno antes da escavação e conferimos as medidas durante a execução, para que a obra comece e continue no lugar certo.",
+      },
     ],
     perguntas: [
       {
-        id: "topografia-faq-1",
+        id: "topografia-tipos",
         pergunta:
           "Qual a diferença entre levantamento planimétrico e planialtimétrico?",
         resposta:
-          "O planimétrico registra perímetro, área e elementos em planta. O planialtimétrico inclui também as elevações e curvas de nível do terreno, sendo essencial para projetos arquitetônicos, drenagem e terraplenagem.",
+          "O planimétrico registra o perímetro, a área e o que existe no terreno. O planialtimétrico inclui também as alturas, por isso é o indicado para projetos de arquitetura, drenagem e terraplenagem.",
       },
       {
-        id: "topografia-faq-2",
-        pergunta: "O levantamento já vem compatível com prefeitura e cartório?",
+        id: "topografia-prazo-incra",
+        pergunta: "O georreferenciamento rural já é obrigatório?",
         resposta:
-          "Sim. Entregamos as plantas georreferenciadas no padrão exigido para aprovação municipal, projetos de engenharia ou processos de regularização, acompanhadas da respectiva ART.",
+          "O Decreto nº 12.689/2025 adiou para 21 de outubro de 2029 a obrigatoriedade da certificação no INCRA. Mesmo assim, cartórios, bancos e compradores continuam pedindo a descrição georreferenciada, e regularizar antes evita atrasos em negócios futuros.",
       },
       {
-        id: "topografia-faq-3",
-        pergunta: "Quais informações preciso enviar para pedir um orçamento?",
+        id: "topografia-precisao-incra",
+        pergunta: "Qual precisão o INCRA exige?",
         resposta:
-          "Basta enviar pelo WhatsApp o endereço ou localização no mapa, a área aproximada do terreno e a finalidade do levantamento (projeto, terraplenagem, retificação ou regularização).",
-      },
-    ],
-    tituloSeo: "Topografia | Quadrat Engenharia e Topografia",
-    descricaoSeo:
-      "Levantamentos topográficos planialtimétricos e cadastrais com precisão centimétrica, plantas georreferenciadas e emissão de ART.",
-  },
-  {
-    slug: "laser-scanning",
-    titulo: "Laser Scanning",
-    grupo: "geotecnologia",
-    descricaoCurta:
-      "Captura 3D de alta densidade para BIM, As Built, retrofit e engenharia reversa",
-    assuntoWhatsApp: "Laser Scanning",
-    imagem: "/images/servico-laser-scanning.png",
-    textoAlternativoImagem:
-      "Profissional da Quadrat realizando captura 3D com laser scanner em obra",
-    legendaPlaceholderImagem: "Foto: captura 3D com laser scanner em edificação",
-    oQueE:
-      "O laser scanning 3D captura milhões de pontos por segundo de estruturas, fachadas, tubulações e ambientes internos, gerando uma réplica digital fiel em três dimensões com precisão milimétrica.",
-    paraQuemEQuandoContratar:
-      "Recomendado para indústrias, galpões logísticos, edifícios em retrofit, escritórios de arquitetura BIM e projetos complexos que exigem documentação As Built sem depender de medições manuais demoradas.",
-    checklistIncluso: [
-      "Planejamento das estações de varredura e controle de precisão",
-      "Captura em campo com laser scanner 3D Leica RTC360 VIS",
-      "Registro, limpeza e georreferenciamento da nuvem de pontos",
-      "Preparação dos arquivos para softwares BIM e CAD",
-    ],
-    comoEFeito:
-      "Posicionamos o laser scanner em estações estratégicas no ambiente interno e externo, registrando cada varredura em campo com o sistema visual integrado. Em escritório, unificamos e validamos a nuvem de pontos para entrega nos formatos solicitados.",
-    slugsEquipamentos: ["leica-rtc360-vis"],
-    oQueVoceRecebe: [
-      "Nuvem de pontos registrada e limpa nos formatos RCP, E57 ou LAS",
-      "Imagens panorâmicas 360° vinculadas às posições de varredura",
-      "Base técnica pronta para modelagem BIM, As Built, cortes e plantas",
-    ],
-    perguntas: [
-      {
-        id: "laser-faq-1",
-        pergunta: "Em quais softwares posso abrir a nuvem de pontos entregue?",
-        resposta:
-          "Os arquivos podem ser entregues em formatos padrão de mercado como RCP, RCS, E57 e LAS, compatíveis com Revit, AutoCAD, Civil 3D, Archicad, Navisworks e outros softwares BIM.",
+          "A norma técnica do INCRA (3ª edição) define a precisão mínima conforme o tipo de limite: 0,50 m para limites artificiais, como cercas e muros; 3,00 m para limites naturais, como rios e córregos; e 7,50 m para pontos onde não é possível chegar.",
       },
       {
-        id: "laser-faq-2",
-        pergunta: "É preciso paralisar a fábrica ou a obra durante o escaneamento?",
+        id: "topografia-certificacao",
+        pergunta: "Como funciona a certificação no INCRA?",
         resposta:
-          "Na maioria dos casos não. O laser scanner realiza cada varredura em poucos minutos, permitindo planejar o trabalho com mínima interferência na rotina operacional.",
+          "O memorial precisa ser assinado por profissional habilitado e credenciado no INCRA, com ART. Antes de certificar, o SIGEF confere automaticamente se há sobreposição com imóveis vizinhos.",
       },
       {
-        id: "laser-faq-3",
-        pergunta: "Vocês entregam apenas a nuvem de pontos ou também o modelo?",
+        id: "topografia-norma",
+        pergunta: "Qual norma os levantamentos seguem?",
         resposta:
-          "Alinhamos o escopo conforme a necessidade do seu projeto: entregamos a nuvem de pontos pronta para sua equipe ou avaliamos o pacote de plantas e bases técnicas desejado.",
-      },
-    ],
-    tituloSeo: "Laser Scanning | Quadrat Engenharia e Topografia",
-    descricaoSeo:
-      "Captura 3D de alta densidade com Leica RTC360 VIS para projetos BIM, documentação As Built, retrofit e engenharia reversa.",
-  },
-  {
-    slug: "batimetria",
-    titulo: "Batimetria",
-    grupo: "geotecnologia",
-    descricaoCurta:
-      "Levantamentos hidrográficos e batimétricos em rios, lagos, barragens e portos",
-    assuntoWhatsApp: "Batimetria",
-    imagem: "/images/equipamento-apache-3-pro.png",
-    textoAlternativoImagem:
-      "Embarcação autônoma CHCNAV Apache 3 Pro em levantamento batimétrico",
-    legendaPlaceholderImagem:
-      "Foto: embarcação batimétrica atuando em reservatório",
-    oQueE:
-      "A batimetria mede a profundidade e o relevo submerso de corpos d'água, combinando ecobatímetro e posicionamento GNSS RTK para mapear o fundo com alta confiabilidade e segurança operacional.",
-    paraQuemEQuandoContratar:
-      "Essencial para gestores de barragens, usinas, portos, empresas de dragagem, mineradoras e estudos ambientais que precisam calcular volume de reservatórios, monitorar assoreamento ou projetar obras hidráulicas.",
-    checklistIncluso: [
-      "Planejamento de linhas de sondagem e apoio GNSS em margem",
-      "Levantamento com embarcação não tripulada CHCNAV Apache 3 Pro",
-      "Processamento de perfis, curvas batimétricas e cálculo de volumes",
-      "Integração com a topografia das margens quando necessário",
-    ],
-    comoEFeito:
-      "Operamos embarcação autônoma equipada com ecobatímetro e GNSS RTK sobre malha programada de navegação, reduzindo riscos à equipe e alcançando áreas rasas ou restritas com registro contínuo de profundidade.",
-    slugsEquipamentos: ["chcnav-apache-3-pro", "chcnav-i73"],
-    oQueVoceRecebe: [
-      "Planta batimétrica com curvas de profundidade em DWG e PDF",
-      "Modelo digital do fundo e cálculo volumétrico do reservatório",
-      "Relatório técnico com memorial de coleta e ART",
-    ],
-    perguntas: [
-      {
-        id: "batimetria-faq-1",
-        pergunta:
-          "Qual a vantagem de usar embarcação autônoma na batimetria?",
-        resposta:
-          "A embarcação não tripulada aumenta a segurança operacional, acessa locais rasos ou restritos onde barcos tripulados não entram e mantém linhas de sondagem mais uniformes.",
+          "Seguimos a ABNT NBR 13133:2021, norma brasileira para a execução de levantamentos topográficos.",
       },
       {
-        id: "batimetria-faq-2",
-        pergunta: "A batimetria pode ser integrada ao levantamento das margens?",
+        id: "topografia-orcamento",
+        pergunta: "O que preciso enviar para pedir um orçamento?",
         resposta:
-          "Sim. Podemos integrar os dados submersos com topografia terrestre ou drone LiDAR nas margens para gerar uma superfície única do reservatório e entorno.",
-      },
-      {
-        id: "batimetria-faq-3",
-        pergunta: "Vocês calculam volume de assoreamento e capacidade útil?",
-        resposta:
-          "Sim. A partir do modelo digital do fundo e do nível de referência d'água, calculamos volumes acumulados e comparações entre campanhas periódicas.",
-      },
-    ],
-    tituloSeo: "Batimetria | Quadrat Engenharia e Topografia",
-    descricaoSeo:
-      "Levantamentos batimétricos e hidrográficos com embarcação autônoma em rios, lagos, barragens, reservatórios e portos.",
-  },
-  {
-    slug: "georreferenciamento",
-    titulo: "Georreferenciamento",
-    grupo: "geotecnologia",
-    descricaoCurta:
-      "Imóveis rurais e urbanos, em conformidade com as normas do INCRA",
-    assuntoWhatsApp: "Georreferenciamento",
-    imagem: "/images/equipamento-i73.png",
-    textoAlternativoImagem:
-      "Receptor GNSS CHCNAV i73 em campo para georreferenciamento",
-    legendaPlaceholderImagem:
-      "Foto: receptor GNSS em operação de georreferenciamento",
-    oQueE:
-      "O georreferenciamento define com precisão legal a forma, a área e a posição exata de um imóvel rural ou urbano no sistema geodésico oficial, atendendo às exigências do INCRA, do SIGEF e dos cartórios de registro.",
-    paraQuemEQuandoContratar:
-      "Obrigatório ou recomendado em processos de venda, desmembramento, remembramento, retificação de área, usucapião, financiamentos rurais e regularização fundiária (REURB).",
-    checklistIncluso: [
-      "Análise prévia de matrícula, confrontantes e documentação do imóvel",
-      "Levantamento geodésico de vértices e limites com GNSS de precisão",
-      "Elaboração de planta, memorial descritivo e planilhas técnicas",
-      "Preparação dos arquivos para certificação no SIGEF e registro em cartório",
-    ],
-    comoEFeito:
-      "Mapeamos todos os vértices das divisas em campo com receptores GNSS RTK e pós processados, conferimos sobreposições com imóveis vizinhos e montamos toda a documentação técnica assinada por profissional credenciado.",
-    slugsEquipamentos: ["chcnav-i73", "chcnav-i93"],
-    oQueVoceRecebe: [
-      "Planta georreferenciada e memorial descritivo no padrão cartorial e INCRA",
-      "Arquivos digitais de certificação para SIGEF e conferência de vértices",
-      "ART emitida e suporte técnico junto ao cartório quando necessário",
-    ],
-    perguntas: [
-      {
-        id: "geo-faq-1",
-        pergunta: "A Quadrat faz georreferenciamento tanto rural quanto urbano?",
-        resposta:
-          "Sim. Atuamos em imóveis rurais conforme as normas técnicas do INCRA/SIGEF e em imóveis urbanos para retificação de área, desmembramento, unificação e REURB.",
-      },
-      {
-        id: "geo-faq-2",
-        pergunta: "O que preciso ter em mãos para iniciar o georreferenciamento?",
-        resposta:
-          "Matrícula atualizada do imóvel, localização aproximada e, quando houver, planta anterior ou recibo do CAR. Nossa equipe orienta cada etapa pelo WhatsApp.",
-      },
-      {
-        id: "geo-faq-3",
-        pergunta: "Vocês também acompanham regularização fundiária (REURB)?",
-        resposta:
-          "Sim. Temos experiência consolidada em levantamentos e peças técnicas para processos de REURB, com milhares de lotes regularizados.",
-      },
-    ],
-    tituloSeo: "Georreferenciamento | Quadrat Engenharia e Topografia",
-    descricaoSeo:
-      "Georreferenciamento de imóveis rurais e urbanos conforme normas do INCRA, SIGEF, cartórios e regularização fundiária REURB.",
-  },
-  {
-    slug: "locacao-de-obras",
-    titulo: "Locação de Obras",
-    grupo: "geotecnologia",
-    descricaoCurta:
-      "Medidas do projeto transferidas para o terreno antes da escavação",
-    assuntoWhatsApp: "Locação de Obras",
-    imagem: "/images/hero-topografo.png",
-    textoAlternativoImagem:
-      "Topógrafo da Quadrat executando locação de obra em campo",
-    legendaPlaceholderImagem:
-      "Foto: equipe realizando locação de obra no canteiro",
-    oQueE:
-      "A locação de obra transfere fielmente as coordenadas, eixos, pilares, fundações, cotas de nível e alinhamentos do projeto executivo para o terreno real antes e durante a construção.",
-    paraQuemEQuandoContratar:
-      "Indispensável para construtoras, engenheiros de obra e proprietários no início de fundações, galpões industriais, loteamentos, vias e edificações onde qualquer desvio gera atraso e custo extra.",
-    checklistIncluso: [
-      "Implantação de referências de nível (RN) e marcos de controle na obra",
-      "Marcação de eixos, estacas, sapatas, pilares e limites de construção",
-      "Conferência de gabarito, prumo e cotas de escavação ou aterro",
-      "Acompanhamento topográfico em etapas críticas da execução",
-    ],
-    comoEFeito:
-      "Importamos o projeto executivo validado diretamente para a estação total e receptores GNSS, materializamos os pontos em campo com piquetes e marcações claras e conferimos as medidas junto ao engenheiro da obra.",
-    slugsEquipamentos: ["chcnav-cts-a100", "chcnav-i73"],
-    oQueVoceRecebe: [
-      "Demarcação física precisa dos eixos, fundações e cotas no canteiro",
-      "Relatório de conferência de locação e coordenadas implantadas",
-      "ART de locação e acompanhamento conforme cronograma contratado",
-    ],
-    perguntas: [
-      {
-        id: "locacao-faq-1",
-        pergunta: "Qual arquivo preciso enviar para a locação da obra?",
-        resposta:
-          "O projeto executivo em formato DWG ou DXF contendo implantação, eixos estruturais, fundações e cotas de referência.",
-      },
-      {
-        id: "locacao-faq-2",
-        pergunta: "Vocês fazem apenas a locação inicial ou acompanham toda a obra?",
-        resposta:
-          "Atendemos tanto demandas pontuais (como marcação de gabarito e fundações) quanto contratos de acompanhamento periódico ao longo da obra.",
-      },
-      {
-        id: "locacao-faq-3",
-        pergunta: "Quanto tempo antes da escavação devo agendar a locação?",
-        resposta:
-          "Recomendamos alinhar pelo WhatsApp alguns dias antes da entrada da equipe de fundação ou escavação, garantindo conferência prévia dos arquivos de projeto.",
-      },
-    ],
-    tituloSeo: "Locação de Obras | Quadrat Engenharia e Topografia",
-    descricaoSeo:
-      "Locação topográfica de obras, fundações, pilares, eixos e cotas de nível com estação total e GNSS de precisão.",
-  },
-  {
-    slug: "inspecoes-com-drone",
-    titulo: "Aerofotogrametria",
-    grupo: "geotecnologia",
-    descricaoCurta:
-      "Inspeções aéreas, fotogrametria e mapeamento com drones profissionais",
-    assuntoWhatsApp: "Aerofotogrametria e Inspeções com Drone",
-    imagem: "/images/servico-aerofotogrametria.png",
-    textoAlternativoImagem:
-      "Operador da Quadrat controlando drone profissional em mapeamento aéreo",
-    legendaPlaceholderImagem:
-      "Foto: operador da Quadrat em voo de aerofotogrametria",
-    oQueE:
-      "A aerofotogrametria e o mapeamento aéreo com drone combinam sensores ópticos de alta resolução e tecnologia LiDAR para levantar grandes extensões de terreno, acompanhar obras e inspecionar estruturas com rapidez e segurança.",
-    paraQuemEQuandoContratar:
-      "Ideal para loteamentos, propriedades rurais extensas, mineração, obras lineares, acompanhamento de evolução física de canteiros e inspeções em telhados, fachadas e torres.",
-    checklistIncluso: [
-      "Planejamento de voo conforme normas aeronáuticas vigentes",
-      "Implantação de pontos de controle em solo com GNSS RTK",
-      "Captura aérea fotogramétrica ou com sensor LiDAR Zenmuse L2",
-      "Processamento de ortomosaicos, modelos digitais e relatórios visuais",
-    ],
-    comoEFeito:
-      "Apoiamos o voo com pontos de controle georreferenciados no terreno, executamos a missão automatizada com drones DJI profissionais e processamos as imagens e nuvens LiDAR para gerar produtos cartográficos confiáveis.",
-    slugsEquipamentos: ["dji-matrice-400-l2", "dji-mavic-air-2s"],
-    oQueVoceRecebe: [
-      "Ortomosaico georreferenciado em alta resolução (GeoTIFF e PDF)",
-      "Modelo Digital de Terreno (MDT), Modelo Digital de Superfície (MDS) e curvas de nível",
-      "Nuvem de pontos e relatórios de inspeção visual ou volumetria",
-    ],
-    perguntas: [
-      {
-        id: "drone-faq-1",
-        pergunta: "Quando usar drone com LiDAR em vez de fotogrametria comum?",
-        resposta:
-          "O sensor LiDAR é especialmente indicado em áreas com vegetação densa, pois consegue registrar pontos do solo abaixo da copa das árvores, gerando um modelo de terreno muito mais fiel.",
-      },
-      {
-        id: "drone-faq-2",
-        pergunta: "O mapeamento com drone tem precisão para engenharia?",
-        resposta:
-          "Sim. Quando aliado a pontos de controle medidos em solo com GNSS RTK e processamento técnico criterioso, entrega precisão compatível com projetos de terraplenagem, loteamentos e acompanhamento de obras.",
-      },
-      {
-        id: "drone-faq-3",
-        pergunta: "Vocês também fazem acompanhamento mensal de evolução de obra?",
-        resposta:
-          "Sim. Podemos programar voos recorrentes para gerar comparativos visuais, medições de volume de corte e aterro e registros gerenciais para investidores.",
+          "O endereço ou a localização no mapa, a área aproximada do terreno e a finalidade do levantamento: projeto, obra, venda ou regularização.",
       },
     ],
     tituloSeo:
-      "Aerofotogrametria e Inspeções com Drone | Quadrat Engenharia e Topografia",
+      "Topografia e Georreferenciamento | Quadrat Engenharia e Topografia",
     descricaoSeo:
-      "Mapeamento aéreo, aerofotogrametria, LiDAR embarcado em drone e inspeções técnicas com precisão georreferenciada.",
+      "Levantamento topográfico, georreferenciamento de imóveis rurais conforme o INCRA e locação de obras, com planta, memorial descritivo e ART.",
+  },
+  {
+    slug: "mapeamento-3d",
+    titulo: "Mapeamento 3D",
+    grupo: "medir",
+    descricaoCurta:
+      "Drone, laser scanning e batimetria para áreas, construções e corpos d'água",
+    apresentacao:
+      "Registramos em três dimensões grandes áreas, construções e o fundo de rios e reservatórios, e transformamos esses dados em plantas, modelos e volumes.",
+    imagem: {
+      caminho: "/images/servico-aerofotogrametria.png",
+      textoAlternativo:
+        "Profissional da Quadrat fazendo o mapeamento aéreo de uma região",
+    },
+    secoes: [
+      {
+        id: "aerofotogrametria",
+        titulo: "Aerofotogrametria com drone",
+        texto:
+          "Mapeamos grandes áreas em poucas horas de voo. É especialmente útil em loteamentos, REURB, áreas rurais e obras de terraplenagem.",
+        itens: [
+          {
+            titulo: "Ortofoto",
+            texto: "Imagem aérea corrigida e em escala.",
+          },
+          { titulo: "Modelo digital do terreno e da superfície" },
+          { titulo: "Plantas com as alturas do terreno" },
+          { titulo: "Volumes de terraplenagem e de pilhas de material" },
+          { titulo: "Acompanhamento visual da evolução da obra" },
+        ],
+      },
+      {
+        id: "laser-scanning",
+        titulo: "Laser scanning 3D",
+        texto:
+          "Capturamos milhões de pontos de edificações, indústrias e estruturas em poucas horas. O resultado é uma nuvem de pontos fiel ao que existe.",
+        itens: [
+          { titulo: "Registro de como a obra ficou (as built)" },
+          { titulo: "Modelagem BIM de edificações existentes" },
+          { titulo: "Projetos de retrofit, reforma e ampliação" },
+          { titulo: "Engenharia reversa de instalações e estruturas" },
+          { titulo: "Plantas e fachadas de imóveis a regularizar" },
+        ],
+      },
+      {
+        id: "batimetria",
+        titulo: "Batimetria",
+        texto:
+          "Medimos o fundo de rios, lagos, reservatórios, barragens e portos para obter profundidades, volumes e o relevo submerso.",
+        itens: [
+          {
+            titulo:
+              "Projeto e manutenção de barragens, pontes, captações e obras portuárias",
+          },
+          { titulo: "Volume e assoreamento de reservatórios" },
+          { titulo: "Planejamento e controle de dragagens" },
+          { titulo: "Estudos ambientais e de recursos hídricos" },
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        id: "mapeamento-precisao-drone",
+        pergunta: "O mapeamento com drone tem precisão para engenharia?",
+        resposta:
+          "Sim. Os voos são apoiados por pontos de controle medidos em campo, e a precisão dos produtos é verificada pelo Padrão de Exatidão Cartográfica (PEC-PCD).",
+      },
+      {
+        id: "mapeamento-norma-laser",
+        pergunta: "O laser scanning é aceito pela norma de topografia?",
+        resposta:
+          "A NBR 13133:2021 admite o laser scanner no levantamento de detalhes, desde que as cenas sejam amarradas a pontos medidos em campo, como fazemos.",
+      },
+      {
+        id: "mapeamento-paralisacao",
+        pergunta: "É preciso parar a fábrica ou a obra durante o escaneamento?",
+        resposta:
+          "Na maioria dos casos, não. Cada varredura leva poucos minutos, e o trabalho é planejado para interferir o mínimo possível na rotina do local.",
+      },
+      {
+        id: "mapeamento-programas",
+        pergunta: "Em quais programas posso abrir a nuvem de pontos?",
+        resposta:
+          "Entregamos em formatos usados pelo mercado, como RCP, RCS, E57 e LAS, compatíveis com Revit, AutoCAD, Civil 3D, Archicad e Navisworks.",
+      },
+    ],
+    tituloSeo:
+      "Mapeamento 3D: Drone, Laser Scanning e Batimetria | Quadrat Engenharia e Topografia",
+    descricaoSeo:
+      "Aerofotogrametria com drone, laser scanning 3D e batimetria de rios, lagos, barragens e portos, com plantas, modelos e cálculo de volumes.",
+  },
+  {
+    slug: "projetos-de-engenharia",
+    titulo: "Projetos de engenharia",
+    grupo: "aprovar",
+    descricaoCurta:
+      "Drenagem, terraplenagem, pavimentação, urbanismo e arquitetura",
+    apresentacao:
+      "Desenvolvemos projetos de infraestrutura e de edificação prontos para aprovar e executar. Todos partem da medição do terreno.",
+    secoes: [
+      {
+        id: "drenagem",
+        titulo: "Projeto de drenagem",
+        texto:
+          "Dimensionamos o caminho da água da chuva para proteger lotes, vias e construções contra alagamento e erosão. O projeto define bocas de lobo, galerias, sarjetas, caixas de passagem e pontos de lançamento, com base na bacia e nas chuvas da região.",
+      },
+      {
+        id: "terraplenagem",
+        titulo: "Projeto de terraplenagem",
+        texto:
+          "Definimos como o terreno será cortado, aterrado e nivelado. O projeto equilibra os volumes de corte e aterro, o que reduz o transporte de terra e o custo da obra, e serve de base para a licença exigida por muitos municípios.",
+      },
+      {
+        id: "pavimentacao",
+        titulo: "Projeto de pavimentação",
+        texto:
+          "Projetamos ruas, acessos, pátios e estacionamentos conforme o tráfego previsto e o solo do local. O projeto conversa com a drenagem e a terraplenagem para o pavimento durar e a água escoar.",
+      },
+      {
+        id: "urbanistico",
+        titulo: "Projeto urbanístico",
+        texto:
+          "Desenhamos loteamentos, desmembramentos e condomínios: quadras, lotes, ruas, áreas verdes e áreas institucionais. É a peça central para aprovar o empreendimento e registrá-lo em cartório.",
+      },
+      {
+        id: "arquitetonico",
+        titulo: "Projeto arquitetônico",
+        texto:
+          "Projetamos residências, edificações comerciais e ampliações, do estudo preliminar ao projeto legal para a prefeitura. Também desenhamos construções que já existem, quando é preciso regularizá-las.",
+      },
+    ],
+    perguntas: [
+      {
+        id: "projetos-documentos",
+        pergunta: "Que documentos acompanham o projeto?",
+        resposta:
+          "Memorial descritivo, memorial de cálculo, quantitativos e ART, prontos para a aprovação e para a execução.",
+      },
+      {
+        id: "projetos-levantamento",
+        pergunta: "Preciso medir o terreno antes de projetar?",
+        resposta:
+          "Sim. Todos os projetos partem de um levantamento planialtimétrico do terreno, que pode ser feito pela nossa própria equipe.",
+      },
+      {
+        id: "projetos-loteamento",
+        pergunta: "Que regras um loteamento precisa seguir?",
+        resposta:
+          "As diretrizes da prefeitura, o plano diretor do município e a Lei de Parcelamento do Solo Urbano (Lei nº 6.766/1979).",
+      },
+    ],
+    tituloSeo: "Projetos de Engenharia | Quadrat Engenharia e Topografia",
+    descricaoSeo:
+      "Projetos de drenagem, terraplenagem, pavimentação, urbanismo e arquitetura, com memoriais, quantitativos e ART.",
+  },
+  {
+    slug: "aprovacoes-e-licenciamento",
+    titulo: "Aprovações e licenciamento",
+    grupo: "aprovar",
+    descricaoCurta:
+      "Alvarás, habite-se, licença ambiental, terraplenagem e EIV",
+    apresentacao:
+      "Cuidamos da tramitação que separa o projeto da obra liberada: reunimos os documentos, protocolamos, acompanhamos e respondemos às exigências até sair cada licença.",
+    secoes: [
+      {
+        id: "aprovacao-de-projetos",
+        titulo: "Aprovação de projetos",
+        texto:
+          "Aprovamos projetos de edificação, loteamento, desmembramento e infraestrutura na prefeitura e nas concessionárias de água, esgoto e energia. Antes de protocolar, conferimos o plano diretor, o zoneamento e o código de obras, o que diminui as idas e vindas.",
+      },
+      {
+        id: "alvaras",
+        titulo: "Alvarás e habite-se",
+        texto:
+          "Conduzimos o pedido de cada alvará necessário ao empreendimento, do início ao fim da obra.",
+        itens: [
+          {
+            titulo: "Alvará de construção",
+            texto: "Para obras novas, reformas e ampliações.",
+          },
+          { titulo: "Alvará de loteamento ou de parcelamento do solo" },
+          { titulo: "Alvará de demolição" },
+          {
+            titulo: "Habite-se",
+            texto: "Certificado emitido ao final da construção.",
+          },
+        ],
+      },
+      {
+        id: "licenca-de-terraplenagem",
+        titulo: "Licença de terraplenagem",
+        texto:
+          "Muitos municípios exigem autorização para movimentar terra, mesmo sem obra vinculada. Preparamos o projeto, o levantamento do terreno, a definição do destino do material excedente e a ART, e acompanhamos o processo até a liberação.",
+      },
+      {
+        id: "licenca-ambiental",
+        titulo: "Licença ambiental",
+        texto:
+          "Identificamos a modalidade de licença do seu empreendimento, elaboramos ou coordenamos os estudos exigidos e acompanhamos o processo no órgão competente.",
+      },
+      {
+        id: "estudo-de-impacto-de-vizinhanca",
+        titulo: "Estudo de Impacto de Vizinhança (EIV)",
+        texto:
+          "É exigido por lei municipal para empreendimentos que podem alterar a vida no entorno, como condomínios, loteamentos, galpões e comércios de grande porte. Elaboramos o estudo e o relatório e propomos medidas para reduzir ou compensar os impactos.",
+      },
+    ],
+    perguntas: [
+      {
+        id: "aprovacoes-sjp",
+        pergunta: "Como funciona a aprovação em São José dos Pinhais?",
+        resposta:
+          "O pedido é digital, pela plataforma Aprova, da Secretaria Municipal de Urbanismo. Passa por triagem, conferência de documentos, análise técnica e, quando necessário, consulta a outros órgãos. Cuidamos do protocolo, das exigências e das taxas até a emissão do alvará.",
+      },
+      {
+        id: "aprovacoes-cvco",
+        pergunta: "O que é o CVCO?",
+        resposta:
+          "É o nome do habite-se em São José dos Pinhais: Certificado de Vistoria de Conclusão de Obras. Também é pedido pela plataforma Aprova.",
+      },
+      {
+        id: "aprovacoes-residuos",
+        pergunta: "Preciso apresentar um plano de resíduos da obra?",
+        resposta:
+          "Em São José dos Pinhais, sim. O alvará de construção e a licença de demolição dependem da aprovação do Plano de Gerenciamento de Resíduos da Construção Civil (PGRCC) na Secretaria de Meio Ambiente. Também preparamos esse plano.",
+      },
+      {
+        id: "aprovacoes-terra-sjp",
+        pergunta:
+          "Como é a autorização de terraplenagem em São José dos Pinhais?",
+        resposta:
+          "A Secretaria Municipal de Meio Ambiente emite a autorização ambiental ou, conforme o caso, a dispensa de licença, com base na Portaria SEMMA nº 30/2022. O documento informa áreas e volumes de corte e aterro e limita a movimentação à área do projeto.",
+      },
+      {
+        id: "aprovacoes-ambiental-parana",
+        pergunta: "De que licença ambiental um loteamento precisa no Paraná?",
+        resposta:
+          "Depende do porte e do local. Pode ser a declaração de inexigibilidade (DILA), a licença por adesão e compromisso (LAC), a licença simplificada (LAS), a autorização para desmembramento ou o licenciamento de regularização. As regras estão na Resolução SEDEST nº 50/2022 e na Instrução Normativa IAT nº 21/2025, dentro da Lei nº 15.190/2025.",
+      },
+      {
+        id: "aprovacoes-eiv",
+        pergunta: "O que o Estudo de Impacto de Vizinhança avalia?",
+        resposta:
+          "O Estatuto da Cidade (Lei nº 10.257/2001) define o mínimo: adensamento populacional, equipamentos urbanos, uso do solo, valorização imobiliária, tráfego e transporte público, ventilação e iluminação, paisagem e patrimônio. Em São José dos Pinhais, o estudo segue a Instrução Normativa nº 02/2023 e é avaliado pelo CMPDU, o conselho municipal de planejamento.",
+      },
+    ],
+    tituloSeo:
+      "Aprovações, Alvarás e Licenciamento | Quadrat Engenharia e Topografia",
+    descricaoSeo:
+      "Aprovação de projetos, alvará de construção, habite-se, licença ambiental, terraplenagem e Estudo de Impacto de Vizinhança (EIV).",
+  },
+  {
+    slug: "acompanhamento-e-fiscalizacao",
+    titulo: "Acompanhamento e fiscalização de obras",
+    grupo: "construir",
+    descricaoCurta: "Controle técnico para a obra seguir o projeto aprovado",
+    apresentacao:
+      "Acompanhamos a execução para que a obra saia como foi projetada e aprovada, no prazo e no custo previstos.",
+    imagem: {
+      caminho: "/images/hero-topografo.png",
+      textoAlternativo:
+        "Profissional da Quadrat conferindo medidas em uma obra",
+    },
+    secoes: [
+      {
+        id: "acompanhamento",
+        titulo: "Acompanhamento de obra",
+        texto:
+          "Atuamos ao lado do proprietário ou do empreendedor durante a construção.",
+        itens: [
+          { titulo: "Locação da obra, dos lotes, das vias e das redes" },
+          { titulo: "Controle de cotas, alinhamentos e volumes de terra" },
+          { titulo: "Conferência de drenagem, pavimentação e demais serviços" },
+          { titulo: "Medições para o pagamento de empreiteiros" },
+          {
+            titulo: "Levantamento final da obra (as built)",
+            texto: "Usado no recebimento, no habite-se e na averbação.",
+          },
+        ],
+      },
+      {
+        id: "fiscalizacao",
+        titulo: "Fiscalização de obras",
+        texto:
+          "Fiscalizamos obras de terceiros em nome do contratante: registramos ocorrências, conferimos qualidade e quantidades e apontamos o que precisa ser corrigido.",
+      },
+    ],
+    perguntas: [
+      {
+        id: "acompanhamento-frequencia",
+        pergunta:
+          "Vocês fazem só a locação inicial ou acompanham a obra inteira?",
+        resposta:
+          "Fazemos as duas coisas. Atendemos demandas pontuais, como a marcação das fundações, e contratos de acompanhamento ao longo da obra.",
+      },
+      {
+        id: "acompanhamento-orgaos-publicos",
+        pergunta: "A Quadrat apoia órgãos públicos na fiscalização?",
+        resposta:
+          "Sim. Prestamos apoio técnico ao fiscal do contrato, como prevê a Lei de Licitações (Lei nº 14.133/2021), com relatórios, medições e registros que ajudam nas decisões.",
+      },
+    ],
+    tituloSeo:
+      "Acompanhamento e Fiscalização de Obras | Quadrat Engenharia e Topografia",
+    descricaoSeo:
+      "Locação, controle de cotas e volumes, medições de empreiteiros, as built e fiscalização de obras privadas e públicas.",
   },
   {
     slug: "engenharia-e-construcao",
     titulo: "Engenharia e Construção",
-    grupo: "engenharia-incorporacao",
-    descricaoCurta: "Construção civil, reformas e gerenciamento de obras",
-    assuntoWhatsApp: "Engenharia e Construção",
-    imagem: undefined,
-    textoAlternativoImagem:
-      "Foto de obra executada pela divisão de Engenharia e Construção da Quadrat",
-    legendaPlaceholderImagem:
-      "Foto: obra de Engenharia e Construção acompanhada pela Quadrat",
-    oQueE:
-      "Frente independente da Quadrat dedicada à execução de obras civis, reformas comerciais ou residenciais e gerenciamento técnico completo de canteiros, com controle de prazo, custo e conformidade de projeto.",
-    paraQuemEQuandoContratar:
-      "Voltada a investidores, empresas e proprietários que buscam responsabilidade técnica dedicada para construir, reformar ou gerenciar uma obra sem sobrecarregar a própria rotina.",
-    checklistIncluso: [
-      "Planejamento físico, cronograma executivo e orçamento técnico",
-      "Compatibilização e acompanhamento rigoroso de projetos em obra",
-      "Gestão de frentes de trabalho, materiais e qualidade construtiva",
-      "Relatórios periódicos de avanço e entregas documentadas",
-    ],
-    comoEFeito:
-      "Iniciamos com a leitura detalhada dos projetos e do escopo construtivo, definimos cronograma e frentes de execução e conduzimos a obra com acompanhamento de engenharia em cada etapa até a entrega final.",
-    slugsEquipamentos: undefined,
-    oQueVoceRecebe: [
-      "Planejamento executivo e acompanhamento de engenharia dedicado",
-      "Relatórios periódicos de andamento, qualidade e etapas concluídas",
-      "ART de execução ou gerenciamento e entrega formal da obra",
+    grupo: "construir",
+    descricaoCurta: "Execução de obras com responsabilidade técnica",
+    apresentacao:
+      "Executamos obras com a mesma base que usamos nos projetos: o terreno medido com precisão, o projeto aprovado e a equipe de topografia no canteiro.",
+    secoes: [
+      {
+        id: "infraestrutura",
+        titulo: "Obras de infraestrutura",
+        texto:
+          "Terraplenagem, drenagem, pavimentação e redes para loteamentos, condomínios e áreas industriais.",
+      },
+      {
+        id: "edificacoes",
+        titulo: "Edificações",
+        texto:
+          "Construção, reforma e ampliação de edificações residenciais, comerciais e industriais.",
+      },
+      {
+        id: "gestao-da-obra",
+        titulo: "Gestão da obra",
+        texto:
+          "Planejamento, orçamento, cronograma, compras e controle de qualidade, com ART de execução.",
+      },
+      {
+        id: "do-alvara-a-averbacao",
+        titulo: "Do alvará à averbação",
+        texto:
+          "Cuidamos dos alvarás antes da obra e, ao final, do habite-se e da averbação da construção na matrícula.",
+      },
     ],
     perguntas: [
       {
-        id: "engenharia-faq-1",
-        pergunta:
-          "Posso contratar Engenharia e Construção de forma independente da Topografia?",
+        id: "engenharia-contratacao",
+        pergunta: "Posso contratar só a obra, sem os outros serviços?",
         resposta:
-          "Sim. Engenharia e Construção possui estrutura própria e pode ser contratada separadamente ou de forma integrada, conforme o que seu projeto exigir.",
+          "Sim. A frente de Engenharia e Construção pode ser contratada sozinha ou junto com topografia, projetos e aprovações.",
       },
       {
-        id: "engenharia-faq-2",
-        pergunta: "Vocês atuam em obras residenciais e comerciais?",
+        id: "engenharia-orcamento",
+        pergunta: "Como pedir uma avaliação da minha obra ou reforma?",
         resposta:
-          "Avaliamos cada projeto conforme escopo, localização e prazo. Envie os detalhes ou projetos preliminares pelo WhatsApp para conversarmos sobre viabilidade.",
-      },
-      {
-        id: "engenharia-faq-3",
-        pergunta: "Como solicitar uma avaliação para minha obra ou reforma?",
-        resposta:
-          "Entre em contato pelo WhatsApp informando o tipo de obra, cidade e estágio atual dos projetos para agendar uma conversa técnica.",
+          "Fale conosco pelo WhatsApp e informe o tipo de obra, a cidade e em que etapa estão os projetos.",
       },
     ],
     tituloSeo: "Engenharia e Construção | Quadrat Engenharia e Topografia",
     descricaoSeo:
-      "Construção civil, reformas e gerenciamento técnico de obras com acompanhamento de engenharia da Quadrat.",
+      "Obras de infraestrutura e edificações, com planejamento, orçamento, cronograma, controle de qualidade e ART de execução.",
   },
   {
     slug: "incorporacao",
     titulo: "Incorporação",
-    grupo: "engenharia-incorporacao",
-    descricaoCurta:
-      "Empreendimentos imobiliários próprios, da concepção à entrega",
-    assuntoWhatsApp: "Incorporação",
-    imagem: undefined,
-    textoAlternativoImagem:
-      "Foto de empreendimento desenvolvido pela área de Incorporação da Quadrat",
-    legendaPlaceholderImagem:
-      "Foto: empreendimento da área de Incorporação da Quadrat",
-    oQueE:
-      "Frente independente voltada ao desenvolvimento de empreendimentos imobiliários próprios, integrando estudo de viabilidade de terreno, concepção de produto, aprovações legais e acompanhamento até a entrega.",
-    paraQuemEQuandoContratar:
-      "Direcionada a proprietários de áreas com potencial de desenvolvimento, investidores e parceiros interessados em empreendimentos estruturados com base técnica e jurídica sólida.",
-    checklistIncluso: [
-      "Estudo de viabilidade técnica, urbanística e comercial da área",
-      "Coordenação de projetos legais, aprovações e documentação",
-      "Estruturação do empreendimento com foco em qualidade construtiva",
-      "Acompanhamento completo até a entrega final do produto",
+    grupo: "construir",
+    descricaoCurta: "Empreendimentos imobiliários, do terreno ao registro",
+    apresentacao:
+      "Desenvolvemos empreendimentos imobiliários do terreno ao registro. Como dominamos a topografia, os projetos, as aprovações e a obra, cada etapa é conduzida com controle técnico.",
+    secoes: [],
+    processo: {
+      titulo: "Como desenvolvemos um empreendimento",
+      etapas: [
+        {
+          titulo: "Estudo do terreno",
+          texto:
+            "Levantamento topográfico, análise da matrícula, do zoneamento e das restrições ambientais, e estudo de viabilidade.",
+        },
+        {
+          titulo: "Projetos e aprovações",
+          texto:
+            "Projeto urbanístico ou de edificação, projetos complementares, licenças, EIV e alvarás.",
+        },
+        {
+          titulo: "Registro",
+          texto:
+            "Registro do memorial de incorporação no cartório, exigido antes da venda das unidades.",
+        },
+        {
+          titulo: "Obra",
+          texto: "Execução, acompanhamento e controle de qualidade.",
+        },
+        {
+          titulo: "Entrega",
+          texto:
+            "Habite-se, averbação da construção e matrícula individual de cada unidade.",
+        },
+      ],
+    },
+    perguntas: [
+      {
+        id: "incorporacao-venda",
+        pergunta: "Quando as unidades podem ser vendidas?",
+        resposta:
+          "Só depois que o memorial de incorporação é registrado no cartório de registro de imóveis, como determina a Lei nº 4.591/1964.",
+      },
+      {
+        id: "incorporacao-memorial",
+        pergunta: "O que é o memorial de incorporação?",
+        resposta:
+          "É o conjunto de documentos do empreendimento. Reúne, entre outros, o projeto aprovado, as especificações da obra e a divisão do terreno em frações ideais. Desde a Lei nº 14.382/2022, o registro do memorial e a instituição do condomínio são um ato único no cartório.",
+      },
+      {
+        id: "incorporacao-afetacao",
+        pergunta: "O que é patrimônio de afetação?",
+        resposta:
+          "É a separação entre os recursos do empreendimento e as demais atividades da incorporadora. Quando adotado, dá mais segurança a quem compra na planta.",
+      },
     ],
-    comoEFeito:
-      "Cada empreendimento nasce de uma avaliação criteriosa do terreno, do potencial construtivo e da demanda regional, passando por planejamento técnico rigoroso em todas as fases de desenvolvimento.",
-    slugsEquipamentos: undefined,
-    oQueVoceRecebe: [
-      "Análise técnica transparente do potencial do terreno ou parceria",
-      "Estruturação documental e acompanhamento de aprovações",
-      "Empreendimento conduzido com rigor técnico da concepção à entrega",
+    tituloSeo: "Incorporação Imobiliária | Quadrat Engenharia e Topografia",
+    descricaoSeo:
+      "Desenvolvimento de empreendimentos imobiliários: estudo do terreno, projetos, aprovações, registro da incorporação, obra e entrega.",
+  },
+  {
+    slug: "regularizacao-de-imoveis",
+    titulo: "Regularização de imóveis",
+    grupo: "regularizar",
+    descricaoCurta:
+      "Usucapião, retificação, desmembramento e averbação de construção",
+    apresentacao:
+      "Imóvel irregular é difícil de vender com segurança, financiar, dar em garantia ou partilhar. Identificamos o caminho certo para o seu caso e cuidamos de toda a parte técnica, do levantamento ao cartório.",
+    casos: [
+      {
+        situacao:
+          "O bairro, loteamento ou condomínio foi ocupado sem aprovação ou sem registro",
+        caminho: "REURB",
+        destino: "/servicos/reurb",
+      },
+      {
+        situacao:
+          "Tenho a posse do imóvel há muito tempo, mas não a escritura nem a matrícula",
+        caminho: "Usucapião",
+        destino: "#usucapiao",
+      },
+      {
+        situacao: "As medidas da matrícula são diferentes do terreno real",
+        caminho: "Retificação de área",
+        destino: "#retificacao-de-area",
+      },
+      {
+        situacao: "Preciso dividir um terreno ou juntar lotes vizinhos",
+        caminho: "Desmembramento ou unificação",
+        destino: "#desmembramento-e-unificacao",
+      },
+      {
+        situacao:
+          "A casa ou a ampliação foi feita sem aprovação ou não consta na matrícula",
+        caminho: "Regularização da construção",
+        destino: "#regularizacao-da-construcao",
+      },
+      {
+        situacao:
+          "A propriedade rural tem limites imprecisos ou cadastros desatualizados",
+        caminho: "Regularização rural",
+        destino: "#imoveis-rurais",
+      },
+    ],
+    secoes: [
+      {
+        id: "usucapiao",
+        titulo: "Usucapião",
+        texto:
+          "Quem tem a posse de um imóvel por tempo suficiente, de forma contínua e sem contestação, pode se tornar proprietário. Elaboramos a planta e o memorial descritivo com ART e colhemos as assinaturas dos vizinhos de divisa. A parte jurídica é conduzida por advogado, o seu ou um parceiro indicado.",
+      },
+      {
+        id: "retificacao-de-area",
+        titulo: "Retificação de área",
+        texto:
+          "Corrigimos a matrícula quando as medidas, a área ou as divisas não correspondem ao terreno real. Fazemos o levantamento, a planta e o memorial com ART, colhemos a concordância dos vizinhos e acompanhamos o processo até a averbação.",
+      },
+      {
+        id: "desmembramento-e-unificacao",
+        titulo: "Desmembramento, desdobro e unificação",
+        texto:
+          "Dividimos um terreno em dois ou mais imóveis, ou unimos lotes vizinhos em um só. Cuidamos do levantamento, do projeto, da aprovação na prefeitura e da abertura das novas matrículas.",
+      },
+      {
+        id: "regularizacao-da-construcao",
+        titulo: "Regularização e averbação da construção",
+        texto:
+          "Muitas casas e prédios foram construídos ou ampliados sem aprovação, ou nunca entraram na matrícula. Fazemos o levantamento do que existe, o projeto de regularização, a aprovação e o habite-se, e apoiamos a averbação no cartório.",
+      },
+      {
+        id: "imoveis-rurais",
+        titulo: "Regularização de imóveis rurais",
+        texto:
+          "Reunimos o que a propriedade precisa para ficar em dia e apta para venda, partilha e crédito rural.",
+        itens: [
+          { titulo: "Georreferenciamento e certificação no INCRA" },
+          { titulo: "Atualização do CCIR, o cadastro do imóvel no INCRA" },
+          {
+            titulo:
+              "Apoio ao CAR, o cadastro ambiental, e à declaração do ITR",
+          },
+          { titulo: "Retificação de área e averbações no cartório" },
+        ],
+      },
     ],
     perguntas: [
       {
-        id: "incorporacao-faq-1",
-        pergunta: "A área de Incorporação aceita propostas de permuta ou parceria em terrenos?",
+        id: "regularizacao-usucapiao-cartorio",
+        pergunta: "A usucapião precisa passar pela Justiça?",
         resposta:
-          "Analisamos oportunidades de áreas com bom potencial urbanístico. Envie a localização e as informações básicas do terreno pelo WhatsApp para avaliação inicial.",
+          "Nem sempre. Desde o Código de Processo Civil de 2015, o pedido pode ser feito direto no cartório de registro de imóveis, em geral mais rápido que na Justiça. Além da planta e do memorial, entra a ata notarial, que comprova o tempo de posse.",
       },
       {
-        id: "incorporacao-faq-2",
-        pergunta:
-          "A Incorporação é separada dos serviços prestados de Topografia?",
+        id: "regularizacao-tempo-posse",
+        pergunta: "Quanto tempo de posse a usucapião exige?",
         resposta:
-          "Sim. A frente de Incorporação atua com estrutura própria e independente dos serviços técnicos prestados pela Quadrat a clientes externos.",
+          "Depende da modalidade e das condições do imóvel. Quem confirma a modalidade de cada caso é o advogado.",
       },
       {
-        id: "incorporacao-faq-3",
-        pergunta: "Como entrar em contato com a equipe de Incorporação?",
+        id: "regularizacao-retificacao-cartorio",
+        pergunta: "A retificação de área exige ação judicial?",
         resposta:
-          "Fale conosco pelo WhatsApp indicando o assunto Incorporação para direcionarmos o atendimento à equipe responsável.",
+          "Ela pode ser feita direto no cartório, com base no artigo 213 da Lei de Registros Públicos (Lei nº 6.015/1973). Em imóveis rurais, costuma vir junto com o georreferenciamento e a certificação no INCRA.",
+      },
+      {
+        id: "regularizacao-vizinho",
+        pergunta: "E se um vizinho não assinar a planta?",
+        resposta:
+          "O cartório notifica esse vizinho. Isso vale tanto para a retificação que altera o perímetro ou a área quanto para a usucapião feita no cartório.",
+      },
+      {
+        id: "regularizacao-apartamento",
+        pergunta: "A usucapião de apartamento também precisa de planta?",
+        resposta:
+          "Unidades de condomínio ou de loteamento regular dispensam a planta e o memorial descritivo.",
       },
     ],
-    tituloSeo: "Incorporação | Quadrat Engenharia e Topografia",
+    tituloSeo: "Regularização de Imóveis | Quadrat Engenharia e Topografia",
     descricaoSeo:
-      "Desenvolvimento de empreendimentos imobiliários próprios pela frente de Incorporação da Quadrat, da concepção à entrega.",
+      "Usucapião, retificação de área, desmembramento, unificação, averbação de construção e regularização de imóveis rurais.",
+  },
+  {
+    slug: "reurb",
+    titulo: "Regularização fundiária (REURB)",
+    grupo: "regularizar",
+    descricaoCurta:
+      "Matrícula e título para quem vive em áreas sem aprovação ou registro",
+    apresentacao:
+      "A REURB incorpora bairros e loteamentos informais à cidade e garante o título de propriedade aos ocupantes. Já são mais de 2 mil lotes regularizados pela Quadrat por esse caminho.",
+    secoes: [
+      {
+        id: "modalidades",
+        titulo: "Duas modalidades",
+        texto:
+          "A modalidade depende do perfil dos moradores e define quem paga pelo processo.",
+        itens: [
+          {
+            titulo: "REURB-S, de interesse social",
+            texto:
+              "Para núcleos ocupados principalmente por população de baixa renda. Os custos ficam com o poder público, que pode contratar empresas técnicas.",
+          },
+          {
+            titulo: "REURB-E, de interesse específico",
+            texto:
+              "Para os demais casos. É contratada e paga pelos interessados, como moradores, associações ou loteadores.",
+          },
+        ],
+      },
+      {
+        id: "quem-atendemos",
+        titulo: "Quem atendemos",
+        texto:
+          "Prefeituras, associações de moradores e proprietários. Atuamos em São José dos Pinhais, na Região Metropolitana de Curitiba e em outros estados, conforme a lei e o procedimento de cada município.",
+      },
+    ],
+    processo: {
+      titulo: "Do diagnóstico à matrícula",
+      etapas: [
+        {
+          titulo: "Diagnóstico",
+          texto:
+            "Situação do núcleo, pesquisa das matrículas atingidas e apoio ao pedido na prefeitura.",
+        },
+        {
+          titulo: "Levantamento",
+          texto:
+            "Medição de lotes, construções, ruas e áreas públicas, muitas vezes com apoio de drone.",
+        },
+        {
+          titulo: "Projeto",
+          texto:
+            "Plantas, memoriais dos lotes, projeto urbanístico e estudos das situações jurídica, urbanística e ambiental.",
+        },
+        {
+          titulo: "Aprovação",
+          texto:
+            "Acompanhamento na prefeitura até a Certidão de Regularização Fundiária (CRF).",
+        },
+        {
+          titulo: "Registro",
+          texto:
+            "Apoio ao registro da certidão no cartório e à abertura da matrícula de cada lote.",
+        },
+      ],
+    },
+    perguntas: [
+      {
+        id: "reurb-lei",
+        pergunta: "Qual lei criou a REURB?",
+        resposta:
+          "A Lei nº 13.465/2017. Ela reúne medidas jurídicas, urbanísticas, ambientais e sociais para regularizar núcleos urbanos informais.",
+      },
+      {
+        id: "reurb-titulo",
+        pergunta: "O morador recebe a propriedade do lote?",
+        resposta:
+          "Ao final, cada ocupante pode receber o título do seu lote. Um dos instrumentos é a legitimação fundiária, que pode ser usada tanto na REURB-S quanto na REURB-E.",
+      },
+      {
+        id: "reurb-sjp",
+        pergunta: "Quem cuida da REURB em São José dos Pinhais?",
+        resposta:
+          "A Secretaria Municipal de Habitação tem um Departamento de Regularização Fundiária, responsável pela regularização dos assentamentos urbanos irregulares.",
+      },
+      {
+        id: "reurb-parana",
+        pergunta: "Existe programa estadual no Paraná?",
+        resposta:
+          "Sim. O Programa Regulariza Paraná (Lei Estadual nº 22.191/2024) facilita a transferência de áreas do Estado aos municípios para regularizar ocupações.",
+      },
+    ],
+    tituloSeo:
+      "REURB, Regularização Fundiária Urbana | Quadrat Engenharia e Topografia",
+    descricaoSeo:
+      "Regularização fundiária urbana (REURB-S e REURB-E): levantamento, projeto, aprovação e registro para prefeituras, associações e proprietários.",
   },
 ];
+
+/** O que aparece resumido no seletor da página inicial: as etapas do processo ou, sem elas, as seções. */
+export function listarDestaques(servico: RegistroServico): string[] {
+  const origem = servico.processo?.etapas ?? servico.secoes;
+
+  return origem.map((item) => item.titulo);
+}
 
 export function buscarServicoPorSlug(slug: string): RegistroServico | undefined {
   return LISTA_SERVICOS.find((servico) => servico.slug === slug);

@@ -1,33 +1,25 @@
+import { LISTA_SERVICOS } from "@/content/catalogo/servicos";
+
 export const CONTEUDO_CONTATO = {
-  titulo: "Contato",
-  introducao:
-    "Fale diretamente com a nossa equipe pelo WhatsApp para agilizar seu orçamento, ou preencha o formulário abaixo para organizar os dados do seu projeto.",
   opcoesServicoFormulario: [
-    "Topografia",
-    "Laser Scanning",
-    "Batimetria",
-    "Georreferenciamento",
-    "Locação de Obras",
-    "Aerofotogrametria",
-    "Engenharia e Construção",
-    "Incorporação",
+    ...LISTA_SERVICOS.map((servico) => servico.titulo),
     "Outro",
   ],
   tituloPerguntas: "Perguntas frequentes",
   introducaoPerguntas:
-    "Reunimos as principais dúvidas sobre orçamento, execução em campo, entregáveis e abrangência da Quadrat.",
+    "As principais dúvidas sobre orçamento, prazo, visita de campo e documentos.",
   perguntas: [
     {
       id: "contato-preco",
       pergunta: "Do que depende o preço do orçamento?",
       resposta:
-        "O orçamento considera a dimensão da área, a complexidade do relevo, o acesso ao local, a tecnologia indicada (GNSS, estação total, drone LiDAR, laser scanner ou batimetria) e os entregáveis solicitados.",
+        "Do tipo de serviço, do tamanho e do acesso ao terreno, da situação dos documentos do imóvel e do que precisa ser entregue ao final.",
     },
     {
       id: "contato-prazo",
-      pergunta: "Qual é o prazo de entrega do levantamento?",
+      pergunta: "Qual é o prazo de entrega?",
       resposta:
-        "O prazo é definido na proposta conforme o tamanho da área e o nível de detalhamento técnico. Após o levantamento em campo, iniciamos imediatamente o processamento e a conferência em escritório.",
+        "O prazo é definido na proposta, etapa por etapa. Processos que passam por prefeitura, órgão ambiental, INCRA ou cartório dependem também do tempo de análise de cada um.",
     },
     {
       id: "contato-fora-pr",
@@ -39,19 +31,19 @@ export const CONTEUDO_CONTATO = {
       id: "contato-visita-campo",
       pergunta: "Como funciona a visita de campo?",
       resposta:
-        "Após a aprovação da proposta, agendamos a mobilização da equipe técnica com os equipamentos adequados. Em campo, realizamos a coleta dos pontos, marcos e registros necessários com conferência de qualidade antes de encerrar.",
+        "Depois que a proposta é aprovada, agendamos a ida da equipe técnica. Em campo, medimos o terreno, registramos o que for necessário e conferimos tudo antes de encerrar.",
     },
     {
       id: "contato-precisao",
       pergunta: "O que significa precisão centimétrica na prática?",
       resposta:
-        "Significa que as coordenadas e cotas obtidas têm margem de erro na casa dos centímetros ou milímetros, conforme o método adotado. Isso evita desvios em escavações, fundações, divisas e projetos arquitetônicos.",
+        "Significa que as medidas do terreno ficam corretas na casa dos centímetros, o que evita retrabalho no projeto, na obra e no cartório. A precisão de cada trabalho é definida na proposta, conforme a finalidade e a norma técnica aplicável.",
     },
     {
       id: "contato-documentos",
       pergunta: "Quais documentos eu recebo ao final do serviço?",
       resposta:
-        "Entregamos os arquivos técnicos compatíveis com os softwares de engenharia e arquitetura (como DWG, DXF, PDF, nuvem de pontos ou ortomosaicos), memoriais descritivos quando aplicável e ART registrada.",
+        "Depende do serviço: plantas, memoriais, projetos e estudos em formatos como PDF e DWG, sempre com ART. Em aprovações e regularizações, também o documento final, como alvará, habite-se ou matrícula atualizada.",
     },
     {
       id: "contato-dados",
@@ -69,7 +61,7 @@ export const CONTEUDO_CONTATO = {
       id: "contato-so-topografia",
       pergunta: "Posso contratar somente o serviço de topografia?",
       resposta:
-        "Sim. Topografia, Engenharia e Construção e Incorporação funcionam como frentes independentes. Você pode contratar exclusivamente o levantamento topográfico ou técnico que precisar.",
+        "Sim. Topografia, Engenharia e Construção e Incorporação podem ser contratadas juntas ou separadamente.",
     },
   ],
 } as const;

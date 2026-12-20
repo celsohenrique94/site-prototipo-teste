@@ -42,9 +42,10 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description: SEO_PAGINAS.inicio.descricao,
+  // Protótipo fora do Google. Trocar para true no lançamento, junto com a publicação no domínio oficial.
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
   },
   openGraph: {
     type: "website",

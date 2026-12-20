@@ -4,6 +4,7 @@ import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { CabecalhoPagina } from "@/components/CabecalhoPagina";
 import { QuadroImagem } from "@/components/QuadroImagem";
 import { SecaoCtaFinal } from "@/components/SecaoCtaFinal";
+import { SecaoEtapas } from "@/components/SecaoEtapas";
 import { Selo } from "@/components/ui/Selo";
 import { SEO_PAGINAS } from "@/content/site";
 import { CONTEUDO_SOBRE } from "@/content/paginas/sobre";
@@ -96,6 +97,11 @@ export default function PaginaSobre() {
         </div>
       </section>
 
+      <SecaoEtapas
+        titulo={CONTEUDO_SOBRE.processo.titulo}
+        etapas={CONTEUDO_SOBRE.processo.etapas}
+      />
+
       {/* Missão, Visão e Valores */}
       <section aria-label="Missão, Visão e Valores" className="bg-white">
         <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 md:py-16 lg:px-8">
@@ -156,12 +162,7 @@ export default function PaginaSobre() {
         </div>
       </section>
 
-      <SecaoCtaFinal
-        titulo={CONTEUDO_SOBRE.cta.titulo}
-        descricao={CONTEUDO_SOBRE.cta.descricao}
-        rotuloBotao={CONTEUDO_SOBRE.cta.rotuloBotao}
-        origemRastreamento="sobre_cta"
-      />
+      <SecaoCtaFinal origemRastreamento="sobre_cta" />
     </main>
   );
 }

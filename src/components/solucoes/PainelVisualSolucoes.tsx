@@ -2,8 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { CheckIcon } from "@phosphor-icons/react";
-import type { RegistroServico } from "@/content/catalogo/servicos";
+import {
+  listarDestaques,
+  type RegistroServico,
+} from "@/content/catalogo/servicos";
 import { classeBotao } from "@/components/ui/Botao";
+import { MarcaPrisma } from "@/components/ui/MarcaPrisma";
 import { cn } from "@/lib/estilos";
 import { CURVA_ANIMACAO } from "@/lib/animacao";
 
@@ -25,6 +29,12 @@ export function PainelVisualSolucoes({
       aria-labelledby={`tab-solucao-${servicoAtivo.slug}`}
       className="relative hidden overflow-hidden min-h-[540px] bg-tinta lg:col-span-7 lg:flex lg:flex-col lg:justify-end"
     >
+      <MarcaPrisma
+        corPrincipal="#1D277A"
+        corBarra="#2B389E"
+        className="pointer-events-none absolute top-10 left-1/2 w-[420px] -translate-x-1/2 opacity-60 select-none"
+      />
+
       {servicos.map((servico) => {
         const visivel = servico.slug === servicoAtivo.slug;
         if (!servico.imagem) return null;
@@ -32,8 +42,8 @@ export function PainelVisualSolucoes({
         return (
           <Image
             key={servico.slug}
-            src={servico.imagem}
-            alt={visivel ? servico.textoAlternativoImagem : ""}
+            src={servico.imagem.caminho}
+            alt={visivel ? servico.imagem.textoAlternativo : ""}
             aria-hidden={!visivel}
             fill
             sizes="58vw"
@@ -60,18 +70,15 @@ export function PainelVisualSolucoes({
           transition={{ duration: 0.22, ease: CURVA_ANIMACAO }}
           className="chanfro-quadrat p-6 bg-tinta/92 border-l-4 border-l-cobalto backdrop-blur-xs"
         >
-          <p className="legendaMonoMedia uppercase tracking-wider text-azulNeblina">
-            Topografia e geotecnologia
-          </p>
-          <h3 className="mt-1.5 titulo3 text-white">
+          <h3 className="titulo3 text-white">
             {servicoAtivo.titulo}
           </h3>
           <p className="mt-2.5 corpo6 text-azulTexto">
-            {servicoAtivo.oQueE}
+            {servicoAtivo.apresentacao}
           </p>
 
           <ul className="grid grid-cols-1 gap-2 mt-4 pt-4 border-t border-white/15 sm:grid-cols-2">
-            {servicoAtivo.checklistIncluso.slice(0, 4).map((item) => (
+            {listarDestaques(servicoAtivo).map((item) => (
               <li
                 key={item}
                 className="flex items-start gap-2 text-xs leading-5 text-azulGeloClaro"
@@ -95,7 +102,7 @@ export function PainelVisualSolucoes({
                 tamanho: "sm",
               })}
             >
-              <span>Explorar {servicoAtivo.titulo}</span>
+              <span>Ver detalhes do serviço</span>
             </Link>
           </div>
         </motion.div>

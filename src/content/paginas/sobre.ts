@@ -1,36 +1,65 @@
 export const CONTEUDO_SOBRE = {
-  titulo: "Sobre a Quadrat",
+  titulo: "Quem somos",
   introducao:
-    "Engenharia e topografia com foco em rigor técnico, equipamentos próprios e comunicação direta com quem decide o projeto.",
+    "Uma empresa de engenharia civil e engenharia cartográfica que cuida do seu projeto ou imóvel do terreno ao registro.",
   quemSomos: {
-    titulo: "Quem somos",
+    titulo: "Tudo parte do conhecimento exato do terreno",
     paragrafos: [
-      "A Quadrat Engenharia e Topografia atua em levantamentos geoespaciais de alta precisão, apoiando construtoras, incorporadoras, indústrias, propriedades rurais e empreendimentos de infraestrutura desde o estudo inicial até o acompanhamento de obra.",
-      "Combinamos equipe experiente em campo com equipamentos próprios calibrados de marcas líderes como CHCNAV, Leica e DJI. Cada projeto é conduzido com conferência técnica criteriosa para entregar dados confiáveis no prazo combinado.",
+      "A Quadrat Engenharia e Topografia tem sede em São José dos Pinhais, na Região Metropolitana de Curitiba (PR). Em mais de 4 anos, realizou mais de 1.500 projetos em 7 estados e ajudou a regularizar mais de 2 mil lotes por meio da REURB.",
+      "A partir do levantamento topográfico, desenvolvemos os projetos, conduzimos as aprovações e licenças, acompanhamos a obra e, quando o imóvel tem pendências documentais, cuidamos da regularização até o registro em cartório.",
+      "Reunir essas etapas em uma só equipe evita retrabalho. A medição que serve ao projeto é a mesma que sustenta o processo na prefeitura e o memorial descritivo no cartório. Isso reduz divergências, prazos e custos.",
     ],
   },
   areasAtuacao: {
-    titulo: "Três áreas com estrutura própria",
-    observacao:
-      "Cada frente atua de forma independente e pode ser contratada separadamente, conforme a necessidade do seu projeto.",
+    titulo: "Três frentes de atuação",
+    observacao: "As frentes podem ser contratadas juntas ou separadamente.",
     itens: [
       {
         titulo: "Topografia",
         caminho: "/servicos/topografia",
         descricao:
-          "Levantamentos planialtimétricos, georreferenciamento, laser scanning 3D, batimetria, locação de obras e aerofotogrametria com drones.",
+          "Levantamentos, georreferenciamento, mapeamento aéreo, laser scanning e batimetria, do trabalho de campo à entrega dos dados.",
       },
       {
         titulo: "Engenharia e Construção",
         caminho: "/servicos/engenharia-e-construcao",
         descricao:
-          "Execução de obras civis, reformas estruturais e gerenciamento técnico de canteiros com controle de cronograma e qualidade.",
+          "Projetos, aprovações, licenças, regularizações e execução de obras.",
       },
       {
         titulo: "Incorporação",
         caminho: "/servicos/incorporacao",
         descricao:
-          "Desenvolvimento de empreendimentos imobiliários próprios, da análise de viabilidade e projeto até a entrega final.",
+          "Desenvolvimento de empreendimentos, unindo visão estratégica, planejamento e conhecimento de mercado.",
+      },
+    ],
+  },
+  processo: {
+    titulo: "Como trabalhamos",
+    etapas: [
+      {
+        titulo: "Diagnóstico",
+        texto:
+          "Analisamos documentos, matrícula, legislação municipal e a situação real do imóvel.",
+      },
+      {
+        titulo: "Levantamento",
+        texto:
+          "Medimos o terreno em campo com a precisão que cada finalidade exige.",
+      },
+      {
+        titulo: "Projeto",
+        texto: "Elaboramos plantas, memoriais, estudos e projetos com ART.",
+      },
+      {
+        titulo: "Aprovação",
+        texto:
+          "Conduzimos os processos nos órgãos competentes e respondemos às exigências.",
+      },
+      {
+        titulo: "Execução e registro",
+        texto:
+          "Acompanhamos a obra ou o processo até a emissão do documento final.",
       },
     ],
   },
@@ -38,11 +67,12 @@ export const CONTEUDO_SOBRE = {
     {
       rotulo: "Missão",
       texto:
-        "Transformar medições em informações confiáveis para grandes decisões.",
+        "Transformar medições em informações confiáveis para decisões importantes, com precisão, eficiência e responsabilidade.",
     },
     {
       rotulo: "Visão",
-      texto: "Ser referência em tecnologia e precisão aplicada à engenharia.",
+      texto:
+        "Ser referência nacional em tecnologia e precisão aplicadas à engenharia.",
     },
     {
       rotulo: "Valores",
@@ -52,15 +82,9 @@ export const CONTEUDO_SOBRE = {
   presencaNacional: {
     titulo: "Equipe e presença no Brasil",
     descricao:
-      "Com sede em São José dos Pinhais, na Região Metropolitana de Curitiba (PR), temos estrutura logística para mobilizar equipes e equipamentos próprios para projetos em diferentes regiões do país.",
+      "Com sede em São José dos Pinhais (PR), atendemos projetos em todo o Brasil.",
     imagemEquipe: undefined as string | undefined,
     textoAlternativoEquipe: "Equipe da Quadrat Engenharia e Topografia",
     legendaPlaceholderEquipe: "Foto: equipe da Quadrat Engenharia e Topografia",
-  },
-  cta: {
-    titulo: "Quer conversar sobre o seu próximo projeto?",
-    descricao:
-      "Fale direto com a equipe técnica da Quadrat pelo WhatsApp e alinhe o melhor levantamento para a sua demanda.",
-    rotuloBotao: "Pedir orçamento no WhatsApp",
   },
 } as const;

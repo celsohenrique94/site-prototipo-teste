@@ -6,7 +6,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const rotasEstaticas = [
     "",
     "/servicos",
-    "/tecnologia",
     "/sobre",
     "/contato",
     "/politica-de-privacidade",
