@@ -19,10 +19,10 @@
 }
 
 :root {
-  /* Identidade visual Quadrat — derivada diretamente do logo (azul cobalto + preto + mineral) */
+  /* Identidade visual Quadrat — derivada do logo (azul cobalto + mineral); o preto fica só no logo */
   --fundoPagina: #FFFFFF;
 
-  --textoForte: #0B0D14;
+  --textoForte: #141A38;
   --textoCorpo: #252833;
 
   --marcaCobalto: #1D277A;
@@ -46,7 +46,7 @@
 
 @theme {
   /* Paleta Quadrat — identidade visual exposta como utilitários do Tailwind */
-  --color-tinta: #0B0D14;
+  --color-tinta: #141A38;
   --color-grafite: #151B2B;
   --color-corpo: #252833;
   --color-ardosia: #2C3344;
@@ -248,9 +248,9 @@
 /* Cabeçalhos internos: a cena se dissolve no fundo passando pelo cobalto, para não acinzentar */
 .veu-cabecalho {
   background: linear-gradient(180deg,
-    #0B0D14 0%,
-    rgb(14 18 46 / 0.9) 7%,
-    rgb(22 30 90 / 0.68) 14%,
+    var(--color-tinta) 0%,
+    rgb(22 29 69 / 0.9) 7%,
+    rgb(26 35 96 / 0.68) 14%,
     rgb(29 39 122 / 0.42) 22%,
     rgb(29 39 122 / 0.2) 31%,
     rgb(29 39 122 / 0.07) 40%,
@@ -260,10 +260,10 @@
 @media (min-width: 1024px) {
   .veu-cabecalho {
     background: linear-gradient(90deg,
-      #0B0D14 calc(50% - 170px),
-      rgb(13 17 42 / 0.95) calc(50% - 60px),
-      rgb(20 27 80 / 0.82) calc(50% + 20px),
-      rgb(27 36 112 / 0.6) calc(50% + 90px),
+      var(--color-tinta) calc(50% - 170px),
+      rgb(22 29 69 / 0.95) calc(50% - 60px),
+      rgb(25 33 89 / 0.82) calc(50% + 20px),
+      rgb(28 38 115 / 0.6) calc(50% + 90px),
       rgb(29 39 122 / 0.36) calc(50% + 160px),
       rgb(29 39 122 / 0.17) calc(50% + 230px),
       rgb(29 39 122 / 0.06) calc(50% + 290px),
@@ -273,7 +273,7 @@
 
 /* Cena do terreno: o véu acompanha a cor de fundo e mantém o texto legível */
 .cena-palco {
-  --fundo-cena: #0B0D14;
+  --fundo-cena: var(--color-tinta);
   --progresso-cena: 0;
 }
 

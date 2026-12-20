@@ -29,7 +29,7 @@ export interface MotorCena {
   encerrar: () => void;
 }
 
-const FUNDO_ESCURO = [11, 13, 20];
+const FUNDO_ESCURO = [20, 26, 56];
 /** Do escuro ao claro, o fundo passa pelo azul da marca para não acinzentar. */
 const FUNDO_DE_PASSAGEM = [98, 112, 190];
 const FUNDO_CLARO = [244, 244, 241];

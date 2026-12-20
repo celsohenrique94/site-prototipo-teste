@@ -15,7 +15,7 @@ import type { CenaCabecalho } from "../cena";
 import { calcularEspessuraDaMedicao, desenharVolume } from "../volumes";
 
 const COBALTO: RGB = [29, 39, 122];
-const TINTA: RGB = [11, 13, 20];
+const PRETO_DO_LOGO: RGB = [11, 13, 20];
 const ALTURA = 6.4;
 
 /** Converte os pontos do símbolo da marca (os mesmos de MarcaPrisma) para metros. */
@@ -53,7 +53,7 @@ const BARRA = emMetros([
 const PARTES: { contornos: Poligono[]; cor: RGB; inicio: number }[] = [
   { contornos: [LETRA, MIOLO_DA_LETRA], cor: COBALTO, inicio: 2.5 },
   { contornos: [PLANO], cor: COBALTO, inicio: 2.8 },
-  { contornos: [BARRA], cor: TINTA, inicio: 3.1 },
+  { contornos: [BARRA], cor: PRETO_DO_LOGO, inicio: 3.1 },
 ];
 const MARCOS = [...LETRA, ...PLANO, ...BARRA];
 
@@ -198,7 +198,7 @@ export const sobre: CenaCabecalho = {
           maquete.percorrer(noChao(contorno));
           ctx.closePath();
         }
-        ctx.fillStyle = CORES.tinta;
+        ctx.fillStyle = `rgb(${PRETO_DO_LOGO.join(",")})`;
         ctx.fill("evenodd");
       });
     });

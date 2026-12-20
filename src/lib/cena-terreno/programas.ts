@@ -95,7 +95,7 @@ void main() {
   float luz = clamp(dot(vNormal, normalize(vec3(-.65, .62, -.35))), 0., 1.);
   float eixoRua = 12. + 5. * sin(vPosicao.x * .045);
   float rua = 1. - smoothstep(3.5, 3.7, abs(vPosicao.z - eixoRua));
-  vec3 modelo = mix(vec3(.04, .055, .16), vec3(.25, .33, .72), pow(luz, 1.9));
+  vec3 modelo = mix(vec3(.085, .11, .25), vec3(.25, .33, .72), pow(luz, 1.9));
   modelo = mix(modelo, vec3(.5, .55, .68), rua * .45);
   modelo = mix(modelo, vec3(.62, .7, .95), aresta * .3);
   vec3 papel = mix(vec3(.957, .957, .945), vec3(.9, .9, .885), rua);

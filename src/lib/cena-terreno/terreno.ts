@@ -483,7 +483,7 @@ function criarVolumes(casas: Casa[]) {
   };
 }
 
-const TRACO_FORTE: CorComOpacidade = [0.043, 0.051, 0.078, 1];
+const TRACO_FORTE: CorComOpacidade = [0.078, 0.102, 0.22, 1];
 const TRACO_LEVE: CorComOpacidade = [0.3, 0.32, 0.39, 0.55];
 const TRACO_ARVORE: CorComOpacidade = [0.2, 0.42, 0.3, 0.6];
 const TRACO_LOTE: CorComOpacidade = [0.114, 0.153, 0.478, 1];

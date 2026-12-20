@@ -12,7 +12,7 @@ import {
 } from "./geometria";
 
 export const CORES = {
-  tinta: "#0B0D14",
+  tinta: "#141A38",
   cobalto: "#1D277A",
   campo: "#FF6B1A",
   regular: "#C3CDF7",
