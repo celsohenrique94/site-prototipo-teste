@@ -141,14 +141,10 @@ const HISTORIAS_CASOS: Record<IdCaso, HistoriaCaso> = {
 
 export const CONTEUDO_INICIO = {
   hero: {
-    sobretitulo: "Quadrat Engenharia e Topografia",
-    titulo:
-      "Do terreno ao registro: engenharia que tira o seu projeto do papel e regulariza o seu imóvel",
+    titulo: "Do terreno ao registro",
     subtitulo:
-      "Medimos, projetamos, aprovamos, construímos e regularizamos, a partir de São José dos Pinhais (PR), com atendimento em todo o Brasil.",
-    rotuloCtaPrincipal: "Pedir orçamento",
-    rotuloCtaSecundario: "Conheça nossos serviços",
-    pilares: ["Topografia", "Engenharia e Construção", "Incorporação"],
+      "Engenharia que tira o seu projeto do papel e regulariza o seu imóvel.",
+    rotuloCta: "Conheça nossos serviços",
     video: "/videos/hero-quadrat-teste.mp4",
     imagem: "/images/hero-topografo.png",
     textoAlternativoImagem:

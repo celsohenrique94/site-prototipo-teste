@@ -63,11 +63,11 @@ export function SeletorSolucoes({
                 />
               )}
 
-              <div className="relative z-10 flex items-baseline gap-4">
+              <div className="relative z-10 flex items-center gap-4">
                 <span
                   className={cn(
-                    "text-sm font-semibold numeroIndicador transition-colors duration-150",
-                    ativo ? "text-azulDestaque" : "text-cobalto"
+                    "shrink-0 w-10 text-3xl leading-none font-semibold tracking-tight tabular-nums transition-colors duration-150",
+                    ativo ? "text-azulNeblina" : "text-cobalto"
                   )}
                 >
                   {numero}

@@ -28,10 +28,10 @@ export function Rodape() {
               <Image
                 src={DADOS_SITE.logo}
                 alt={DADOS_SITE.textoAlternativoLogo}
-                width={126}
+                width={201}
                 height={40}
                 loading="lazy"
-                className="w-auto h-8 object-contain"
+                className="w-auto h-10"
               />
             </Link>
 

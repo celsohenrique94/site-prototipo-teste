@@ -9,15 +9,6 @@
   line-gap-override: 0%;
 }
 
-@font-face {
-  font-family: "IBM Plex Mono Fallback";
-  src: local("Consolas"), local("Courier New");
-  size-adjust: 104%;
-  ascent-override: 98%;
-  descent-override: 25%;
-  line-gap-override: 0%;
-}
-
 :root {
   /* Identidade visual Quadrat — derivada do logo (azul cobalto + mineral); o preto fica só no logo */
   --fundoPagina: #FFFFFF;
@@ -41,7 +32,6 @@
 @theme inline {
   --font-display: var(--font-manrope), "Manrope Fallback", system-ui, sans-serif;
   --font-sans: var(--font-manrope), "Manrope Fallback", system-ui, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono Fallback", ui-monospace, monospace;
 }
 
 @theme {
@@ -121,7 +111,7 @@
 }
 
 /* ==========================================================================
-   Hierarquia Tipográfica — Public Sans + IBM Plex Mono
+   Hierarquia Tipográfica — Manrope
    ========================================================================== */
 
 .titulo1 {
@@ -236,13 +226,6 @@
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.025em;
-}
-
-.numeroIndicador {
-  font-family: var(--font-ibm-plex-mono), "IBM Plex Mono Fallback", ui-monospace, monospace;
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-  line-height: 1.25;
 }
 
 /* Cabeçalhos internos: a cena se dissolve no fundo passando pelo cobalto, para não acinzentar */

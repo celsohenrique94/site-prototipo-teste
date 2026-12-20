@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Manrope } from "next/font/google";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 import { BarraNavegacao } from "@/components/BarraNavegacao";
 import { Rodape } from "@/components/Rodape";
@@ -16,17 +16,6 @@ const manrope = Manrope({
   adjustFontFallback: true,
   variable: "--font-manrope",
   fallback: ["Manrope Fallback", "system-ui", "sans-serif"],
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal"],
-  display: "swap",
-  preload: false,
-  adjustFontFallback: true,
-  variable: "--font-ibm-plex-mono",
-  fallback: ["IBM Plex Mono Fallback", "ui-monospace", "monospace"],
 });
 
 export const viewport: Viewport = {
@@ -72,10 +61,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${manrope.variable} ${ibmPlexMono.variable}`}
-    >
+    <html lang="pt-BR" className={manrope.variable}>
       <body className="min-h-screen text-corpo bg-white antialiased">
         <a href="#conteudo-principal" className="pularParaConteudo">
           Ir para o conteúdo principal

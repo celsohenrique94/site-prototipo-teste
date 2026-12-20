@@ -67,10 +67,10 @@ export function BarraNavegacao() {
           <Image
             src={DADOS_SITE.logo}
             alt={DADOS_SITE.textoAlternativoLogo}
-            width={120}
-            height={38}
+            width={201}
+            height={40}
             loading="eager"
-            className="w-auto h-9 object-contain"
+            className="w-auto h-10"
           />
         </Link>
 

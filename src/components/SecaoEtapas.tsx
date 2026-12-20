@@ -32,7 +32,7 @@ export function SecaoEtapas({
           {etapas.map((etapa, indice) => (
             <li
               key={etapa.titulo}
-              className="relative grid grid-cols-[2.5rem_1fr] pt-4 border-t border-white/30 lg:block"
+              className="relative grid grid-cols-[3.5rem_1fr] pt-4 border-t border-white/30 lg:block"
             >
               {desenho && (
                 <span
@@ -43,7 +43,7 @@ export function SecaoEtapas({
               )}
               <span
                 aria-hidden="true"
-                className="text-sm font-semibold numeroIndicador text-azulGelo"
+                className="text-3xl leading-none font-semibold tracking-tight tabular-nums text-azulNeblina"
               >
                 {String(indice + 1).padStart(2, "0")}
               </span>

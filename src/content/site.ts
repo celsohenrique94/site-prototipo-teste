@@ -4,7 +4,7 @@ export const DADOS_SITE = {
   cnpj: "45.905.226/0001-70",
   tagline: "Precisão que transforma dados em decisões.",
   urlSite: "https://quadratengenharia.com",
-  logo: "/images/logo-quadrat.png",
+  logo: "/images/logo-quadrat-horizontal.svg",
   textoAlternativoLogo: "Logo Quadrat Engenharia e Topografia",
   numeroWhatsApp: "5541984833963",
   telefoneWhatsAppExibicao: "+55 41 98483-3963",

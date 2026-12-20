@@ -63,14 +63,14 @@ export default function PaginaInicial() {
       {/* 4. Explorador interativo dos serviços */}
       <SecaoSolucoes servicos={LISTA_SERVICOS} />
 
-      {/* 5. Situações de regularização em maquete animada */}
+      {/* 5. Motivos para contratar a Quadrat */}
+      <SecaoPorQue />
+
+      {/* 6. Situações de regularização em maquete animada */}
       <SecaoCasos casos={listarCasosRegularizacao()} />
 
-      {/* 6. Segmentos atendidos em fundo escuro de alto contraste */}
+      {/* 7. Segmentos atendidos em fundo escuro de alto contraste */}
       <SecaoSegmentos />
-
-      {/* 7. Motivos para contratar a Quadrat */}
-      <SecaoPorQue />
 
       {/* 8. Chamada final */}
       <SecaoCtaFinal origemRastreamento="home_final_cta" />

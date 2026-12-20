@@ -4,12 +4,8 @@ import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, MotionConfig } from "motion/react";
-import { CheckCircleIcon, WhatsappLogoIcon } from "@phosphor-icons/react";
-import { montarLinkWhatsApp } from "@/content/site";
 import { CONTEUDO_INICIO } from "@/content/paginas/inicio";
-import { registrarEvento } from "@/lib/rastreamento";
 import { classeBotao } from "@/components/ui/Botao";
-import { Selo } from "@/components/ui/Selo";
 import { CURVA_ANIMACAO } from "@/lib/animacao";
 
 const CONSULTA_MENOS_MOVIMENTO = "(prefers-reduced-motion: reduce)";
@@ -33,7 +29,7 @@ export function SecaoHero() {
     <section
       id="inicio"
       aria-labelledby="hero-heading"
-      className="relative isolate flex flex-col justify-between overflow-hidden min-h-[78svh] bg-tinta lg:min-h-[84svh] lg:max-h-[820px]"
+      className="relative isolate flex flex-col overflow-hidden min-h-[78svh] bg-tinta lg:min-h-[84svh] lg:max-h-[820px]"
     >
       {/* Vídeo de abertura em loop (ou foto estática em movimento reduzido) */}
       {prefereMovimentoReduzido ? (
@@ -80,9 +76,7 @@ export function SecaoHero() {
             transition={{ duration: 0.55, ease: CURVA_ANIMACAO }}
             className="max-w-[760px]"
           >
-            <Selo tom="escuro">{hero.sobretitulo}</Selo>
-
-            <h1 id="hero-heading" className="mt-5 titulo1 text-white">
+            <h1 id="hero-heading" className="titulo1 text-white">
               {hero.titulo}
             </h1>
 
@@ -90,59 +84,18 @@ export function SecaoHero() {
               {hero.subtitulo}
             </p>
 
-            <div className="flex flex-col gap-3 mt-8 sm:flex-row">
-              <a
-                href={montarLinkWhatsApp()}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  registrarEvento("whatsapp_click", {
-                    location: "home_hero",
-                    service: "geral",
-                  })
-                }
-                className={classeBotao({
-                  variante: "whatsapp",
-                  tamanho: "lg",
-                })}
-              >
-                <WhatsappLogoIcon size={20} weight="fill" aria-hidden="true" />
-                <span>{hero.rotuloCtaPrincipal}</span>
-              </a>
-              <Link
-                href="#solucoes"
-                className={classeBotao({
-                  variante: "contornoClaro",
-                  tamanho: "lg",
-                })}
-              >
-                <span>{hero.rotuloCtaSecundario}</span>
-              </Link>
-            </div>
+            <Link
+              href="#solucoes"
+              className={classeBotao({
+                variante: "contornoClaro",
+                tamanho: "lg",
+                className: "w-full mt-8 sm:w-auto",
+              })}
+            >
+              <span>{hero.rotuloCta}</span>
+            </Link>
           </motion.div>
         </MotionConfig>
-      </div>
-
-      {/* Base institucional discreta centralizada */}
-      <div className="border-t border-white/15 bg-tinta/55 backdrop-blur-xs">
-        <div className="max-w-7xl mx-auto px-4 py-3.5 sm:px-6 lg:px-8">
-          <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-center">
-            {hero.pilares.map((item) => (
-              <li
-                key={item}
-                className="inline-flex items-center gap-2 corpo6 font-medium text-azulGeloClaro"
-              >
-                <CheckCircleIcon
-                  size={15}
-                  weight="fill"
-                  className="shrink-0 text-azulDestaque"
-                  aria-hidden="true"
-                />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );
