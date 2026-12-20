@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { CENAS_COM_VEU, type IdCenaCabecalho } from "@/lib/cabecalhos/cena";
+import { useMaquete } from "@/lib/cabecalhos/use-maquete";
 import { cn } from "@/lib/estilos";
+
+const carregarCena = (id: IdCenaCabecalho) =>
+  import("@/lib/cabecalhos/cenas").then(({ CENAS }) => CENAS[id]);
 
 interface PropriedadesCenaCabecalho {
   id: IdCenaCabecalho;
@@ -17,33 +20,7 @@ export function CenaCabecalho({
   comVeu = CENAS_COM_VEU.has(id),
   className,
 }: PropriedadesCenaCabecalho) {
-  const telaRef = useRef<HTMLCanvasElement>(null);
-  const [situacao, setSituacao] = useState<
-    "carregando" | "pronta" | "indisponivel"
-  >("carregando");
-
-  useEffect(() => {
-    const tela = telaRef.current;
-    // A seção inteira acompanha o mouse e recebe o andamento das etapas.
-    const palco = tela?.closest("section");
-    if (!tela || !palco) return;
-
-    let desmontada = false;
-    let encerrar: (() => void) | undefined;
-
-    import("@/lib/cabecalhos/motor")
-      .then(({ iniciarMotor }) => {
-        if (desmontada) return;
-        encerrar = iniciarMotor({ palco, tela, id });
-        setSituacao("pronta");
-      })
-      .catch(() => setSituacao("indisponivel"));
-
-    return () => {
-      desmontada = true;
-      encerrar?.();
-    };
-  }, [id]);
+  const { telaRef, situacao } = useMaquete(id, carregarCena);
 
   if (situacao === "indisponivel") return null;
 

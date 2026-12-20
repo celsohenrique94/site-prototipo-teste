@@ -305,27 +305,44 @@ export function criarMaquete(ctx: CanvasRenderingContext2D, fonte: string) {
     contornar(topo, "#FFFFFF", Math.max(1, camera.escala * 0.28));
   }
 
-  function desenharBase(meiaLargura: number, meiaProfundidade: number) {
-    const cantos: Poligono = [
-      [-meiaLargura, -meiaProfundidade],
-      [meiaLargura, -meiaProfundidade],
-      [meiaLargura, meiaProfundidade],
-      [-meiaLargura, meiaProfundidade],
-    ];
+  const calcularCantos = (
+    meiaLargura: number,
+    meiaProfundidade: number
+  ): Poligono => [
+    [-meiaLargura, -meiaProfundidade],
+    [meiaLargura, -meiaProfundidade],
+    [meiaLargura, meiaProfundidade],
+    [-meiaLargura, meiaProfundidade],
+  ];
+
+  function desenharSombraDaBase(
+    meiaLargura: number,
+    meiaProfundidade: number,
+    cor = "rgba(5,8,40,.5)"
+  ) {
     // Só a sombra aparece: a forma que a projeta fica fora da tela.
     const foraDaTela = 5000;
     ctx.save();
     const densidade = ctx.getTransform().a;
-    ctx.shadowColor = "rgba(5,8,40,.5)";
+    ctx.shadowColor = cor;
     ctx.shadowBlur = camera.escala * 4.8 * densidade;
     ctx.shadowOffsetX = foraDaTela * densidade;
     pintarForma(
-      cantos
+      calcularCantos(meiaLargura, meiaProfundidade)
         .map(([x, y]) => projetar(x + 3, y + 2, -8))
         .map(([x, y]): Ponto => [x - foraDaTela, y]),
       "#000"
     );
     ctx.restore();
+  }
+
+  function desenharBase(
+    meiaLargura: number,
+    meiaProfundidade: number,
+    corDaSombra?: string
+  ) {
+    desenharSombraDaBase(meiaLargura, meiaProfundidade, corDaSombra);
+    const cantos = calcularCantos(meiaLargura, meiaProfundidade);
 
     const laterais = [
       [1, 2, 1, 0],
@@ -639,6 +656,7 @@ export function criarMaquete(ctx: CanvasRenderingContext2D, fonte: string) {
     contornar,
     tracar,
     espessuraDoFio,
+    desenharSombraDaBase,
     desenharBase,
     desenharSombras,
     desenharObjetos,

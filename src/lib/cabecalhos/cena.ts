@@ -42,3 +42,12 @@ export interface CenaCabecalho {
   calcularVista: (tempo: number, compacta: boolean) => Vista;
   desenhar: (maquete: Maquete, tempo: number, compacta: boolean) => void;
 }
+
+/** Desenhos do miolo das páginas de serviço. */
+export type IdDesenho =
+  | "planialtimetrico"
+  | "cadastral"
+  | "planta-e-memorial"
+  | "volumes-de-terra"
+  | "georreferenciamento"
+  | "locacao";

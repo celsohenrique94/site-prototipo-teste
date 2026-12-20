@@ -14,7 +14,11 @@ import {
 import { CORES, type Maquete } from "@/lib/casos-imovel/maquete";
 import { misturar } from "@/lib/cena-terreno/matematica";
 import type { CenaCabecalho } from "../cena";
-import { calcularEspessuraDaMedicao, criarRetangulo } from "../volumes";
+import {
+  calcularEspessuraDaMedicao,
+  criarCirculo,
+  criarRetangulo,
+} from "../volumes";
 
 const MEIA_LARGURA = 30;
 const MEIA_PROFUNDIDADE = 21;
@@ -75,12 +79,6 @@ function calcularDirecao([x, y]: Ponto) {
 const instanteDaMedida = (indice: number) =>
   INICIO_DA_MEDICAO +
   ((FIM_DA_MEDICAO - INICIO_DA_MEDICAO) * indice) / pontosMedidos.length;
-
-const criarCirculo = (x: number, y: number, raio: number): Poligono =>
-  Array.from({ length: 20 }, (_, i) => {
-    const angulo = (i / 20) * Math.PI * 2;
-    return [x + Math.cos(angulo) * raio, y + Math.sin(angulo) * raio];
-  });
 
 function desenharTripe(maquete: Maquete, chegou: number) {
   const { projetar, contornar, pintarForma } = maquete;

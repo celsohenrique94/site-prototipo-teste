@@ -1,7 +1,6 @@
 import { criarMaquete } from "@/lib/casos-imovel/maquete";
 import { limitar } from "@/lib/cena-terreno/matematica";
-import type { IdCenaCabecalho } from "./cena";
-import { CENAS } from "./cenas";
+import type { CenaCabecalho } from "./cena";
 
 /** Abaixo disso a maquete fica sob o texto; acima, ao lado dele. */
 const LARGURA_COM_TEXTO_AO_LADO = 1024;
@@ -12,18 +11,17 @@ interface OpcoesMotor {
   /** Recebe o andamento das etapas e o movimento do mouse. */
   palco: HTMLElement;
   tela: HTMLCanvasElement;
-  id: IdCenaCabecalho;
+  cena: CenaCabecalho;
 }
 
 /** Parte da maquete que precisa estar na tela para a animação andar. */
 const PARTE_VISIVEL = 0.3;
 
 /** Toca a cena uma vez e para no resultado. Devolve a função que encerra tudo. */
-export function iniciarMotor({ palco, tela, id }: OpcoesMotor): () => void {
+export function iniciarMotor({ palco, tela, cena }: OpcoesMotor): () => void {
   const ctx = tela.getContext("2d");
   if (!ctx) throw new Error("Este navegador não desenha em 2D");
 
-  const cena = CENAS[id];
   const maquete = criarMaquete(ctx, getComputedStyle(tela).fontFamily);
   const { camera } = maquete;
   const prefereParado = matchMedia("(prefers-reduced-motion: reduce)").matches;

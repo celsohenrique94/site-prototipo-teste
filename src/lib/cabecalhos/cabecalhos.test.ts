@@ -2,17 +2,17 @@ import { describe, expect, it } from "vitest";
 import { GRUPOS_SERVICOS, LISTA_SERVICOS } from "@/content/catalogo/servicos";
 import { criarMaquete } from "@/lib/casos-imovel/maquete";
 import { criarPincelFalso } from "@/lib/casos-imovel/pincel-falso";
-import type { IdCenaCabecalho } from "./cena";
+import type { CenaCabecalho, IdCenaCabecalho } from "./cena";
 import { CENAS } from "./cenas";
+import { DESENHOS } from "./desenhos";
 import { criarRetangulo, desenharVolume } from "./volumes";
 
-const cenas = Object.entries(CENAS) as [
-  IdCenaCabecalho,
-  (typeof CENAS)[IdCenaCabecalho],
-][];
+const animacoes = Object.entries({ ...CENAS, ...DESENHOS });
 
-function desenhar(id: IdCenaCabecalho, tempo: number, compacta: boolean) {
-  const cena = CENAS[id];
+const desenhar = (id: IdCenaCabecalho, tempo: number, compacta: boolean) =>
+  desenharCena(CENAS[id], tempo, compacta);
+
+function desenharCena(cena: CenaCabecalho, tempo: number, compacta: boolean) {
   const vista = cena.calcularVista(tempo, compacta);
   const { ctx, textos, invalidos } = criarPincelFalso();
   const maquete = criarMaquete(ctx, "sans-serif");
@@ -27,13 +27,13 @@ function desenhar(id: IdCenaCabecalho, tempo: number, compacta: boolean) {
   return { textos, invalidos, vista };
 }
 
-describe.each(cenas)("cabeçalho de %s", (id, cena) => {
+describe.each(animacoes)("animação %s", (_id, cena) => {
   it.each([
     ["no celular", true],
     ["no computador", false],
   ])("só usa números válidos do começo ao fim %s", (_lugar, compacta) => {
     for (let tempo = 0; tempo <= cena.duracao; tempo += 0.1) {
-      const { invalidos, vista } = desenhar(id, tempo, compacta);
+      const { invalidos, vista } = desenharCena(cena, tempo, compacta);
       const momento = `em ${tempo.toFixed(1)} s`;
       expect(invalidos, momento).toEqual([]);
       expect(vista.largura, momento).toBeGreaterThan(0);
@@ -92,7 +92,35 @@ describe("cabeçalho de Topografia", () => {
   });
 });
 
+describe("desenho da planta e memorial", () => {
+  it("escreve no memorial uma linha para cada lado do lote", () => {
+    const cena = DESENHOS["planta-e-memorial"];
+    const { textos } = desenharCena(cena, cena.duracao, false);
+    const linhas = textos.filter((texto) => /^\d a \d$/.test(texto));
+    expect(linhas).toEqual(["1 a 2", "2 a 3", "3 a 4", "4 a 5", "5 a 1"]);
+  });
+});
+
 describe("páginas de serviço", () => {
+  it("usam cada desenho uma única vez", () => {
+    const usados = LISTA_SERVICOS.flatMap(({ secoes }) =>
+      secoes.flatMap(({ desenho, itens = [] }) => [
+        desenho,
+        ...itens.map((item) => item.desenho),
+      ])
+    ).filter(Boolean);
+    expect(usados.sort()).toEqual(Object.keys(DESENHOS).sort());
+  });
+
+  it("não deixam um item sem desenho ao lado de outro com desenho", () => {
+    for (const { slug, secoes } of LISTA_SERVICOS) {
+      for (const { id, itens = [] } of secoes) {
+        const comDesenho = itens.filter(({ desenho }) => desenho).length;
+        expect([0, itens.length], `${slug}#${id}`).toContain(comDesenho);
+      }
+    }
+  });
+
   it("têm cada uma a sua maquete, sem repetir", () => {
     const usadas = LISTA_SERVICOS.map(({ cena }) => cena);
     expect(new Set(usadas).size).toBe(LISTA_SERVICOS.length);

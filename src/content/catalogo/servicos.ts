@@ -1,4 +1,4 @@
-import type { IdCenaCabecalho } from "@/lib/cabecalhos/cena";
+import type { IdCenaCabecalho, IdDesenho } from "@/lib/cabecalhos/cena";
 
 export type GrupoServico = "medir" | "aprovar" | "construir" | "regularizar";
 
@@ -11,6 +11,7 @@ export interface PerguntaServico {
 export interface ItemSecaoServico {
   titulo: string;
   texto?: string;
+  desenho?: IdDesenho;
 }
 
 export interface SecaoServico {
@@ -18,6 +19,7 @@ export interface SecaoServico {
   titulo: string;
   texto: string;
   itens?: ItemSecaoServico[];
+  desenho?: IdDesenho;
 }
 
 export interface EtapaProcesso {
@@ -83,20 +85,24 @@ export const LISTA_SERVICOS: RegistroServico[] = [
           {
             titulo: "Planialtimétrico",
             texto: "Medidas, área, relevo e cotas do terreno.",
+            desenho: "planialtimetrico",
           },
           {
             titulo: "Cadastral",
             texto:
               "Tudo o que existe no imóvel e no entorno: construções, muros, árvores, redes e calçadas.",
+            desenho: "cadastral",
           },
           {
             titulo: "Planta e memorial descritivo",
             texto:
               "Descrição técnica do perímetro, exigida em retificações, usucapião, desmembramentos e escrituras.",
+            desenho: "planta-e-memorial",
           },
           {
             titulo: "Cálculo de volumes",
             texto: "Corte, aterro e estoques de material.",
+            desenho: "volumes-de-terra",
           },
         ],
       },
@@ -105,12 +111,14 @@ export const LISTA_SERVICOS: RegistroServico[] = [
         titulo: "Georreferenciamento de imóveis rurais",
         texto:
           "Definimos com exatidão os limites da propriedade, conforme as normas do INCRA, e conduzimos a certificação no SIGEF e a averbação no cartório. Isso evita sobreposição com vizinhos e dá segurança para vender, dividir, herdar ou oferecer a terra em garantia.",
+        desenho: "georreferenciamento",
       },
       {
         id: "locacao-de-obras",
         titulo: "Locação e controle de obras",
         texto:
           "Marcamos o projeto no terreno antes da escavação e conferimos as medidas durante a execução, para que a obra comece e continue no lugar certo.",
+        desenho: "locacao",
       },
     ],
     perguntas: [

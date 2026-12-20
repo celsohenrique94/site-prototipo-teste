@@ -32,6 +32,12 @@ export const criarRetangulo = (
   [x0, y1],
 ];
 
+export const criarCirculo = (x: number, y: number, raio: number): Poligono =>
+  Array.from({ length: 20 }, (_, i) => {
+    const angulo = (i / 20) * Math.PI * 2;
+    return [x + Math.cos(angulo) * raio, y + Math.sin(angulo) * raio];
+  });
+
 /** Maior para o que está mais perto de quem olha. */
 export const calcularProximidade = ({ camera }: Maquete, [x, y]: Ponto) =>
   x * Math.sin(camera.giro) + y * Math.cos(camera.giro);
