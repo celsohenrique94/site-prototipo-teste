@@ -12,13 +12,14 @@ import { registrarEvento } from "@/lib/rastreamento";
 
 export function Rodape() {
   const linkWhatsApp = montarLinkWhatsApp();
+  const [usuarioEmail, dominioEmail] = DADOS_SITE.email.split("@");
 
   return (
     <footer className="bg-papel border-t-2 border-tinta">
       <div className="max-w-7xl mx-auto px-4 pt-8 pb-20 sm:px-6 md:py-8 lg:px-8">
         <div className="grid grid-cols-1 gap-7 md:grid-cols-12 md:gap-6">
           {/* Identidade e endereço */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-3">
             <Link
               href="/"
               aria-label={`${DADOS_SITE.nomeMarca}, página inicial`}
@@ -81,7 +82,7 @@ export function Rodape() {
           </div>
 
           {/* Contato direto */}
-          <div className="md:col-span-2">
+          <div className="md:col-span-3">
             <p className="legendaMonoMedia uppercase tracking-wider text-tinta">
               Contato
             </p>
@@ -105,9 +106,13 @@ export function Rodape() {
               <li>
                 <a
                   href={`mailto:${DADOS_SITE.email}`}
-                  className="inline-flex items-center py-0.5 text-xs font-medium break-all text-cobalto transition-colors duration-150 hover:text-tinta"
+                  className="inline-flex items-center py-0.5 text-xs font-medium text-cobalto transition-colors duration-150 hover:text-tinta"
                 >
-                  {DADOS_SITE.email}
+                  {/* No tablet o e-mail não cabe em uma linha: só pode quebrar depois do @. */}
+                  <span>
+                    {usuarioEmail}@<wbr />
+                    {dominioEmail}
+                  </span>
                 </a>
               </li>
             </ul>

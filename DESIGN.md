@@ -31,6 +31,7 @@ O site deve transmitir a segurança técnica de uma empresa que cuida do projeto
 | **Azul Névoa de Leitura** | `#C9D2F5` | Texto secundário de alta legibilidade sobre fundos em Preto Técnico (`#0B0D14`) ou Azul Cobalto (`#1D277A`). |
 | **Laranja de Campo** (em teste) | `#FF6B1A` | Só marca o que está sendo medido: varredura do drone, marcos do lote e avanço das animações. Nunca em botões, textos ou fundos. |
 | **Verde Validação Técnica** | `#1F6B43` (fundo `#E6F4EC`) | Reservado exclusivamente a confirmações de estado positivo (ex.: validação do formulário). |
+| **Verde Orçamento** | `#15803D` (hover `#166534`) | Só nos botões de pedir orçamento, que abrem o WhatsApp. |
 
 ---
 
@@ -69,7 +70,7 @@ O site deve transmitir a segurança técnica de uma empresa que cuida do projeto
 ## 5. Component Stylings
 
 - **Cabeçalho (`BarraNavegacao`):** barra limpa fixa no topo, fundo branco translúcido, linha inferior nítida (`rgba(11, 13, 20, 0.18)`), rota ativa marcada por barra inferior de 2 px em Azul Cobalto (`#1D277A`) e um único CTA sóbrio à direita.
-- **Botões (`Botao`):** cantos retos, foco visível de 2 px em `#1D277A`, feedback físico sutil no clique (`scale(0.98)`). Primário em Azul Cobalto `#1D277A` escurecendo para `#0B0D14` no hover; secundário branco com borda `#0B0D14` invertendo para fundo `#0B0D14` no hover.
+- **Botões (`Botao`):** cantos retos, foco visível de 2 px em `#1D277A`, feedback físico sutil no clique (`scale(0.98)`). Primário em Azul Cobalto `#1D277A` escurecendo para `#0B0D14` no hover; secundário branco com borda `#0B0D14` invertendo para fundo `#0B0D14` no hover. Pedido de orçamento, que abre o WhatsApp, sempre em verde (`#15803D`, escurecendo para `#166534` no hover), em todo o site.
 - **Lista de serviços (`ListaServicos`):** só tipografia, sem fotos: grupo à esquerda (Medir o terreno, Projetar e aprovar, Construir e incorporar, Regularizar o imóvel) e serviços à direita, com régua superior de 2 px e divisórias finas.
 - **Cabeçalhos internos (`CabecalhoPagina`, `CabecalhoServico` e `CenaCabecalho`):** fundo `#0B0D14` com uma maquete branca que mostra o terreno num momento do trabalho (2D, `src/lib/cabecalhos/`, uma cena por arquivo): Serviços (o lote medido, projetado, construído e registrado, com os quatro grupos clicáveis), Sobre (o símbolo da marca erguido a partir dos pontos medidos), Contato (a equipe chega e marca o terreno), Projetos de engenharia (as camadas se encaixam), Aprovações (a folha do projeto passa pelos órgãos e volta com os vistos), Engenharia e Construção (da marcação ao telhado), Incorporação (o prédio se abre em unidades, cada uma com a sua matrícula), Regularização de imóveis (o único lote irregular da quadra é medido e a casa entra na matrícula) e REURB (a mesma cena da página inicial). A cena se dissolve no fundo por um gradiente que passa pelo Azul Cobalto, nunca por corte seco. No computador fica ao lado do texto; no celular, abaixo dele. Serviço com foto mantém a foto. Serviços, Sobre e Contato não usam selo acima do título.
 - **Página de serviço (`ModeloPaginaServico`):** cabeçalho escuro (com foto ou com cena própria, nunca as duas; um teste confere), seções com âncora própria, etapas numeradas em faixa Azul Cobalto (`SecaoEtapas`) e leis e prazos no acordeão de perguntas. Na regularização, "Qual é o seu caso?" vem logo após o cabeçalho.

@@ -44,7 +44,7 @@ export function SecaoCtaFinal({
               })
             }
             className={classeBotao({
-              variante: "claro",
+              variante: "whatsapp",
               tamanho: "lg",
               className: "w-full sm:w-auto",
             })}

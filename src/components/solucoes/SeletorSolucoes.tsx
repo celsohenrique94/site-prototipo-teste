@@ -14,14 +14,12 @@ interface PropriedadesSeletorSolucoes {
   servicos: RegistroServico[];
   servicoAtivo: RegistroServico;
   aoSelecionar: (slug: string) => void;
-  prefereMovimentoReduzido: boolean | null;
 }
 
 export function SeletorSolucoes({
   servicos,
   servicoAtivo,
   aoSelecionar,
-  prefereMovimentoReduzido,
 }: PropriedadesSeletorSolucoes) {
   return (
     <div
@@ -55,11 +53,7 @@ export function SeletorSolucoes({
               {/* Fundo ativo contínuo e interrompível */}
               {ativo && (
                 <motion.span
-                  layoutId={
-                    prefereMovimentoReduzido
-                      ? undefined
-                      : "fundo-solucao-ativa"
-                  }
+                  layoutId="fundo-solucao-ativa"
                   transition={{
                     duration: 0.24,
                     ease: CURVA_ANIMACAO,
@@ -108,9 +102,7 @@ export function SeletorSolucoes({
             {ativo && (
               <motion.div
                 id={`painel-solucao-mobile-${servico.slug}`}
-                initial={
-                  prefereMovimentoReduzido ? false : { opacity: 0, y: -4 }
-                }
+                initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.2, ease: CURVA_ANIMACAO }}
                 className="p-4 bg-papel lg:hidden"

@@ -42,3 +42,6 @@ next-env.d.ts
 
 # anotações internas do contratante
 /CONTRATANTE.md
+
+# documentação interna, só no computador
+/docs/

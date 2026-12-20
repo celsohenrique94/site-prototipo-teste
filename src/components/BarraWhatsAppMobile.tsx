@@ -23,7 +23,7 @@ export function BarraWhatsAppMobile() {
           })
         }
         className={classeBotao({
-          variante: "primario",
+          variante: "whatsapp",
           tamanho: "sm",
           className: "w-full min-h-11",
         })}

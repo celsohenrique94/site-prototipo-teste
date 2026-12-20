@@ -14,13 +14,11 @@ import { CURVA_ANIMACAO } from "@/lib/animacao";
 interface PropriedadesPainelVisualSolucoes {
   servicos: RegistroServico[];
   servicoAtivo: RegistroServico;
-  prefereMovimentoReduzido: boolean | null;
 }
 
 export function PainelVisualSolucoes({
   servicos,
   servicoAtivo,
-  prefereMovimentoReduzido,
 }: PropriedadesPainelVisualSolucoes) {
   return (
     <div
@@ -65,7 +63,7 @@ export function PainelVisualSolucoes({
       <div className="relative z-10 p-8 pt-20">
         <motion.div
           key={servicoAtivo.slug}
-          initial={prefereMovimentoReduzido ? false : { opacity: 0, y: 8 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: CURVA_ANIMACAO }}
           className="chanfro-quadrat p-6 bg-tinta/92 border-l-4 border-l-cobalto backdrop-blur-xs"

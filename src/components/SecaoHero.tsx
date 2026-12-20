@@ -102,7 +102,7 @@ export function SecaoHero() {
                   })
                 }
                 className={classeBotao({
-                  variante: "claro",
+                  variante: "whatsapp",
                   tamanho: "lg",
                 })}
               >

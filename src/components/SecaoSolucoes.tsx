@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useReducedMotion } from "motion/react";
+import { MotionConfig } from "motion/react";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { CONTEUDO_INICIO } from "@/content/paginas/inicio";
 import type { RegistroServico } from "@/content/catalogo/servicos";
@@ -19,7 +19,6 @@ export function SecaoSolucoes({ servicos }: PropriedadesSecaoSolucoes) {
   const [slugSelecionado, setSlugSelecionado] = useState<string>(
     servicos[0]?.slug ?? ""
   );
-  const prefereMovimentoReduzido = useReducedMotion();
 
   const servicoAtivo =
     servicos.find((item) => item.slug === slugSelecionado) ?? servicos[0];
@@ -62,18 +61,18 @@ export function SecaoSolucoes({ servicos }: PropriedadesSecaoSolucoes) {
 
         {/* Explorador interativo dos serviços */}
         <div className="grid grid-cols-1 gap-8 mt-10 lg:grid-cols-12 lg:gap-0 lg:items-stretch">
-          <SeletorSolucoes
-            servicos={servicos}
-            servicoAtivo={servicoAtivo}
-            aoSelecionar={setSlugSelecionado}
-            prefereMovimentoReduzido={prefereMovimentoReduzido}
-          />
+          <MotionConfig reducedMotion="user">
+            <SeletorSolucoes
+              servicos={servicos}
+              servicoAtivo={servicoAtivo}
+              aoSelecionar={setSlugSelecionado}
+            />
 
-          <PainelVisualSolucoes
-            servicos={servicos}
-            servicoAtivo={servicoAtivo}
-            prefereMovimentoReduzido={prefereMovimentoReduzido}
-          />
+            <PainelVisualSolucoes
+              servicos={servicos}
+              servicoAtivo={servicoAtivo}
+            />
+          </MotionConfig>
         </div>
       </div>
     </section>
