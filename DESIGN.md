@@ -83,6 +83,7 @@ O site deve transmitir a segurança técnica de uma empresa que cuida do projeto
 - **Por que a Quadrat (`SecaoPorQue`):** a folha do projeto, deitada, recebe a medição, os vistos dos órgãos, a assinatura da ART e o andamento, um para cada motivo da lista (`desenhos/inicio/por-que.ts`).
 - **Acordeão (`AcordeaoPerguntas`):** baseado em `@radix-ui/react-accordion`, sem caixas individuais — lista contínua com régua superior de 2 px em `#141A38` e divisórias horizontais.
 - **Formulário (`FormularioOrcamento`):** moldura única nítida em `#141A38` (2 px), inputs com cantos retos e borda escura definida, foco nítido em `#1D277A`, validação inline sem alertas nativos. O serviço nunca vem escolhido: começa em "Escolha um serviço" e aceita "Ainda não sei".
+- **Aviso de cookies (`AvisoLgpd`):** no celular, faixa de ponta a ponta encostada na barra de orçamento, com texto de 13 px e os dois botões lado a lado, do mesmo tamanho; a partir de 640 px, cartão no canto inferior direito.
 - **Rodapé (`Rodape`):** compacto, fundo Mineral Claro (`#F4F4F1`), linha superior de 2 px em `#141A38`, serviços organizados em 2 colunas enxutas e barra inferior em linha única sem coordenadas decorativas.
 
 ---
