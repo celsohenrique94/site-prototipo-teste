@@ -17,12 +17,15 @@ interface ElementosCena {
   tela: HTMLCanvasElement;
   terreno: GeometriaTerreno;
   telaPequena: boolean;
-  /** `saltando` indica a passagem rápida até a etapa que a pessoa escolheu. */
-  aoProgredir: (progresso: number, saltando: boolean) => void;
+  aoProgredir: (progresso: number, andamento: Andamento) => void;
 }
+
+/** `saltando` é a passagem rápida até a etapa escolhida ou de volta ao começo. */
+export type Andamento = "tocando" | "saltando" | "parada";
 
 export interface MotorCena {
   irPara: (etapa: number) => void;
+  repetir: () => void;
   encerrar: () => void;
 }
 
@@ -35,6 +38,8 @@ const FIM_VARREDURA = 78;
 const MALHA_OCULTA = -80;
 const SEGUNDOS_DO_SALTO = 1.4;
 const TOLERANCIA = 1e-4;
+/** A imagem chega um pouco depois do relógio; até aqui perto, o salto ainda não acabou. */
+const FIM_DO_SALTO = 0.02;
 const VERTICES_FEIXE = new Float32Array([0, 0, 0, 1, 0, -38, 1, 0, 36]);
 
 function criarCamada(
@@ -157,6 +162,7 @@ export function iniciarCena({
   ).matches;
 
   let iniciada = false;
+  let voltandoAoComeco = false;
   let visivel = false;
   let tempo = 0;
   let destino = 0;
@@ -181,6 +187,11 @@ export function iniciarCena({
       prefereParado || Math.abs(falta) <= passo
         ? destino
         : tempo + Math.sign(falta) * passo;
+    if (voltandoAoComeco && tempo === destino && progresso < FIM_DO_SALTO) {
+      voltandoAoComeco = false;
+      destino = DURACAO_CENA;
+      velocidade = 1;
+    }
     const alvo = calcularProgresso(tempo);
     progresso += (alvo - progresso) * (1 - Math.exp(-intervalo * 7));
     if (prefereParado || Math.abs(alvo - progresso) < TOLERANCIA) {
@@ -188,9 +199,23 @@ export function iniciarCena({
     }
 
     desenhar(progresso);
-    aoProgredir(progresso, velocidade > 1 && tempo !== destino);
-    if (tempo !== destino || progresso !== alvo) pedirQuadro();
+    const emMovimento = tempo !== destino || progresso !== alvo;
+    const saltando =
+      velocidade > 1 &&
+      (tempo !== destino || Math.abs(alvo - progresso) > FIM_DO_SALTO);
+    aoProgredir(
+      progresso,
+      saltando ? "saltando" : iniciada && !emMovimento ? "parada" : "tocando"
+    );
+    if (emMovimento) pedirQuadro();
     else instanteAnterior = 0;
+  };
+
+  const saltarPara = (segundo: number) => {
+    iniciada = true;
+    destino = segundo;
+    velocidade = Math.max(1, Math.abs(destino - tempo) / SEGUNDOS_DO_SALTO);
+    pedirQuadro();
   };
 
   const pedirQuadro = () => {
@@ -322,10 +347,12 @@ export function iniciarCena({
 
   return {
     irPara(etapa) {
-      iniciada = true;
-      destino = calcularParada(etapa);
-      velocidade = Math.max(1, Math.abs(destino - tempo) / SEGUNDOS_DO_SALTO);
-      pedirQuadro();
+      voltandoAoComeco = false;
+      saltarPara(calcularParada(etapa));
+    },
+    repetir() {
+      voltandoAoComeco = true;
+      saltarPara(0);
     },
     encerrar() {
       cancelAnimationFrame(idQuadro);

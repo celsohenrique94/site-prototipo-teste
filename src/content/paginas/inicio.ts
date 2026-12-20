@@ -270,6 +270,7 @@ export const CONTEUDO_INICIO = {
   },
   cenaTerreno: {
     titulo: "Do terreno à obra",
+    rotuloRepetir: "Ver de novo",
     etapas: [
       {
         rotulo: "Terreno",

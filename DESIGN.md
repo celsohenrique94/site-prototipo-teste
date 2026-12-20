@@ -96,7 +96,7 @@ Todo movimento precisa ter **propósito funcional**, respeitar a **frequência d
   - Micro-interações frequentes (hover de links, botões, seleção de abas): `150 ms` a `200 ms`.
   - Transições de estado interativo (troca de solução no explorador, abertura de acordeão, menu mobile): `220 ms` a `280 ms`.
   - Revelações de destaque (Hero inicial): até `500 ms`, uma única vez.
-  - Cena do terreno (`SecaoCenaTerreno`): cerca de 24 s, toca uma vez quando metade dela está à vista, pausa fora da tela e para na obra pronta; escolher uma etapa leva até ela em cerca de 1 s; com `prefers-reduced-motion`, mostra direto o quadro final e o de cada etapa.
+  - Cena do terreno (`SecaoCenaTerreno`): cerca de 24 s, toca uma vez quando metade dela está à vista, pausa fora da tela e para na obra pronta; escolher uma etapa leva até ela em cerca de 1 s; parada, mostra "Ver de novo", que volta ao começo e toca outra vez; com `prefers-reduced-motion`, mostra direto o quadro final e o de cada etapa.
   - Maquetes dos cabeçalhos (`CenaCabecalho`): de 5 a 11 s, tocam uma vez ao abrir a página e param no resultado; com `prefers-reduced-motion`, mostram direto o quadro final.
   - Maquetes dos casos (`SecaoCasos`): cerca de 11 s, tocam uma vez quando entram na tela e param no resultado; com `prefers-reduced-motion`, mostram direto o quadro final de cada etapa.
 - **Sem excesso de fade-in ao rolar:** evitar envolver cada seção e cada card em animações de scroll repetitivas (`whileInView` em todo bloco faz o site parecer artificial e lento para quem rola rápido). Priorizar fluidez real nas **interações que o usuário aciona** (seletor de soluções com crossfade suave, acordeão fluido, feedback tátil de clique).

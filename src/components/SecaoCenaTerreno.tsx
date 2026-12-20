@@ -3,16 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import { CONTEUDO_INICIO } from "@/content/paginas/inicio";
 import { calcularEstadoCena, INICIOS_ETAPAS } from "@/lib/cena-terreno/etapas";
-import type { MotorCena } from "@/lib/cena-terreno/motor";
+import type { Andamento, MotorCena } from "@/lib/cena-terreno/motor";
 import { cn } from "@/lib/estilos";
 
 export function SecaoCenaTerreno() {
-  const { titulo, etapas } = CONTEUDO_INICIO.cenaTerreno;
+  const { titulo, etapas, rotuloRepetir } = CONTEUDO_INICIO.cenaTerreno;
   const palcoRef = useRef<HTMLElement>(null);
   const telaRef = useRef<HTMLCanvasElement>(null);
   const motorRef = useRef<MotorCena>(null);
   const [cenaDisponivel, setCenaDisponivel] = useState(true);
   const [estado, setEstado] = useState(() => calcularEstadoCena(0));
+  const [parada, setParada] = useState(false);
 
   useEffect(() => {
     const palco = palcoRef.current;
@@ -21,10 +22,11 @@ export function SecaoCenaTerreno() {
 
     let desmontada = false;
 
-    const aoProgredir = (progresso: number, saltando: boolean) => {
+    const aoProgredir = (progresso: number, andamento: Andamento) => {
       const novo = calcularEstadoCena(progresso);
       // No salto entre etapas, os textos do caminho só piscariam.
-      if (saltando) novo.falaAtiva = -1;
+      if (andamento === "saltando") novo.falaAtiva = -1;
+      setParada(andamento === "parada");
       setEstado((atual) =>
         atual.falaAtiva === novo.falaAtiva &&
         atual.falasEncerradas === novo.falasEncerradas &&
@@ -124,36 +126,48 @@ export function SecaoCenaTerreno() {
             );
           })}
 
-          <ol className="absolute inset-x-0 bottom-20 grid grid-cols-5 gap-1.5 md:bottom-6 md:gap-3">
-            {etapas.map((etapa, indice) => {
-              const inicio = INICIOS_ETAPAS[indice];
-              const duracao = (INICIOS_ETAPAS[indice + 1] ?? 1) - inicio;
-              const atual = estado.etapaAtual === indice;
-              return (
-                <li key={etapa.rotulo}>
-                  <button
-                    type="button"
-                    aria-current={atual ? "step" : undefined}
-                    onClick={() => motorRef.current?.irPara(indice)}
-                    className={cn(
-                      "block w-full min-h-11 text-left text-xs font-semibold cursor-pointer transition-opacity duration-300 hover:opacity-100 focus-visible:outline-current md:text-sm",
-                      atual ? "opacity-100" : "opacity-70"
-                    )}
-                  >
-                    <span className="relative block h-0.5 mb-2.5 bg-current/25">
-                      <span
-                        className="absolute inset-0 origin-left bg-campo"
-                        style={{
-                          transform: `scaleX(clamp(0, (var(--progresso-cena) - ${inicio}) / ${duracao}, 1))`,
-                        }}
-                      />
-                    </span>
-                    {etapa.rotulo}
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
+          <div className="absolute inset-x-0 bottom-20 md:bottom-6">
+            <button
+              type="button"
+              onClick={() => motorRef.current?.repetir()}
+              className={cn(
+                "block min-h-11 mb-1 ml-auto botaoPequeno underline decoration-current/50 underline-offset-4 cursor-pointer transition-[opacity,visibility] duration-300 hover:decoration-current focus-visible:outline-current motion-reduce:hidden",
+                !parada && "invisible opacity-0"
+              )}
+            >
+              {rotuloRepetir}
+            </button>
+            <ol className="grid grid-cols-5 gap-1.5 md:gap-3">
+              {etapas.map((etapa, indice) => {
+                const inicio = INICIOS_ETAPAS[indice];
+                const duracao = (INICIOS_ETAPAS[indice + 1] ?? 1) - inicio;
+                const atual = estado.etapaAtual === indice;
+                return (
+                  <li key={etapa.rotulo}>
+                    <button
+                      type="button"
+                      aria-current={atual ? "step" : undefined}
+                      onClick={() => motorRef.current?.irPara(indice)}
+                      className={cn(
+                        "block w-full min-h-11 text-left text-xs font-semibold cursor-pointer transition-opacity duration-300 hover:opacity-100 focus-visible:outline-current md:text-sm",
+                        atual ? "opacity-100" : "opacity-70"
+                      )}
+                    >
+                      <span className="relative block h-0.5 mb-2.5 bg-current/25">
+                        <span
+                          className="absolute inset-0 origin-left bg-campo"
+                          style={{
+                            transform: `scaleX(clamp(0, (var(--progresso-cena) - ${inicio}) / ${duracao}, 1))`,
+                          }}
+                        />
+                      </span>
+                      {etapa.rotulo}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
         </div>
       </div>
     </section>
